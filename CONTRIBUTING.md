@@ -22,17 +22,29 @@ before [opening a report](https://github.com/big-teddy/openbound-academy-web/iss
 Do not post credentials, authentication URLs, private student records, real
 notes, full lecture materials or security-sensitive details in a public issue.
 
-## A useful reproduction
+## Start with one course
 
-> **Example only:** Two tabs open at 00:37. In the first tab, pause at 00:43.
-> Close the second tab with an unsaved 00:38. Check the resume time in My
-> Learning. A stale tab must not undo 00:43. A deliberate rewind to 00:21 in
-> the current tab must still save.
+You can help without writing code. Pick one course you know and check the
+[product tour](docs/explore.md) against its university source. The most useful
+report tells us which decision would change for a learner.
 
-Saving the largest timestamp would fail the second half of this example.
-The [device checkpoint test](apps/web/scripts/device-video-checkpoint-guard.test.mjs)
-checks both outcomes. When reporting a problem, give the expected and actual
-outcomes, the commit you tested, and whether the problem survives a reload.
+**Worked example: Oxford, General Philosophy, 2018.** The [archive](https://podcasts.ox.ac.uk/index.php/series/general-philosophy-2018)
+has eight numbered lectures and two documents. A count of ten would look
+plausible while overstating the course. Verify the first and last lecture,
+keep the documents under Materials and note the year. An earlier edition
+may have a similar title.
+
+Use this short format for a new case:
+
+- **Source:** institution, course code or title, term and official URL.
+- **What you expected:** lecture number, order, recording or prerequisite.
+- **What you found:** the exact difference, including anything still unknown.
+- **Where you saw it:** sample or hosted catalog, commit if known and steps
+  another person can repeat.
+
+For a translation or accessibility report, include the original label,
+the action you tried and what the interface announced. Please describe the
+effect on the learner, even if you do not know how to fix the code.
 
 ## Follow the evidence
 

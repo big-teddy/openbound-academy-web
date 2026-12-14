@@ -1,36 +1,65 @@
 <h1 align="center">Openbound Academy</h1>
 
+<p align="center"><strong>The lectures are already open. The&nbsp;path&nbsp;is&nbsp;not.</strong></p>
+
 <p align="center">
-  A free, Korean-language study space for official university lectures.
+  A free learning platform that turns official university lectures into courses you can follow.
 </p>
 
 <p align="center">
+  <a href="docs/explore.md">Tour</a> ·
   <a href="#quickstart">Quickstart</a> ·
-  <a href="#code-tour">Code tour</a> ·
+  <a href="#inside-the-catalog">Code</a> ·
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
-![Review a note at 12:40 in Lecture 1, then resume Lecture 2 at 00:43.](docs/lecture-map.svg)
+[![Openbound’s Korean home screen showing General Philosophy, an eight-lecture Oxford series, beside its level, prerequisites and caption information.](docs/openbound-home.png)](docs/explore.md)
 
-**You remember the question, but which lecture was it in?** Search your notes
-across the course. A match takes you back to **12:40 in Lecture 1**, while
-your resume button still points to **00:43 in Lecture 2**.
+*Sample catalog · [Oxford’s eight lectures in study order](docs/explore.md#start-with-lecture-one)*
 
-Openbound pairs the university’s course outline with the original recordings.
-Study in your browser without signing up. Opening a note cues the video without
-starting playback.
+## Why we built it
 
-## Compare before you start
+Open [Oxford’s *General Philosophy* archive](https://podcasts.ox.ac.uk/index.php/series/general-philosophy-2018). The first two items are handouts
+and slides. The first recording is **Lecture 8**. If you came to study the
+subject for the first time, you want **Lecture 1**.
 
-Save two courses to see prerequisites, recording coverage, language, captions
-and viewing time side by side. In the sample below, one course has **6 of 35**
-lectures linked. The other has **all 26**. The interface distinguishes
-**미확인** (not verified) from **없음** (none).
+That difference between an archive and a course is why we built Openbound.
+Universities have opened their classrooms to the world. Independent learners
+still have to work out where to begin, what background they need and whether
+they can follow a course all the way through.
 
-![The Korean course comparison view. The local sample links 6 of 35 lectures for MIT 18.06 and all 26 for MIT 6.100L.](docs/course-comparison.png)
+We organize the courses in Korean and link each one to its source. The
+university keeps its recordings. You can study without enrolling, signing
+up or paying for access.
 
-*Local sample, not a live course listing. The counts show what this copy of
-Openbound links to, not everything the university offers.*
+## From a subject to a course
+
+- **Find a starting point.** Browse by subject or university. Explore undergraduate
+  and graduate courses separately from one-off talks and seminars.
+- **Know what you’re committing to.** Compare prerequisites, language, captions,
+  viewing time and [how many recordings are linked](docs/explore.md#compare-two-courses).
+  A missing prerequisite statement is different from “no prerequisites.”
+- **Follow the course in teaching order.** Open the original player alongside
+  the outline. Keep notes and progress as you work through the lectures.
+  Guest records stay in your browser.
+
+## Inside the catalog
+
+**The catalog can grow without rewriting someone’s course.** A university
+channel might publish a seminar, a trailer and a replacement for Lecture 4
+on the same day. The reviewer’s job is to check the course and term before replacing
+a lesson.
+
+1. **One video, two playlists.** Track [the recording and its playlist links](scripts/source-sync/youtube-upload-candidates.mjs)
+   separately. [Replay a duplicate upload](scripts/source-sync/youtube-upload-candidates.test.mjs).
+2. **A gap in the sequence.** Count [linked lectures](apps/web/src/data/course-coverage.ts)
+   against the official outline. [Check how incomplete courses compare](apps/web/scripts/saved-course-comparison.test.mjs).
+3. **A course still in progress.** [Extend a reviewed outline](apps/web/src/data/rolling-course-syllabus.ts)
+   without erasing progress. [See what changes for a learner who finished the first 17](apps/web/scripts/rolling-learner-arrival.test.mjs).
+
+Other open education projects face these decisions, too. We publish the
+code and test cases so maintainers can check our assumptions, bring examples
+from other archives and compare approaches.
 
 ## Quickstart
 
@@ -78,33 +107,14 @@ pnpm dev -H 127.0.0.1 -p 39261
 
 </details>
 
-Open `http://127.0.0.1:39261` **on the machine running the server**. This is a
-local demo, not a public website. To reproduce the comparison above:
-
-1. Bookmark **MIT 6.100L** and **MIT 18.06** on the home page.
-2. Open **내 학습** (My Learning) → **저장됨** (Saved) → **두 과정 비교** (Compare).
-3. Choose **학습 시작** (Start learning) under either course.
+Open the local address printed by Next.js on the same computer. Follow the
+[guided tour](docs/explore.md) to check the course outline or compare two courses.
 
 The sample needs no sign-in or hosted database. Guest progress and notes stay
 in that browser; clearing site data removes them. Video and thumbnail requests
 go to the original provider and need internet access.
 
-## Code tour
-
-Building a course catalog or a lecture player? Start with these three cases.
-Each links to the implementation and a test you can run.
-
-- **Two browser tabs disagree.** The [device checkpoint guard](apps/web/src/lib/learning/local-progress.ts)
-  rejects a stale save but accepts an intentional rewind.
-  [See both cases](apps/web/scripts/device-video-checkpoint-guard.test.mjs).
-- **A course grows.** The [syllabus reconciler](apps/web/src/data/rolling-course-syllabus.ts)
-  adds a new lecture without resetting completed lessons.
-  [See what changes when Lecture 18 arrives](apps/web/scripts/local-rolling-catalog.test.mjs).
-- **A learner remembers a phrase, not a lecture number.** [Course note search](apps/web/src/lib/learning/course-note-search.ts)
-  normalizes Korean text and keeps results scoped to the learner and course edition.
-  [Test matching and isolation](apps/web/scripts/course-note-search.test.mjs).
-
-### Open-source foundations
+## Open-source foundations
 
 - [Next.js](https://github.com/vercel/next.js), [React](https://github.com/react/react)
   and [TypeScript](https://github.com/microsoft/TypeScript) power the [web application](apps/web/src/app).
@@ -126,13 +136,15 @@ separately. See [release checks](docs/67-public-launch-p0-runbook.md) and the
 
 ## Help improve Openbound
 
-Found a missing lecture, a confusing Korean label or a way to lose your place?
-[Share a reproducible example](CONTRIBUTING.md). Please use sample data, never
-personal notes or account details.
+Can you spot a missing lecture, tell us where a caption label is misleading
+or reproduce a keyboard barrier? [Send a report in English or Korean](CONTRIBUTING.md).
+A public source link and the expected result are often more useful than a
+screenshot. Never post personal notes or account details.
 
 ### Rights and reuse
 
-This is a public source snapshot. **No project-wide open-source license has been granted.** Third-party components retain their own terms. See the
+This is a public source snapshot. **No project-wide open-source license has
+been granted.** Third-party components retain their own terms. See the
 [notices](THIRD_PARTY_NOTICES.md) and [sign-in asset credits](apps/web/public/images/google-auth-assets.md).
 
 Recordings, captions, thumbnails and university marks belong to their respective
