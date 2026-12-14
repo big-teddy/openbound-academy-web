@@ -1,15 +1,16 @@
 <h1 align="center">Openbound Academy</h1>
 
-<p align="center"><strong>The lectures are already open. The&nbsp;path&nbsp;is&nbsp;not.</strong></p>
+<p align="center"><strong>Open lectures are everywhere. A course you can follow is harder to find.</strong></p>
 
 <p align="center">
-  A free learning platform that turns official university lectures into courses you can follow.
+  Free, open-source software for studying university courses in the order they were taught.
 </p>
 
 <p align="center">
-  <a href="docs/explore.md">Tour</a> ·
-  <a href="#quickstart">Quickstart</a> ·
-  <a href="#inside-the-catalog">Code</a> ·
+  <a href="docs/explore.md">Take the tour</a> ·
+  <a href="#quickstart">Run locally</a> ·
+  <a href="#inside-the-catalog">Explore the code</a> ·
+  <a href="#learning-together">Roadmap</a> ·
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
@@ -19,29 +20,50 @@
 
 ## Why we built it
 
-Open [Oxford’s *General Philosophy* archive](https://podcasts.ox.ac.uk/index.php/series/general-philosophy-2018). The first two items are handouts
-and slides. The first recording is **Lecture 8**. If you came to study the
-subject for the first time, you want **Lecture 1**.
+Open [Oxford’s *General Philosophy* archive](https://podcasts.ox.ac.uk/index.php/series/general-philosophy-2018).
+You’ll find handouts and slides, then **Lecture 8**. If you’re here to learn
+philosophy for the first time, you probably want **Lecture 1**.
 
-That difference between an archive and a course is why we built Openbound.
-Universities have opened their classrooms to the world. Independent learners
-still have to work out where to begin, what background they need and whether
-they can follow a course all the way through.
+Universities have made extraordinary teaching public. But when you study on
+your own, you also do the work of a course coordinator: find the right term,
+sort recordings into teaching order, spot gaps and work out what to study next.
 
-We organize the courses in Korean and link each one to its source. The
-university keeps its recordings. You can study without enrolling, signing
-up or paying for access.
+We started Openbound to do that work once, in the open, so the next learner
+can start with the subject. The university hosts the lectures. Anyone can
+inspect the catalog logic, question an entry and help correct it.
 
-## From a subject to a course
+## Studying with Openbound
 
-- **Find a starting point.** Browse by subject or university. Explore undergraduate
-  and graduate courses separately from one-off talks and seminars.
-- **Know what you’re committing to.** Compare prerequisites, language, captions,
-  viewing time and [how many recordings are linked](docs/explore.md#compare-two-courses).
-  A missing prerequisite statement is different from “no prerequisites.”
-- **Follow the course in teaching order.** Open the original player alongside
-  the outline. Keep notes and progress as you work through the lectures.
-  Guest records stay in your browser.
+- **Choose a course.** Explore undergraduate and graduate courses separately
+  from seminars. [Compare two saved courses](docs/explore.md#compare-two-courses)
+  by prerequisites, coverage, viewing time, lecture language and captions.
+  “Not specified” and “none required” mean different things.
+- **See what’s actually there.** Check the official outline before starting.
+  A complete set of links is different from a partial collection. Some
+  universities publish a class in parts. A two-minute weekly welcome and
+  a two-minute worked example can play very different roles.
+- **Study in one place.** Watch in the embedded player with the outline and
+  your notebook beside it. Mark lectures complete, search notes across the
+  course and jump back to the moment you wrote one. You can review an earlier
+  lecture without losing your place in the next one.
+
+You can start without an account. Guest notes and progress stay in your browser.
+The interface is currently in Korean. Audio and captions come from the source.
+
+## Learning together
+
+**Planned, not available yet:** an English interface and course discussions.
+
+Imagine studying linear algebra and asking, *“Where did we use the assumption
+that these vectors are independent?”* You could share that question at the
+exact step in the lecture. A classmate could point to an earlier definition,
+another could offer a counterexample, and together you could write a better
+explanation for the next person.
+
+The design starts with a private notebook. You would choose which question
+or excerpt of your own writing to share. The discussion would point to the
+course edition, lecture and timestamp, leaving the rest of your notes private
+and the original recording with its publisher.
 
 ## Inside the catalog
 
@@ -87,12 +109,12 @@ so it runs offline without a package install, API key or database.
 
 ### Try the web app
 
-Use **pnpm 10.30.0**. Install dependencies and start the sample catalog
-from the repository root (macOS or Linux):
+Use **pnpm 10.30.0**. From the repository root, start the **outline review**
+example (macOS or Linux):
 
 ```sh
 pnpm install --frozen-lockfile
-OPENBOUND_LOCAL_CATALOG_PILOT=1 \
+OPENBOUND_LOCAL_CATALOG_PILOT=1 OPENBOUND_LOCAL_OUTLINE_REVIEW=1 \
   pnpm dev -H 127.0.0.1 -p 39261
 ```
 
@@ -102,13 +124,22 @@ OPENBOUND_LOCAL_CATALOG_PILOT=1 \
 ```powershell
 pnpm install --frozen-lockfile
 $env:OPENBOUND_LOCAL_CATALOG_PILOT = "1"
+$env:OPENBOUND_LOCAL_OUTLINE_REVIEW = "1"
 pnpm dev -H 127.0.0.1 -p 39261
 ```
 
 </details>
 
-Open the local address printed by Next.js on the same computer. Follow the
-[guided tour](docs/explore.md) to check the course outline or compare two courses.
+Open the address printed by Next.js. Search for **18.06** to see 35 recordings
+from MIT Linear Algebra. Compare that with **8.01SC**: MIT divides the
+[physics course](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/syllabus/)
+into short sections. The example includes 168 study videos plus six optional
+weekly introductions. The two numbers describe different kinds of material.
+
+For the [guided comparison](docs/explore.md), stop the server and run the
+command again in a fresh shell with only `OPENBOUND_LOCAL_CATALOG_PILOT=1`.
+That smaller example deliberately includes gaps. These are local fixtures,
+not a list of courses published by the universities on Openbound.
 
 The sample needs no sign-in or hosted database. Guest progress and notes stay
 in that browser; clearing site data removes them. Video and thumbnail requests
@@ -118,6 +149,8 @@ go to the original provider and need internet access.
 
 - [Next.js](https://github.com/vercel/next.js), [React](https://github.com/react/react)
   and [TypeScript](https://github.com/microsoft/TypeScript) power the [web application](apps/web/src/app).
+  The app uses [strict TypeScript](apps/web/tsconfig.json), with CSS for both themes.
+  The [catalog tools and tests](scripts/source-sync) use native Node.js modules.
 - [Supabase](https://github.com/supabase/supabase-js) connects configured installations
   to account services and [PostgreSQL access rules](supabase/migrations).
 - [Phosphor](https://github.com/phosphor-icons/react) supplies interface icons.
@@ -143,10 +176,12 @@ screenshot. Never post personal notes or account details.
 
 ### Rights and reuse
 
-This is a public source snapshot. **No project-wide open-source license has
-been granted.** Third-party components retain their own terms. See the
-[notices](THIRD_PARTY_NOTICES.md) and [sign-in asset credits](apps/web/public/images/google-auth-assets.md).
+Openbound Academy’s original software is licensed under the
+[Apache License, Version 2.0](LICENSE). Third-party components retain their
+own terms. See the [notices](THIRD_PARTY_NOTICES.md) and
+[sign-in asset credits](apps/web/public/images/google-auth-assets.md).
 
-Recordings, captions, thumbnails and university marks belong to their respective
-rights holders. Openbound Academy does not redistribute the videos, represent
-the universities or award academic credit.
+The software license does not grant rights to lecture recordings, captions,
+thumbnails, course materials or university marks. Those remain with their
+respective rights holders. Openbound is independent, does not redistribute
+the lectures and does not award academic credit.

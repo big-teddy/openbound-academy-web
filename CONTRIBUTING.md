@@ -38,6 +38,8 @@ Use this short format for a new case:
 
 - **Source:** institution, course code or title, term and official URL.
 - **What you expected:** lecture number, order, recording or prerequisite.
+- **Recording:** public URL or ID, duration, and its role in that edition
+  (lecture, one part, introduction, exercise, preview or unknown).
 - **What you found:** the exact difference, including anything still unknown.
 - **Where you saw it:** sample or hosted catalog, commit if known and steps
   another person can repeat.
@@ -73,10 +75,20 @@ accounts or verify actual YouTube playback. The browser scenario uses an
 [offline player](apps/web/e2e/offline-youtube.mjs). Label real-browser
 observations separately from simulated results.
 
-## Scope of this snapshot
+## Send a focused change
 
-Please discuss proposed changes in an issue before sending code. This
-repository has no project-wide open-source license. The [rights notice](README.md#rights-and-reuse)
-and [third-party notices](THIRD_PARTY_NOTICES.md) explain the current boundaries.
-Please link to source material instead of uploading recordings, thumbnails,
+Please describe your proposal in an issue first. For a catalog change,
+include the university source and one example that should **not** match it.
+For example, MIT's [vectors and scalars lesson](https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/review-vectors/0-1-vectors-vs--scalars/)
+is short and teaches a concept. A weekly welcome might be longer and still
+not count as a class. Duration tells us when to look closer, not what to publish.
+
+Keep each pull request about one problem. Add a regression test, run
+`pnpm verify` with the dev server stopped and report any checks you could
+not run. For interface work, show the changed state at desktop and narrow
+widths and describe the keyboard path. Use fictitious notes and local data.
+
+The original software is available under [Apache-2.0](LICENSE). Read the
+[rights notice](README.md#rights-and-reuse) and [third-party notices](THIRD_PARTY_NOTICES.md).
+Link to source material instead of uploading recordings, thumbnails,
 transcripts or university logos. Reporting a source does not publish it.

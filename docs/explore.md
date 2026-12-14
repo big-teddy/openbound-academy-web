@@ -6,6 +6,11 @@ Explore this sample in your browser. The screenshots are from the Korean
 interface, with an English guide below. The university links open the original
 course pages. This is a walkthrough, not a live enrollment or publication list.
 
+**To reproduce the screenshots**, use the [local sample](../README.md#try-the-web-app)
+with only `OPENBOUND_LOCAL_CATALOG_PILOT=1` in a fresh shell. The separate
+outline review example has all 35 Linear Algebra recordings. This tour
+uses a smaller catalog to show how to spot a gap.
+
 **[Philosophy](#start-with-lecture-one)** · **[Programming](#compare-two-courses)** · **[Environmental studies](#follow-a-different-subject)**
 
 ## Start with Lecture One
@@ -27,7 +32,7 @@ records those facts separately.
 <details>
 <summary>Follow along in the local app</summary>
 
-From **홈** (Home), select the third featured course, **철학 개론**.
+From **홈** (Home), select **철학 개론** or search for **General Philosophy**.
 Choose **강의 살펴보기** (View course), then **목차** (Outline).
 Look up **7** to find the session on free will. Clear the search to see
 all eight again. Switch to **자료** (Materials) to find the university links.
