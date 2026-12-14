@@ -1,0 +1,2776 @@
+{
+  "schemaVersion": 1,
+  "fixtureType": "collection_onboarding_inventory",
+  "checkedAt": "2026-07-31",
+  "sourcePolicy": {
+    "authority": "official_course_page",
+    "channelUploadsAreDiscoveryOnly": true,
+    "autoPublish": false,
+    "excludedProductSources": [
+      "harvard_cs50"
+    ]
+  },
+  "collections": [
+    {
+      "collectionId": "mit-6-006-2011f",
+      "sourceProgramKey": "mit_ocw",
+      "title": "6.006 Introduction to Algorithms",
+      "courseCode": "6.006",
+      "academicEdition": "Fall 2011",
+      "authorityLevel": "A3",
+      "canonicalAuthorityUrl": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/video_galleries/lecture-videos/",
+      "inventoryScope": "ordered_lecture_videos",
+      "refreshStrategy": "official_page_diff",
+      "watchStatus": "candidate",
+      "rightsStatus": "pending_item_review",
+      "publicationState": "hold",
+      "autoPublish": false,
+      "items": [
+        {
+          "position": 1,
+          "sourceKey": "lecture-1",
+          "sourceDisplayLabel": "Lecture 1",
+          "title": "Algorithmic Thinking, Peak Finding",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-1-algorithmic-thinking-peak-finding/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "HtSuA80QTyo",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 2,
+          "sourceKey": "lecture-2",
+          "sourceDisplayLabel": "Lecture 2",
+          "title": "Models of Computation, Document Distance",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-2-models-of-computation-document-distance/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "Zc54gFhdpLA",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 3,
+          "sourceKey": "lecture-3",
+          "sourceDisplayLabel": "Lecture 3",
+          "title": "Insertion Sort, Merge Sort",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-3-insertion-sort-merge-sort/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "Kg4bqzAqRBM",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 4,
+          "sourceKey": "lecture-4",
+          "sourceDisplayLabel": "Lecture 4",
+          "title": "Heaps and Heap Sort",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-4-heaps-and-heap-sort/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "B7hVxCmfPtM",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 5,
+          "sourceKey": "lecture-5",
+          "sourceDisplayLabel": "Lecture 5",
+          "title": "Binary Search Trees, BST Sort",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-5-binary-search-trees-bst-sort/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "9Jry5-82I68",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 6,
+          "sourceKey": "lecture-6",
+          "sourceDisplayLabel": "Lecture 6",
+          "title": "AVL Trees, AVL Sort",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-6-avl-trees-avl-sort/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "FNeL18KsWPc",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 7,
+          "sourceKey": "lecture-7",
+          "sourceDisplayLabel": "Lecture 7",
+          "title": "Counting Sort, Radix Sort, Lower Bounds for Sorting",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-7-counting-sort-radix-sort-lower-bounds-for-sorting/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "Nz1KZXbghj8",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 8,
+          "sourceKey": "lecture-8",
+          "sourceDisplayLabel": "Lecture 8",
+          "title": "Hashing with Chaining",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-8-hashing-with-chaining/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "0M_kIqhwbFo",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 9,
+          "sourceKey": "lecture-9",
+          "sourceDisplayLabel": "Lecture 9",
+          "title": "Table Doubling, Karp-Rabin",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-9-table-doubling-karp-rabin/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "BRO7mVIFt08",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 10,
+          "sourceKey": "lecture-10",
+          "sourceDisplayLabel": "Lecture 10",
+          "title": "Open Addressing, Cryptographic Hashing",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-10-open-addressing-cryptographic-hashing/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "rvdJDijO2Ro",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 11,
+          "sourceKey": "lecture-11",
+          "sourceDisplayLabel": "Lecture 11",
+          "title": "Integer Arithmetic, Karatsuba Multiplication",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-11-integer-arithmetic-karatsuba-multiplication/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "eCaXlAaN2uE",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 12,
+          "sourceKey": "lecture-12",
+          "sourceDisplayLabel": "Lecture 12",
+          "title": "Square Roots, Newton's Method",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-12-square-roots-newtons-method/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "2YeJ-5UAke8",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 13,
+          "sourceKey": "lecture-13",
+          "sourceDisplayLabel": "Lecture 13",
+          "title": "Breadth-First Search (BFS)",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-13-breadth-first-search-bfs/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "s-CYnVz-uh4",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 14,
+          "sourceKey": "lecture-14",
+          "sourceDisplayLabel": "Lecture 14",
+          "title": "Depth-First Search (DFS), Topological Sort",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-14-depth-first-search-dfs-topological-sort/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "AfSk24UTFS8",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 15,
+          "sourceKey": "lecture-15",
+          "sourceDisplayLabel": "Lecture 15",
+          "title": "Single-Source Shortest Paths Problem",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-15-single-source-shortest-paths-problem/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "Aa2sqUhIn-E",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 16,
+          "sourceKey": "lecture-16",
+          "sourceDisplayLabel": "Lecture 16",
+          "title": "Dijkstra",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-16-dijkstra/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "2E7MmKv0Y24",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 17,
+          "sourceKey": "lecture-17",
+          "sourceDisplayLabel": "Lecture 17",
+          "title": "Bellman-Ford",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-17-bellman-ford/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "ozsuci5pIso",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 18,
+          "sourceKey": "lecture-18",
+          "sourceDisplayLabel": "Lecture 18",
+          "title": "Speeding up Dijkstra",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-18-speeding-up-dijkstra/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "CHvQ3q_gJ7E",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 19,
+          "sourceKey": "lecture-19",
+          "sourceDisplayLabel": "Lecture 19",
+          "title": "Dynamic Programming I: Fibonacci, Shortest Paths",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-19-dynamic-programming-i-fibonacci-shortest-paths/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "OQ5jsbhAv_M",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 20,
+          "sourceKey": "lecture-20",
+          "sourceDisplayLabel": "Lecture 20",
+          "title": "Dynamic Programming II: Text Justification, Blackjack",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-20-dynamic-programming-ii-text-justification-blackjack/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "ENyox7kNKeY",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 21,
+          "sourceKey": "lecture-21",
+          "sourceDisplayLabel": "Lecture 21",
+          "title": "Dynamic Programming III: Parenthesization, Edit Distance, Knapsack",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-21-dp-iii-parenthesization-edit-distance-knapsack/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "ocZMDMZwhCY",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 22,
+          "sourceKey": "lecture-22",
+          "sourceDisplayLabel": "Lecture 22",
+          "title": "Dynamic Programming IV: Guitar Fingering, Tetris, Super Mario Bros.",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-22-dp-iv-guitar-fingering-tetris-super-mario-bros/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "tp4_UXaVyx8",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 23,
+          "sourceKey": "lecture-23",
+          "sourceDisplayLabel": "Lecture 23",
+          "title": "Computational Complexity",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-23-computational-complexity/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "moPtwq_cVH8",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 24,
+          "sourceKey": "lecture-24",
+          "sourceDisplayLabel": "Lecture 24",
+          "title": "Topics in Algorithms Research",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/resources/lecture-24-topics-in-algorithms-research/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "hkAONP0aC9w",
+            "verification": "official_page_binding"
+          }
+        }
+      ]
+    },
+    {
+      "collectionId": "mit-18-06-2010s",
+      "sourceProgramKey": "mit_ocw",
+      "title": "18.06 Linear Algebra",
+      "courseCode": "18.06",
+      "academicEdition": "Spring 2010",
+      "mediaRecordedEdition": "Fall 1999",
+      "authorityLevel": "A3",
+      "canonicalAuthorityUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-videos/",
+      "inventoryScope": "ordered_lecture_videos",
+      "refreshStrategy": "official_page_diff",
+      "watchStatus": "candidate",
+      "rightsStatus": "pending_item_review",
+      "publicationState": "hold",
+      "autoPublish": false,
+      "items": [
+        {
+          "position": 1,
+          "sourceKey": "lecture-1",
+          "sourceDisplayLabel": "Lecture 1",
+          "title": "The geometry of linear equations",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-1-the-geometry-of-linear-equations/"
+        },
+        {
+          "position": 2,
+          "sourceKey": "lecture-2",
+          "sourceDisplayLabel": "Lecture 2",
+          "title": "Elimination with matrices",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-2-elimination-with-matrices/"
+        },
+        {
+          "position": 3,
+          "sourceKey": "lecture-3",
+          "sourceDisplayLabel": "Lecture 3",
+          "title": "Multiplication and inverse matrices",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-3-multiplication-and-inverse-matrices/"
+        },
+        {
+          "position": 4,
+          "sourceKey": "lecture-4",
+          "sourceDisplayLabel": "Lecture 4",
+          "title": "Factorization into A = LU",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-4-factorization-into-a-lu/"
+        },
+        {
+          "position": 5,
+          "sourceKey": "lecture-5",
+          "sourceDisplayLabel": "Lecture 5",
+          "title": "Transposes, permutations, spaces R^n",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-5-transposes-permutations-spaces-r-n/"
+        },
+        {
+          "position": 6,
+          "sourceKey": "lecture-6",
+          "sourceDisplayLabel": "Lecture 6",
+          "title": "Column space and nullspace",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-6-column-space-and-nullspace/"
+        },
+        {
+          "position": 7,
+          "sourceKey": "lecture-7",
+          "sourceDisplayLabel": "Lecture 7",
+          "title": "Solving Ax = 0: pivot variables, special solutions",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-7-solving-ax-0-pivot-variables-special-solutions/"
+        },
+        {
+          "position": 8,
+          "sourceKey": "lecture-8",
+          "sourceDisplayLabel": "Lecture 8",
+          "title": "Solving Ax = b: row reduced form R",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-8-solving-ax-b-row-reduced-form-r/"
+        },
+        {
+          "position": 9,
+          "sourceKey": "lecture-9",
+          "sourceDisplayLabel": "Lecture 9",
+          "title": "Independence, basis, and dimension",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-9-independence-basis-and-dimension/"
+        },
+        {
+          "position": 10,
+          "sourceKey": "lecture-10",
+          "sourceDisplayLabel": "Lecture 10",
+          "title": "The four fundamental subspaces",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-10-the-four-fundamental-subspaces/"
+        },
+        {
+          "position": 11,
+          "sourceKey": "lecture-11",
+          "sourceDisplayLabel": "Lecture 11",
+          "title": "Matrix spaces; rank 1; small world graphs",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-11-matrix-spaces-rank-1-small-world-graphs/"
+        },
+        {
+          "position": 12,
+          "sourceKey": "lecture-12",
+          "sourceDisplayLabel": "Lecture 12",
+          "title": "Graphs, networks, incidence matrices",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-12-graphs-networks-incidence-matrices/"
+        },
+        {
+          "position": 13,
+          "sourceKey": "lecture-13",
+          "sourceDisplayLabel": "Lecture 13",
+          "title": "Quiz 1 review",
+          "unitKind": "review_lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-13-quiz-1-review/"
+        },
+        {
+          "position": 14,
+          "sourceKey": "lecture-14",
+          "sourceDisplayLabel": "Lecture 14",
+          "title": "Orthogonal vectors and subspaces",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-14-orthogonal-vectors-and-subspaces/"
+        },
+        {
+          "position": 15,
+          "sourceKey": "lecture-15",
+          "sourceDisplayLabel": "Lecture 15",
+          "title": "Projections onto subspaces",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-15-projections-onto-subspaces/"
+        },
+        {
+          "position": 16,
+          "sourceKey": "lecture-16",
+          "sourceDisplayLabel": "Lecture 16",
+          "title": "Projection matrices and least squares",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-16-projection-matrices-and-least-squares/"
+        },
+        {
+          "position": 17,
+          "sourceKey": "lecture-17",
+          "sourceDisplayLabel": "Lecture 17",
+          "title": "Orthogonal matrices and Gram-Schmidt",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-17-orthogonal-matrices-and-gram-schmidt/"
+        },
+        {
+          "position": 18,
+          "sourceKey": "lecture-18",
+          "sourceDisplayLabel": "Lecture 18",
+          "title": "Properties of determinants",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-18-properties-of-determinants/"
+        },
+        {
+          "position": 19,
+          "sourceKey": "lecture-19",
+          "sourceDisplayLabel": "Lecture 19",
+          "title": "Determinant formulas and cofactors",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-19-determinant-formulas-and-cofactors/"
+        },
+        {
+          "position": 20,
+          "sourceKey": "lecture-20",
+          "sourceDisplayLabel": "Lecture 20",
+          "title": "Cramer's rule, inverse matrix, and volume",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-20-cramers-rule-inverse-matrix-and-volume/"
+        },
+        {
+          "position": 21,
+          "sourceKey": "lecture-21",
+          "sourceDisplayLabel": "Lecture 21",
+          "title": "Eigenvalues and eigenvectors",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-21-eigenvalues-and-eigenvectors/"
+        },
+        {
+          "position": 22,
+          "sourceKey": "lecture-22",
+          "sourceDisplayLabel": "Lecture 22",
+          "title": "Diagonalization and powers of A",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-22-diagonalization-and-powers-of-a/"
+        },
+        {
+          "position": 23,
+          "sourceKey": "lecture-23",
+          "sourceDisplayLabel": "Lecture 23",
+          "title": "Differential equations and exp(At)",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-23-differential-equations-and-exp-at/"
+        },
+        {
+          "position": 24,
+          "sourceKey": "lecture-24",
+          "sourceDisplayLabel": "Lecture 24",
+          "title": "Markov matrices; fourier series",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-24-markov-matrices-fourier-series/"
+        },
+        {
+          "position": 25,
+          "sourceKey": "lecture-24b",
+          "sourceDisplayLabel": "Lecture 24b",
+          "title": "Quiz 2 review",
+          "unitKind": "review_lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-24b-quiz-2-review/"
+        },
+        {
+          "position": 26,
+          "sourceKey": "lecture-25",
+          "sourceDisplayLabel": "Lecture 25",
+          "title": "Symmetric matrices and positive definiteness",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-25-symmetric-matrices-and-positive-definiteness/"
+        },
+        {
+          "position": 27,
+          "sourceKey": "lecture-26",
+          "sourceDisplayLabel": "Lecture 26",
+          "title": "Complex matrices; fast fourier transform",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-26-complex-matrices-fast-fourier-transform/"
+        },
+        {
+          "position": 28,
+          "sourceKey": "lecture-27",
+          "sourceDisplayLabel": "Lecture 27",
+          "title": "Positive definite matrices and minima",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-27-positive-definite-matrices-and-minima/"
+        },
+        {
+          "position": 29,
+          "sourceKey": "lecture-28",
+          "sourceDisplayLabel": "Lecture 28",
+          "title": "Similar matrices and Jordan form",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-28-similar-matrices-and-jordan-form/"
+        },
+        {
+          "position": 30,
+          "sourceKey": "lecture-29",
+          "sourceDisplayLabel": "Lecture 29",
+          "title": "Singular value decomposition",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-29-singular-value-decomposition/"
+        },
+        {
+          "position": 31,
+          "sourceKey": "lecture-30",
+          "sourceDisplayLabel": "Lecture 30",
+          "title": "Linear transformations and their matrices",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-30-linear-transformations-and-their-matrices/"
+        },
+        {
+          "position": 32,
+          "sourceKey": "lecture-31",
+          "sourceDisplayLabel": "Lecture 31",
+          "title": "Change of basis; image compression",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-31-change-of-basis-image-compression/"
+        },
+        {
+          "position": 33,
+          "sourceKey": "lecture-32",
+          "sourceDisplayLabel": "Lecture 32",
+          "title": "Quiz 3 review",
+          "unitKind": "review_lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-32-quiz-3-review/"
+        },
+        {
+          "position": 34,
+          "sourceKey": "lecture-33",
+          "sourceDisplayLabel": "Lecture 33",
+          "title": "Left and right inverses; pseudoinverse",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-33-left-and-right-inverses-pseudoinverse/"
+        },
+        {
+          "position": 35,
+          "sourceKey": "lecture-34",
+          "sourceDisplayLabel": "Lecture 34",
+          "title": "Final course review",
+          "unitKind": "review_lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-34-final-course-review/"
+        }
+      ]
+    },
+    {
+      "collectionId": "mit-8-01sc-2016f",
+      "sourceProgramKey": "mit_ocw",
+      "title": "8.01SC Classical Mechanics",
+      "courseCode": "8.01SC",
+      "academicEdition": "Fall 2016",
+      "authorityLevel": "A3",
+      "canonicalAuthorityUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/",
+      "inventoryScope": "ordered_learning_outline",
+      "refreshStrategy": "official_page_diff",
+      "watchStatus": "candidate",
+      "rightsStatus": "pending_item_review",
+      "publicationState": "hold",
+      "autoPublish": false,
+      "items": [
+        {
+          "position": 1,
+          "moduleKey": "review-vectors",
+          "sourceKey": "review-vectors-lesson-0",
+          "sourceDisplayLabel": "Lesson 0",
+          "title": "Vectors",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/review-vectors/0-1-vectors-vs--scalars/"
+        },
+        {
+          "position": 2,
+          "moduleKey": "week-1",
+          "sourceKey": "week-1-week-1-introduction",
+          "sourceDisplayLabel": "Week 1 Introduction",
+          "title": "Week 1 Introduction",
+          "unitKind": "week_introduction",
+          "requiredInPath": false,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/week-1-introduction/"
+        },
+        {
+          "position": 3,
+          "moduleKey": "week-1",
+          "sourceKey": "week-1-lesson-1",
+          "sourceDisplayLabel": "Lesson 1",
+          "title": "1D Kinematics - Position and Velocity",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/1-1-coordinate-systems-and-unit-vectors-in-1d-position-vector-in-1d/"
+        },
+        {
+          "position": 4,
+          "moduleKey": "week-1",
+          "sourceKey": "week-1-lesson-2",
+          "sourceDisplayLabel": "Lesson 2",
+          "title": "1D Kinematics - Acceleration",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/2-1-introduction-to-acceleration/"
+        },
+        {
+          "position": 5,
+          "moduleKey": "week-1",
+          "sourceKey": "week-1-lesson-3",
+          "sourceDisplayLabel": "Lesson 3",
+          "title": "2D Kinematics",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/3-1-coordinate-system-and-position-vector-in-2d/"
+        },
+        {
+          "position": 6,
+          "moduleKey": "week-1",
+          "sourceKey": "week-1-week-1-worked-examples",
+          "sourceDisplayLabel": "Week 1 Worked Examples",
+          "title": "Week 1 Worked Examples",
+          "unitKind": "worked_example",
+          "requiredInPath": false,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/ps.1.1-three-questions-before-starting/"
+        },
+        {
+          "position": 7,
+          "moduleKey": "week-2",
+          "sourceKey": "week-2-week-2-introduction",
+          "sourceDisplayLabel": "Week 2 Introduction",
+          "title": "Week 2 Introduction",
+          "unitKind": "week_introduction",
+          "requiredInPath": false,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-2-newtons-laws/week-2-introduction/"
+        },
+        {
+          "position": 8,
+          "moduleKey": "week-2",
+          "sourceKey": "week-2-lesson-4",
+          "sourceDisplayLabel": "Lesson 4",
+          "title": "Newton's Laws of Motion",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-2-newtons-laws/4-1-newtons-first-and-second-laws/"
+        },
+        {
+          "position": 9,
+          "moduleKey": "week-2",
+          "sourceKey": "week-2-lesson-5",
+          "sourceDisplayLabel": "Lesson 5",
+          "title": "Gravity",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-2-newtons-laws/5-1-universal-law-of-gravitation/"
+        },
+        {
+          "position": 10,
+          "moduleKey": "week-2",
+          "sourceKey": "week-2-lesson-6",
+          "sourceDisplayLabel": "Lesson 6",
+          "title": "Contact Forces",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-2-newtons-laws/6-1-contact-forces/"
+        },
+        {
+          "position": 11,
+          "moduleKey": "week-2",
+          "sourceKey": "week-2-lesson-7",
+          "sourceDisplayLabel": "Lesson 7",
+          "title": "Tension and Springs",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-2-newtons-laws/7-1-pushing-pulling-and-tension/"
+        },
+        {
+          "position": 12,
+          "moduleKey": "week-2",
+          "sourceKey": "week-2-deep-dive",
+          "sourceDisplayLabel": "Deep Dive",
+          "title": "Friction",
+          "unitKind": "deep_dive",
+          "requiredInPath": false,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-2-newtons-laws/dd-1-1-friction-at-the-nanoscale/"
+        },
+        {
+          "position": 13,
+          "moduleKey": "week-2",
+          "sourceKey": "week-2-week-2-worked-examples",
+          "sourceDisplayLabel": "Week 2 Worked Examples",
+          "title": "Week 2 Worked Examples",
+          "unitKind": "worked_example",
+          "requiredInPath": false,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-2-newtons-laws/ps-2-1-worked-example-sliding-block/"
+        },
+        {
+          "position": 14,
+          "moduleKey": "week-3",
+          "sourceKey": "week-3-week-3-introduction",
+          "sourceDisplayLabel": "Week 3 Introduction",
+          "title": "Week 3 Introduction",
+          "unitKind": "week_introduction",
+          "requiredInPath": false,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-3-circular-motion/week-3-introduction/"
+        },
+        {
+          "position": 15,
+          "moduleKey": "week-3",
+          "sourceKey": "week-3-lesson-8",
+          "sourceDisplayLabel": "Lesson 8",
+          "title": "Circular Motion - Position and Velocity",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-3-circular-motion/8-1-polar-coordinates/"
+        },
+        {
+          "position": 16,
+          "moduleKey": "week-3",
+          "sourceKey": "week-3-lesson-9",
+          "sourceDisplayLabel": "Lesson 9",
+          "title": "Uniform Circular Motion",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-3-circular-motion/9-1-uniform-circular-motion/"
+        },
+        {
+          "position": 17,
+          "moduleKey": "week-3",
+          "sourceKey": "week-3-lesson-10",
+          "sourceDisplayLabel": "Lesson 10",
+          "title": "Circular Motion – Acceleration",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-3-circular-motion/10-1-circular-motion-2013-acceleration/"
+        },
+        {
+          "position": 18,
+          "moduleKey": "week-3",
+          "sourceKey": "week-3-lesson-11",
+          "sourceDisplayLabel": "Lesson 11",
+          "title": "Newton's 2nd Law and Circular Motion",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-3-circular-motion/11-1-newtons-2nd-law-and-circular-motion/"
+        },
+        {
+          "position": 19,
+          "moduleKey": "week-3",
+          "sourceKey": "week-3-week-3-worked-example",
+          "sourceDisplayLabel": "Week 3 Worked Example",
+          "title": "Week 3 Worked Example",
+          "unitKind": "worked_example",
+          "requiredInPath": false,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-3-circular-motion/ps-3-1-worked-example-orbital-circular-motion/"
+        },
+        {
+          "position": 20,
+          "moduleKey": "week-4",
+          "sourceKey": "week-4-week-4-introduction",
+          "sourceDisplayLabel": "Week 4 Introduction",
+          "title": "Week 4 Introduction",
+          "unitKind": "week_introduction",
+          "requiredInPath": false,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-4-drag-forces-constraints-and-continuous-systems/week-4-introduction/"
+        },
+        {
+          "position": 21,
+          "moduleKey": "week-4",
+          "sourceKey": "week-4-lesson-12",
+          "sourceDisplayLabel": "Lesson 12",
+          "title": "Pulleys and Constraints",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-4-drag-forces-constraints-and-continuous-systems/12-1-pulley-problems-part-i-set-up-the-equations/"
+        },
+        {
+          "position": 22,
+          "moduleKey": "week-4",
+          "sourceKey": "week-4-lesson-13",
+          "sourceDisplayLabel": "Lesson 13",
+          "title": "Massive Rope",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-4-drag-forces-constraints-and-continuous-systems/13-1-rope-hanging-between-trees/"
+        },
+        {
+          "position": 23,
+          "moduleKey": "week-4",
+          "sourceKey": "week-4-lesson-14",
+          "sourceDisplayLabel": "Lesson 14",
+          "title": "Resistive Forces",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-4-drag-forces-constraints-and-continuous-systems/14-1-intro-to-resistive-forces/"
+        },
+        {
+          "position": 24,
+          "moduleKey": "week-5",
+          "sourceKey": "week-5-week-5-introduction",
+          "sourceDisplayLabel": "Week 5 Introduction",
+          "title": "Week 5 Introduction",
+          "unitKind": "week_introduction",
+          "requiredInPath": false,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-5-momentum-and-impulse/week-5-introduction/"
+        },
+        {
+          "position": 25,
+          "moduleKey": "week-5",
+          "sourceKey": "week-5-lesson-15",
+          "sourceDisplayLabel": "Lesson 15",
+          "title": "Momentum and Impulse",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-5-momentum-and-impulse/15-1-momentum-and-impulse/"
+        },
+        {
+          "position": 26,
+          "moduleKey": "week-5",
+          "sourceKey": "week-5-lesson-16",
+          "sourceDisplayLabel": "Lesson 16",
+          "title": "Conservation of Momentum",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-5-momentum-and-impulse/16-1-conservation-of-momentum/"
+        },
+        {
+          "position": 27,
+          "moduleKey": "week-5",
+          "sourceKey": "week-5-lesson-17",
+          "sourceDisplayLabel": "Lesson 17",
+          "title": "Center of Mass and Motion",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-5-momentum-and-impulse/17-1-definition-of-the-center-of-mass/"
+        },
+        {
+          "position": 28,
+          "moduleKey": "week-6",
+          "sourceKey": "week-6-week-6-introduction",
+          "sourceDisplayLabel": "Week 6 Introduction",
+          "title": "Week 6 Introduction",
+          "unitKind": "week_introduction",
+          "requiredInPath": false,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-6-continuous-mass-transfer/week-6-introduction/"
+        },
+        {
+          "position": 29,
+          "moduleKey": "week-6",
+          "sourceKey": "week-6-lesson-18",
+          "sourceDisplayLabel": "Lesson 18",
+          "title": "Relative Velocity and Recoil",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-6-continuous-mass-transfer/18-1-relative-velocity/"
+        },
+        {
+          "position": 30,
+          "moduleKey": "week-6",
+          "sourceKey": "week-6-lesson-19",
+          "sourceDisplayLabel": "Lesson 19",
+          "title": "Continuous Mass Transfer",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-6-continuous-mass-transfer/19-1-rocket-problem-1-set-up-the-problem/"
+        },
+        {
+          "position": 31,
+          "moduleKey": "week-6",
+          "sourceKey": "week-6-week-6-worked-examples",
+          "sourceDisplayLabel": "Week 6 Worked Examples",
+          "title": "Week 6 Worked Examples",
+          "unitKind": "worked_example",
+          "requiredInPath": false,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-6-continuous-mass-transfer/ps-6-1-rocket-sled-problem/"
+        },
+        {
+          "position": 32,
+          "moduleKey": "week-7",
+          "sourceKey": "week-7-week-7-introduction",
+          "sourceDisplayLabel": "Week 7 Introduction",
+          "title": "Week 7 Introduction",
+          "unitKind": "week_introduction",
+          "requiredInPath": false,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-7-kinetic-energy-and-work/week-7-introduction/"
+        },
+        {
+          "position": 33,
+          "moduleKey": "week-7",
+          "sourceKey": "week-7-lesson-20",
+          "sourceDisplayLabel": "Lesson 20",
+          "title": "Kinetic Energy and Work in 1D",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-7-kinetic-energy-and-work/20-1-kinetic-energy/"
+        },
+        {
+          "position": 34,
+          "moduleKey": "week-7",
+          "sourceKey": "week-7-lesson-21",
+          "sourceDisplayLabel": "Lesson 21",
+          "title": "Kinetic Energy and Work in 2D and 3D",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-7-kinetic-energy-and-work/21-1-scalar-product-properties/"
+        },
+        {
+          "position": 35,
+          "moduleKey": "week-7",
+          "sourceKey": "week-7-lesson-22",
+          "sourceDisplayLabel": "Lesson 22",
+          "title": "Conservative and Non-Conservative Forces",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-7-kinetic-energy-and-work/22-1-path-independence-gravity/"
+        },
+        {
+          "position": 36,
+          "moduleKey": "week-7",
+          "sourceKey": "week-7-week-7-worked-example",
+          "sourceDisplayLabel": "Week 7 Worked Example",
+          "title": "Week 7 Worked Example",
+          "unitKind": "worked_example",
+          "requiredInPath": false,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-7-kinetic-energy-and-work/ps-7-1-worked-example-collision-and-sliding-on-a-rough-surface/"
+        },
+        {
+          "position": 37,
+          "moduleKey": "week-8",
+          "sourceKey": "week-8-week-8-introduction",
+          "sourceDisplayLabel": "Week 8 Introduction",
+          "title": "Week 8 Introduction",
+          "unitKind": "week_introduction",
+          "requiredInPath": false,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-8-potential-energy-and-energy-conservation/week-8-introduction/"
+        },
+        {
+          "position": 38,
+          "moduleKey": "week-8",
+          "sourceKey": "week-8-lesson-23",
+          "sourceDisplayLabel": "Lesson 23",
+          "title": "Potential Energy",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-8-potential-energy-and-energy-conservation/23-1-introduction-to-potential-energy/"
+        },
+        {
+          "position": 39,
+          "moduleKey": "week-8",
+          "sourceKey": "week-8-lesson-24",
+          "sourceDisplayLabel": "Lesson 24",
+          "title": "Conservation of Energy",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-8-potential-energy-and-energy-conservation/24-1-mechanical-energy-and-energy-conservation/"
+        },
+        {
+          "position": 40,
+          "moduleKey": "week-8",
+          "sourceKey": "week-8-lesson-25",
+          "sourceDisplayLabel": "Lesson 25",
+          "title": "Potential Energy Diagrams",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-8-potential-energy-and-energy-conservation/25-1-force-is-the-derivative-of-potential/"
+        },
+        {
+          "position": 41,
+          "moduleKey": "week-9",
+          "sourceKey": "week-9-week-9-introduction",
+          "sourceDisplayLabel": "Week 9 Introduction",
+          "title": "Week 9 Introduction",
+          "unitKind": "week_introduction",
+          "requiredInPath": false,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-9-collision-theory/week-9-introduction/"
+        },
+        {
+          "position": 42,
+          "moduleKey": "week-9",
+          "sourceKey": "week-9-lesson-26",
+          "sourceDisplayLabel": "Lesson 26",
+          "title": "Types of Collision",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-9-collision-theory/26-1-momentum-in-collisions/"
+        },
+        {
+          "position": 43,
+          "moduleKey": "week-9",
+          "sourceKey": "week-9-lesson-27",
+          "sourceDisplayLabel": "Lesson 27",
+          "title": "Elastic Collisions",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-9-collision-theory/27-1-worked-example-elastic-1d-collision/"
+        },
+        {
+          "position": 44,
+          "moduleKey": "week-9",
+          "sourceKey": "week-9-deep-dive",
+          "sourceDisplayLabel": "Deep Dive",
+          "title": "Center of Mass Reference Frame",
+          "unitKind": "deep_dive",
+          "requiredInPath": false,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-9-collision-theory/dd-2-1-position-in-the-cm-frame/"
+        },
+        {
+          "position": 45,
+          "moduleKey": "week-10",
+          "sourceKey": "week-10-week-10-introduction",
+          "sourceDisplayLabel": "Week 10 Introduction",
+          "title": "Week 10 Introduction",
+          "unitKind": "week_introduction",
+          "requiredInPath": false,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-10-rotational-motion/week-10-introduction/"
+        },
+        {
+          "position": 46,
+          "moduleKey": "week-10",
+          "sourceKey": "week-10-lesson-28",
+          "sourceDisplayLabel": "Lesson 28",
+          "title": "Motion of a Rigid Body",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-10-rotational-motion/28-1-rigid-bodies/"
+        },
+        {
+          "position": 47,
+          "moduleKey": "week-10",
+          "sourceKey": "week-10-lesson-29",
+          "sourceDisplayLabel": "Lesson 29",
+          "title": "Moment of Inertia",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-10-rotational-motion/29-1-kinetic-energy-of-rotation/"
+        },
+        {
+          "position": 48,
+          "moduleKey": "week-10",
+          "sourceKey": "week-10-lesson-30",
+          "sourceDisplayLabel": "Lesson 30",
+          "title": "Torque",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-10-rotational-motion/30-1-introduction-to-torque-and-rotational-dynamics/"
+        },
+        {
+          "position": 49,
+          "moduleKey": "week-10",
+          "sourceKey": "week-10-lesson-31",
+          "sourceDisplayLabel": "Lesson 31",
+          "title": "Rotational Dynamics",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-10-rotational-motion/31-1-relationship-between-torque-and-angular-acceleration/"
+        },
+        {
+          "position": 50,
+          "moduleKey": "week-10",
+          "sourceKey": "week-10-week-10-worked-example",
+          "sourceDisplayLabel": "Week 10 Worked Example",
+          "title": "Week 10 Worked Example",
+          "unitKind": "worked_example",
+          "requiredInPath": false,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-10-rotational-motion/ps-10-1-blocks-and-massive-pulley/"
+        },
+        {
+          "position": 51,
+          "moduleKey": "week-11",
+          "sourceKey": "week-11-week-11-introduction",
+          "sourceDisplayLabel": "Week 11 Introduction",
+          "title": "Week 11 Introduction",
+          "unitKind": "week_introduction",
+          "requiredInPath": false,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-11-angular-momentum/week-11-introduction/"
+        },
+        {
+          "position": 52,
+          "moduleKey": "week-11",
+          "sourceKey": "week-11-lesson-32",
+          "sourceDisplayLabel": "Lesson 32",
+          "title": "Angular Momentum of a Point Particle",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-11-angular-momentum/32-1-angular-momentum-for-a-point-particle/"
+        },
+        {
+          "position": 53,
+          "moduleKey": "week-11",
+          "sourceKey": "week-11-lesson-33",
+          "sourceDisplayLabel": "Lesson 33",
+          "title": "Angular Momentum of a Rigid Body",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-11-angular-momentum/33-1-worked-example-angular-momentum-of-2-rotating-point-particles/"
+        },
+        {
+          "position": 54,
+          "moduleKey": "week-11",
+          "sourceKey": "week-11-lesson-34",
+          "sourceDisplayLabel": "Lesson 34",
+          "title": "Torque and Angular Impulse",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-11-angular-momentum/34-1-torque-causes-angular-momentum-to-change-point-particle/"
+        },
+        {
+          "position": 55,
+          "moduleKey": "week-12",
+          "sourceKey": "week-12-week-12-introduction",
+          "sourceDisplayLabel": "Week 12 Introduction",
+          "title": "Week 12 Introduction",
+          "unitKind": "week_introduction",
+          "requiredInPath": false,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-12-rotations-and-translation-rolling/week-12-introduction/"
+        },
+        {
+          "position": 56,
+          "moduleKey": "week-12",
+          "sourceKey": "week-12-lesson-35",
+          "sourceDisplayLabel": "Lesson 35",
+          "title": "Rolling Kinematics",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-12-rotations-and-translation-rolling/35-1-translation-and-rotation-of-a-wheel/"
+        },
+        {
+          "position": 57,
+          "moduleKey": "week-12",
+          "sourceKey": "week-12-lesson-36",
+          "sourceDisplayLabel": "Lesson 36",
+          "title": "Rolling Dynamics",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-12-rotations-and-translation-rolling/36-1-friction-on-a-rolling-wheel/"
+        },
+        {
+          "position": 58,
+          "moduleKey": "week-12",
+          "sourceKey": "week-12-lesson-37",
+          "sourceDisplayLabel": "Lesson 37",
+          "title": "Rolling Kinetic Energy & Angular Momentum",
+          "unitKind": "lesson",
+          "requiredInPath": true,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-12-rotations-and-translation-rolling/37-1-kinetic-energy-of-translation-and-rotation/"
+        },
+        {
+          "position": 59,
+          "moduleKey": "week-12",
+          "sourceKey": "week-12-deep-dive",
+          "sourceDisplayLabel": "Deep Dive",
+          "title": "Gyroscopes",
+          "unitKind": "deep_dive",
+          "requiredInPath": false,
+          "availability": "official_outline_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-12-rotations-and-translation-rolling/dd-3-1-gyroscopes-1-free-body-diagrams-torque-and-rotating-vectors/"
+        }
+      ]
+    },
+    {
+      "collectionId": "mit-22-04j-2025f",
+      "sourceProgramKey": "mit_ocw",
+      "title": "22.04J Social Problems of Nuclear Energy",
+      "courseCode": "22.04J",
+      "academicEdition": "Fall 2025",
+      "authorityLevel": "A3",
+      "canonicalAuthorityUrl": "https://ocw.mit.edu/courses/22-04j-social-problems-of-nuclear-energy-fall-2025/video_galleries/lecture-videos/",
+      "inventoryScope": "ordered_lecture_videos",
+      "refreshStrategy": "official_page_diff",
+      "watchStatus": "candidate",
+      "rightsStatus": "pending_item_review",
+      "publicationState": "hold",
+      "autoPublish": false,
+      "items": [
+        {
+          "position": 1,
+          "sourceKey": "lecture-1",
+          "sourceDisplayLabel": "Lecture 1",
+          "title": "Introduction to 22.04 and the History of Nuclear Power",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/22-04j-social-problems-of-nuclear-energy-fall-2025/resources/mit22_04f25_lec01_1080p_mp4/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "Z8dKcaVFTsA",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 2,
+          "sourceKey": "lecture-2",
+          "sourceDisplayLabel": "Lecture 2",
+          "title": "Nuclear Technology 101",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/22-04j-social-problems-of-nuclear-energy-fall-2025/resources/mit22_04f25_lec02_1080p_mp4/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "Z3lJSYlwv98",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 3,
+          "sourceKey": "lecture-3",
+          "sourceDisplayLabel": "Lecture 3",
+          "title": "How Should We Join Climate Change to Energy Policy?",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/22-04j-social-problems-of-nuclear-energy-fall-2025/resources/mit22_04f25_lec03_1080p_mp4/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "3zIzgJK1mwY",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 4,
+          "sourceKey": "lecture-4",
+          "sourceDisplayLabel": "Lecture 4",
+          "title": "The Capital Cost of Nuclear Power",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/22-04j-social-problems-of-nuclear-energy-fall-2025/resources/mit22_04f25_lec04_1080p_mp4/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "Vrl7jCTJNv8",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 5,
+          "sourceKey": "lecture-5",
+          "sourceDisplayLabel": "Lecture 5",
+          "title": "Can Nuclear Compete Given Decarbonization?",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/22-04j-social-problems-of-nuclear-energy-fall-2025/resources/mit22_04f25_lec05_1080p_mp4/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "EubWQcD33tk",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 6,
+          "sourceKey": "lecture-6",
+          "sourceDisplayLabel": "Lecture 6",
+          "title": "Nuclear Reactor Cost Around the World and the Potential for Cost Reduction",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/22-04j-social-problems-of-nuclear-energy-fall-2025/resources/mit22_04f25_lec06_1080p_mp4/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "U2TbMFeHTdM",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 7,
+          "sourceKey": "lecture-7",
+          "sourceDisplayLabel": "Lecture 7",
+          "title": "Can Renewables Decarbonize the Electricity Sector in the United States?",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/22-04j-social-problems-of-nuclear-energy-fall-2025/resources/mit22_04f25_lec07_1080p_mp4/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "B_kFHUBe6nA",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 8,
+          "sourceKey": "lecture-8",
+          "sourceDisplayLabel": "Lecture 8",
+          "title": "What Investors Need to Know About Small-Modular and Microreactors",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/22-04j-social-problems-of-nuclear-energy-fall-2025/resources/mit22_04f25_lec08_1080p_mp4/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "a1OLZFVQY00",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 9,
+          "sourceKey": "lecture-9",
+          "sourceDisplayLabel": "Lecture 9",
+          "title": "How the Electric Grid Controls Progress on Decarbonization",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/22-04j-social-problems-of-nuclear-energy-fall-2025/resources/mit22_04f25_lec09_1080p_mp4/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "n4M5iDYVCh8",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 10,
+          "sourceKey": "lecture-10",
+          "sourceDisplayLabel": "Lecture 10",
+          "title": "Potential for Nuclear Process Heat",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/22-04j-social-problems-of-nuclear-energy-fall-2025/resources/mit22_04f25_lec10_1080p_mp4/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "k2MqdIvW00o",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 11,
+          "sourceKey": "lecture-11",
+          "sourceDisplayLabel": "Lecture 11",
+          "title": "Theory of Externalities and How Nuclear Power Is Regulated by the NRC",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/22-04j-social-problems-of-nuclear-energy-fall-2025/resources/mit22_04f25_lec11_1080p_mp4/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "NVAfZThvWVo",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 12,
+          "sourceKey": "lecture-12",
+          "sourceDisplayLabel": "Lecture 12",
+          "title": "Introduction to Radiation Risk",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/22-04j-social-problems-of-nuclear-energy-fall-2025/resources/mit22_04f25_lec12_1080p_mp4/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "YAC1reLueKs",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 13,
+          "sourceKey": "lecture-13",
+          "sourceDisplayLabel": "Lecture 13",
+          "title": "The Linear No-Threshold Theory",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/22-04j-social-problems-of-nuclear-energy-fall-2025/resources/mit22_04f25_lec13_1080p_mp4/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "TasTEOwxQos",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 14,
+          "sourceKey": "lecture-14",
+          "sourceDisplayLabel": "Lecture 14",
+          "title": "Is Nuclear Power Safe? Calculating the Number of Deaths Caused by Nuclear Accidents",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/22-04j-social-problems-of-nuclear-energy-fall-2025/resources/mit22_04f25_lec14_1080p_v2_mp4/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "zmx0UN_Liqw",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 15,
+          "sourceKey": "lecture-15",
+          "sourceDisplayLabel": "Lecture 15",
+          "title": "Dealing with Nuclear Waste",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/22-04j-social-problems-of-nuclear-energy-fall-2025/resources/mit22_04f25_lec15_1080p_mp4/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "9ml3zycU1wQ",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 16,
+          "sourceKey": "lecture-16",
+          "sourceDisplayLabel": "Lecture 16",
+          "title": "Nuclear Proliferation and the Nuclear Fuel Cycle—Part 1",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/22-04j-social-problems-of-nuclear-energy-fall-2025/resources/mit22_04f25_lec16_1080p_mp4/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "KZ3R1V8GWYQ",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 17,
+          "sourceKey": "lecture-17",
+          "sourceDisplayLabel": "Lecture 17",
+          "title": "Nuclear Proliferation and the Nuclear Fuel Cycle — Part 2",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/22-04j-social-problems-of-nuclear-energy-fall-2025/resources/mit22_04f25_lec17_1080p_mp4/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "J6f-_JCEA0o",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 18,
+          "sourceKey": "lecture-18",
+          "sourceDisplayLabel": "Lecture 18",
+          "title": "Do We Need Nuclear Power to Fix Climate Change—a Review of the Course’s Findings",
+          "unitKind": "review_lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/22-04j-social-problems-of-nuclear-energy-fall-2025/resources/mit22_04f25_lec18_1080p_mp4/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "yWwFkWYbRc8",
+            "verification": "official_page_binding"
+          }
+        },
+        {
+          "position": 19,
+          "sourceKey": "lecture-19",
+          "sourceDisplayLabel": "Lecture 19",
+          "title": "Why the Public Is Skeptical About Nuclear Power—a Way Forward",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "public_page_verified",
+          "canonicalUrl": "https://ocw.mit.edu/courses/22-04j-social-problems-of-nuclear-energy-fall-2025/resources/mit22_04f25_lec19_1080p_mp4/",
+          "providerBinding": {
+            "provider": "youtube",
+            "externalItemId": "2h1K_WYLIr0",
+            "verification": "official_page_binding"
+          }
+        }
+      ]
+    },
+    {
+      "collectionId": "yale-psyc-110-2007s",
+      "sourceProgramKey": "open_yale_courses",
+      "title": "PSYC 110 Introduction to Psychology",
+      "courseCode": "PSYC 110",
+      "academicEdition": "Spring 2007",
+      "authorityLevel": "A3",
+      "canonicalAuthorityUrl": "https://oyc.yale.edu/introduction-psychology/psyc-110",
+      "inventoryScope": "ordered_sessions",
+      "refreshStrategy": "official_page_diff",
+      "watchStatus": "candidate",
+      "rightsStatus": "pending_item_review",
+      "publicationState": "hold",
+      "autoPublish": false,
+      "items": [
+        {
+          "position": 1,
+          "sourceKey": "lecture-1",
+          "sourceDisplayLabel": "Lecture 1",
+          "title": "Introduction",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/psychology/psyc-110/lecture-1"
+        },
+        {
+          "position": 2,
+          "sourceKey": "lecture-2",
+          "sourceDisplayLabel": "Lecture 2",
+          "title": "Foundations: This Is Your Brain",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/psychology/psyc-110/lecture-2"
+        },
+        {
+          "position": 3,
+          "sourceKey": "lecture-3",
+          "sourceDisplayLabel": "Lecture 3",
+          "title": "Foundations: Freud",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/psychology/psyc-110/lecture-3"
+        },
+        {
+          "position": 4,
+          "sourceKey": "lecture-4",
+          "sourceDisplayLabel": "Lecture 4",
+          "title": "Foundations: Skinner",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/psychology/psyc-110/lecture-4"
+        },
+        {
+          "position": 5,
+          "sourceKey": "lecture-5",
+          "sourceDisplayLabel": "Lecture 5",
+          "title": "What Is It Like to Be a Baby: The Development of Thought",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/psychology/psyc-110/lecture-5"
+        },
+        {
+          "position": 6,
+          "sourceKey": "lecture-6",
+          "sourceDisplayLabel": "Lecture 6",
+          "title": "How Do We Communicate?: Language in the Brain, Mouth and the Hands",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/psychology/psyc-110/lecture-6"
+        },
+        {
+          "position": 7,
+          "sourceKey": "lecture-7",
+          "sourceDisplayLabel": "Lecture 7",
+          "title": "Conscious of the Present; Conscious of the Past: Language (cont.); Vision and Memory",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/psychology/psyc-110/lecture-7"
+        },
+        {
+          "position": 8,
+          "sourceKey": "lecture-8",
+          "sourceDisplayLabel": "Lecture 8",
+          "title": "Conscious of the Present; Conscious of the Past: Vision and Memory (cont.)",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/psychology/psyc-110/lecture-8"
+        },
+        {
+          "position": 9,
+          "sourceKey": "lecture-9",
+          "sourceDisplayLabel": "Lecture 9",
+          "title": "Evolution, Emotion, and Reason: Love (Guest Lecture by Professor Peter Salovey)",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/psychology/psyc-110/lecture-9"
+        },
+        {
+          "position": 10,
+          "sourceKey": "lecture-10",
+          "sourceDisplayLabel": "Lecture 10",
+          "title": "Evolution, Emotion, and Reason: Evolution and Rationality",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/psychology/psyc-110/lecture-10"
+        },
+        {
+          "position": 11,
+          "sourceKey": "lecture-11",
+          "sourceDisplayLabel": "Lecture 11",
+          "title": "Evolution, Emotion, and Reason: Emotions, Part I",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/psychology/psyc-110/lecture-11"
+        },
+        {
+          "position": 12,
+          "sourceKey": "lecture-12",
+          "sourceDisplayLabel": "Lecture 12",
+          "title": "Evolution, Emotion, and Reason: Emotions, Part II",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/psychology/psyc-110/lecture-12"
+        },
+        {
+          "position": 13,
+          "sourceKey": "exam-1",
+          "sourceDisplayLabel": "Exam 1",
+          "title": "Midterm Exam",
+          "unitKind": "exam",
+          "requiredInPath": false,
+          "availability": "resource_only",
+          "canonicalUrl": "https://oyc.yale.edu/psychology/psyc-110/exam-1"
+        },
+        {
+          "position": 14,
+          "sourceKey": "guest-lecture-1",
+          "sourceDisplayLabel": "Guest Lecture 1",
+          "title": "Brain and Perception (Guest Lecture by Professor Marvin Chun)",
+          "unitKind": "guest_lecture",
+          "requiredInPath": false,
+          "availability": "confirmed_unavailable",
+          "canonicalUrl": "https://oyc.yale.edu/psychology/psyc-110/guest-lecture-1"
+        },
+        {
+          "position": 15,
+          "sourceKey": "lecture-13",
+          "sourceDisplayLabel": "Lecture 13",
+          "title": "Why Are People Different?: Differences",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/psychology/psyc-110/lecture-13"
+        },
+        {
+          "position": 16,
+          "sourceKey": "lecture-14",
+          "sourceDisplayLabel": "Lecture 14",
+          "title": "What Motivates Us: Sex",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/psychology/psyc-110/lecture-14"
+        },
+        {
+          "position": 17,
+          "sourceKey": "guest-lecture-2",
+          "sourceDisplayLabel": "Guest Lecture 2",
+          "title": "The Psychology, Biology, and Politics of Food (Guest Lecture by Professor Kelly Brownell)",
+          "unitKind": "guest_lecture",
+          "requiredInPath": false,
+          "availability": "confirmed_unavailable",
+          "canonicalUrl": "https://oyc.yale.edu/psychology/psyc-110/guest-lecture-2"
+        },
+        {
+          "position": 18,
+          "sourceKey": "lecture-15",
+          "sourceDisplayLabel": "Lecture 15",
+          "title": "A Person in the World of People: Morality",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/psychology/psyc-110/lecture-15"
+        },
+        {
+          "position": 19,
+          "sourceKey": "lecture-16",
+          "sourceDisplayLabel": "Lecture 16",
+          "title": "A Person in the World of People: Self and Other, Part I",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/psychology/psyc-110/lecture-16"
+        },
+        {
+          "position": 20,
+          "sourceKey": "lecture-17",
+          "sourceDisplayLabel": "Lecture 17",
+          "title": "A Person in the World of People: Self and Other, Part II; Some Mysteries: Sleep, Dreams, and Laughter",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/psychology/psyc-110/lecture-17"
+        },
+        {
+          "position": 21,
+          "sourceKey": "lecture-18",
+          "sourceDisplayLabel": "Lecture 18",
+          "title": "What Happens When Things Go Wrong: Mental Illness, Part I (Guest Lecture by Professor Susan Nolen-Hoeksema)",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/psychology/psyc-110/lecture-18"
+        },
+        {
+          "position": 22,
+          "sourceKey": "lecture-19",
+          "sourceDisplayLabel": "Lecture 19",
+          "title": "What Happens When Things Go Wrong: Mental Illness, Part II",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/psychology/psyc-110/lecture-19"
+        },
+        {
+          "position": 23,
+          "sourceKey": "lecture-20",
+          "sourceDisplayLabel": "Lecture 20",
+          "title": "The Good Life: Happiness",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/psychology/psyc-110/lecture-20"
+        },
+        {
+          "position": 24,
+          "sourceKey": "exam-2",
+          "sourceDisplayLabel": "Exam 2",
+          "title": "Final Exam",
+          "unitKind": "exam",
+          "requiredInPath": false,
+          "availability": "resource_only",
+          "canonicalUrl": "https://oyc.yale.edu/psychology/psyc-110/exam-2"
+        }
+      ]
+    },
+    {
+      "collectionId": "yale-econ-252-2011s",
+      "sourceProgramKey": "open_yale_courses",
+      "title": "ECON 252 Financial Markets",
+      "courseCode": "ECON 252",
+      "academicEdition": "Spring 2011",
+      "authorityLevel": "A3",
+      "canonicalAuthorityUrl": "https://oyc.yale.edu/economics/econ-252",
+      "inventoryScope": "ordered_sessions",
+      "refreshStrategy": "official_page_diff",
+      "watchStatus": "candidate",
+      "rightsStatus": "pending_item_review",
+      "publicationState": "hold",
+      "autoPublish": false,
+      "items": [
+        {
+          "position": 1,
+          "sourceKey": "lecture-1",
+          "sourceDisplayLabel": "Lecture 1",
+          "title": "Introduction and What this Course Will Do for You and Your Purposes",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/economics/econ-252-11/lecture-1"
+        },
+        {
+          "position": 2,
+          "sourceKey": "lecture-2",
+          "sourceDisplayLabel": "Lecture 2",
+          "title": "Risk and Financial Crises",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/economics/econ-252-11/lecture-2"
+        },
+        {
+          "position": 3,
+          "sourceKey": "lecture-3",
+          "sourceDisplayLabel": "Lecture 3",
+          "title": "Technology and Invention in Finance",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/economics/econ-252-11/lecture-3"
+        },
+        {
+          "position": 4,
+          "sourceKey": "lecture-4",
+          "sourceDisplayLabel": "Lecture 4",
+          "title": "Portfolio Diversification and Supporting Financial Institutions",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/economics/econ-252-11/lecture-4"
+        },
+        {
+          "position": 5,
+          "sourceKey": "lecture-5",
+          "sourceDisplayLabel": "Lecture 5",
+          "title": "Insurance, the Archetypal Risk Management Institution: Its Opportunities and Vulnerabilities",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/economics/econ-252-11/lecture-5"
+        },
+        {
+          "position": 6,
+          "sourceKey": "lecture-6",
+          "sourceDisplayLabel": "Lecture 6",
+          "title": "Guest Speaker: David Swensen",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/economics/econ-252-11/lecture-6"
+        },
+        {
+          "position": 7,
+          "sourceKey": "lecture-7",
+          "sourceDisplayLabel": "Lecture 7",
+          "title": "Efficient Markets",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/economics/econ-252-11/lecture-7"
+        },
+        {
+          "position": 8,
+          "sourceKey": "exam-1",
+          "sourceDisplayLabel": "Exam 1",
+          "title": "Midterm Exam 1",
+          "unitKind": "exam",
+          "requiredInPath": false,
+          "availability": "resource_only",
+          "canonicalUrl": "https://oyc.yale.edu/economics/econ-252-11/exam-1"
+        },
+        {
+          "position": 9,
+          "sourceKey": "lecture-8",
+          "sourceDisplayLabel": "Lecture 8",
+          "title": "Theory of Debt, Its Proper Role, Leverage Cycles",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/economics/econ-252-11/lecture-8"
+        },
+        {
+          "position": 10,
+          "sourceKey": "lecture-9",
+          "sourceDisplayLabel": "Lecture 9",
+          "title": "Corporate Stocks",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/economics/econ-252-11/lecture-9"
+        },
+        {
+          "position": 11,
+          "sourceKey": "lecture-10",
+          "sourceDisplayLabel": "Lecture 10",
+          "title": "Real Estate",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/economics/econ-252-11/lecture-10"
+        },
+        {
+          "position": 12,
+          "sourceKey": "lecture-11",
+          "sourceDisplayLabel": "Lecture 11",
+          "title": "Behavioral Finance and the Role of Psychology",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/economics/econ-252-11/lecture-11"
+        },
+        {
+          "position": 13,
+          "sourceKey": "lecture-12",
+          "sourceDisplayLabel": "Lecture 12",
+          "title": "Misbehavior, Crises, Regulation and Self Regulation",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/economics/econ-252-11/lecture-12"
+        },
+        {
+          "position": 14,
+          "sourceKey": "lecture-13",
+          "sourceDisplayLabel": "Lecture 13",
+          "title": "Banks",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/economics/econ-252-11/lecture-13"
+        },
+        {
+          "position": 15,
+          "sourceKey": "lecture-14",
+          "sourceDisplayLabel": "Lecture 14",
+          "title": "Guest Speaker Maurice \"Hank\" Greenberg",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/economics/econ-252-11/lecture-14"
+        },
+        {
+          "position": 16,
+          "sourceKey": "lecture-15",
+          "sourceDisplayLabel": "Lecture 15",
+          "title": "Forward and Futures Markets",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/economics/econ-252-11/lecture-15"
+        },
+        {
+          "position": 17,
+          "sourceKey": "exam-2",
+          "sourceDisplayLabel": "Exam 2",
+          "title": "Midterm Exam 2",
+          "unitKind": "exam",
+          "requiredInPath": false,
+          "availability": "resource_only",
+          "canonicalUrl": "https://oyc.yale.edu/economics/econ-252-11/exam-2"
+        },
+        {
+          "position": 18,
+          "sourceKey": "lecture-16",
+          "sourceDisplayLabel": "Lecture 16",
+          "title": "Guest Speaker Laura Cha",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/economics/econ-252-11/lecture-16"
+        },
+        {
+          "position": 19,
+          "sourceKey": "lecture-17",
+          "sourceDisplayLabel": "Lecture 17",
+          "title": "Options Markets",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/economics/econ-252-11/lecture-17"
+        },
+        {
+          "position": 20,
+          "sourceKey": "lecture-18",
+          "sourceDisplayLabel": "Lecture 18",
+          "title": "Monetary Policy",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/economics/econ-252-11/lecture-18"
+        },
+        {
+          "position": 21,
+          "sourceKey": "lecture-19",
+          "sourceDisplayLabel": "Lecture 19",
+          "title": "Investment Banks",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/economics/econ-252-11/lecture-19"
+        },
+        {
+          "position": 22,
+          "sourceKey": "lecture-20",
+          "sourceDisplayLabel": "Lecture 20",
+          "title": "Professional Money Managers and Their Influence",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/economics/econ-252-11/lecture-20"
+        },
+        {
+          "position": 23,
+          "sourceKey": "lecture-21",
+          "sourceDisplayLabel": "Lecture 21",
+          "title": "Exchanges, Brokers, Dealers, Clearinghouses",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/economics/econ-252-11/lecture-21"
+        },
+        {
+          "position": 24,
+          "sourceKey": "lecture-22",
+          "sourceDisplayLabel": "Lecture 22",
+          "title": "Public and Non-Profit Finance",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/economics/econ-252-11/lecture-22"
+        },
+        {
+          "position": 25,
+          "sourceKey": "lecture-23",
+          "sourceDisplayLabel": "Lecture 23",
+          "title": "Finding Your Purpose in a World of Financial Capitalism",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/economics/econ-252-11/lecture-23"
+        },
+        {
+          "position": 26,
+          "sourceKey": "exam-3",
+          "sourceDisplayLabel": "Exam 3",
+          "title": "Final Exam",
+          "unitKind": "exam",
+          "requiredInPath": false,
+          "availability": "resource_only",
+          "canonicalUrl": "https://oyc.yale.edu/economics/econ-252-11/exam-3"
+        }
+      ]
+    },
+    {
+      "collectionId": "yale-phys-200-2006f",
+      "sourceProgramKey": "open_yale_courses",
+      "title": "PHYS 200 Fundamentals of Physics I",
+      "courseCode": "PHYS 200",
+      "academicEdition": "Fall 2006",
+      "authorityLevel": "A3",
+      "canonicalAuthorityUrl": "https://oyc.yale.edu/physics/phys-200",
+      "inventoryScope": "ordered_sessions",
+      "refreshStrategy": "official_page_diff",
+      "watchStatus": "candidate",
+      "rightsStatus": "pending_item_review",
+      "publicationState": "hold",
+      "autoPublish": false,
+      "items": [
+        {
+          "position": 1,
+          "sourceKey": "lecture-1",
+          "sourceDisplayLabel": "Lecture 1",
+          "title": "Course Introduction and Newtonian Mechanics",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/physics/phys-200/lecture-1"
+        },
+        {
+          "position": 2,
+          "sourceKey": "lecture-2",
+          "sourceDisplayLabel": "Lecture 2",
+          "title": "Vectors in Multiple Dimensions",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/physics/phys-200/lecture-2"
+        },
+        {
+          "position": 3,
+          "sourceKey": "lecture-3",
+          "sourceDisplayLabel": "Lecture 3",
+          "title": "Newton's Laws of Motion",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/physics/phys-200/lecture-3"
+        },
+        {
+          "position": 4,
+          "sourceKey": "lecture-4",
+          "sourceDisplayLabel": "Lecture 4",
+          "title": "Newton's Laws (cont.) and Inclined Planes",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/physics/phys-200/lecture-4"
+        },
+        {
+          "position": 5,
+          "sourceKey": "lecture-5",
+          "sourceDisplayLabel": "Lecture 5",
+          "title": "Work-Energy Theorem and Law of Conservation of Energy",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/physics/phys-200/lecture-5"
+        },
+        {
+          "position": 6,
+          "sourceKey": "lecture-6",
+          "sourceDisplayLabel": "Lecture 6",
+          "title": "Law of Conservation of Energy in Higher Dimensions",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/physics/phys-200/lecture-6"
+        },
+        {
+          "position": 7,
+          "sourceKey": "lecture-8",
+          "sourceDisplayLabel": "Lecture 8",
+          "title": "Dynamics of a Multiple-Body System and Law of Conservation of Momentum",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/physics/phys-200/lecture-8"
+        },
+        {
+          "position": 8,
+          "sourceKey": "lecture-9",
+          "sourceDisplayLabel": "Lecture 9",
+          "title": "Rotations, Part I: Dynamics of Rigid Bodies",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/physics/phys-200/lecture-9"
+        },
+        {
+          "position": 9,
+          "sourceKey": "lecture-10",
+          "sourceDisplayLabel": "Lecture 10",
+          "title": "Rotations, Part II: Parallel Axis Theorem",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/physics/phys-200/lecture-10"
+        },
+        {
+          "position": 10,
+          "sourceKey": "lecture-11",
+          "sourceDisplayLabel": "Lecture 11",
+          "title": "Torque",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/physics/phys-200/lecture-11"
+        },
+        {
+          "position": 11,
+          "sourceKey": "exam-1",
+          "sourceDisplayLabel": "Exam 1",
+          "title": "Midterm Exam",
+          "unitKind": "exam",
+          "requiredInPath": false,
+          "availability": "resource_only",
+          "canonicalUrl": "https://oyc.yale.edu/physics/phys-200/exam-1"
+        },
+        {
+          "position": 12,
+          "sourceKey": "lecture-12",
+          "sourceDisplayLabel": "Lecture 12",
+          "title": "Introduction to Relativity",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/physics/phys-200/lecture-12"
+        },
+        {
+          "position": 13,
+          "sourceKey": "lecture-13",
+          "sourceDisplayLabel": "Lecture 13",
+          "title": "Lorentz Transformation",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/physics/phys-200/lecture-13"
+        },
+        {
+          "position": 14,
+          "sourceKey": "lecture-14",
+          "sourceDisplayLabel": "Lecture 14",
+          "title": "Introduction to the Four-Vector",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/physics/phys-200/lecture-14"
+        },
+        {
+          "position": 15,
+          "sourceKey": "lecture-15",
+          "sourceDisplayLabel": "Lecture 15",
+          "title": "Four-Vector in Relativity",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/physics/phys-200/lecture-15"
+        },
+        {
+          "position": 16,
+          "sourceKey": "lecture-16",
+          "sourceDisplayLabel": "Lecture 16",
+          "title": "The Taylor Series and Other Mathematical Concepts",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/physics/phys-200/lecture-16"
+        },
+        {
+          "position": 17,
+          "sourceKey": "lecture-17",
+          "sourceDisplayLabel": "Lecture 17",
+          "title": "Simple Harmonic Motion",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/physics/phys-200/lecture-17"
+        },
+        {
+          "position": 18,
+          "sourceKey": "lecture-18",
+          "sourceDisplayLabel": "Lecture 18",
+          "title": "Simple Harmonic Motion (cont.) and Introduction to Waves",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/physics/phys-200/lecture-18"
+        },
+        {
+          "position": 19,
+          "sourceKey": "lecture-20",
+          "sourceDisplayLabel": "Lecture 20",
+          "title": "Fluid Dynamics and Statics and Bernoulli's Equation",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/physics/phys-200/lecture-20"
+        },
+        {
+          "position": 20,
+          "sourceKey": "lecture-21",
+          "sourceDisplayLabel": "Lecture 21",
+          "title": "Thermodynamics",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/physics/phys-200/lecture-21"
+        },
+        {
+          "position": 21,
+          "sourceKey": "lecture-22",
+          "sourceDisplayLabel": "Lecture 22",
+          "title": "The Boltzmann Constant and First Law of Thermodynamics",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/physics/phys-200/lecture-22"
+        },
+        {
+          "position": 22,
+          "sourceKey": "lecture-23",
+          "sourceDisplayLabel": "Lecture 23",
+          "title": "The Second Law of Thermodynamics and Carnot's Engine",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/physics/phys-200/lecture-23"
+        },
+        {
+          "position": 23,
+          "sourceKey": "lecture-24",
+          "sourceDisplayLabel": "Lecture 24",
+          "title": "The Second Law of Thermodynamics (cont.) and Entropy",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/physics/phys-200/lecture-24"
+        },
+        {
+          "position": 24,
+          "sourceKey": "exam-2",
+          "sourceDisplayLabel": "Exam 2",
+          "title": "Final Exam",
+          "unitKind": "exam",
+          "requiredInPath": false,
+          "availability": "resource_only",
+          "canonicalUrl": "https://oyc.yale.edu/physics/phys-200/exam-2"
+        }
+      ]
+    },
+    {
+      "collectionId": "yale-plsc-114-2006f",
+      "sourceProgramKey": "open_yale_courses",
+      "title": "PLSC 114 Introduction to Political Philosophy",
+      "courseCode": "PLSC 114",
+      "academicEdition": "Fall 2006",
+      "authorityLevel": "A3",
+      "canonicalAuthorityUrl": "https://oyc.yale.edu/political-science/plsc-114",
+      "inventoryScope": "ordered_sessions",
+      "refreshStrategy": "official_page_diff",
+      "watchStatus": "candidate",
+      "rightsStatus": "pending_item_review",
+      "publicationState": "hold",
+      "autoPublish": false,
+      "items": [
+        {
+          "position": 1,
+          "sourceKey": "lecture-1",
+          "sourceDisplayLabel": "Lecture 1",
+          "title": "Introduction: What Is Political Philosophy?",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/political-science/plsc-114/lecture-1"
+        },
+        {
+          "position": 2,
+          "sourceKey": "lecture-2",
+          "sourceDisplayLabel": "Lecture 2",
+          "title": "Socratic Citizenship: Plato, Apology",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/political-science/plsc-114/lecture-2"
+        },
+        {
+          "position": 3,
+          "sourceKey": "lecture-3",
+          "sourceDisplayLabel": "Lecture 3",
+          "title": "Socratic Citizenship: Plato, Crito",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/political-science/plsc-114/lecture-3"
+        },
+        {
+          "position": 4,
+          "sourceKey": "lecture-4",
+          "sourceDisplayLabel": "Lecture 4",
+          "title": "Philosophers and Kings: Plato, Republic, I-II",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/political-science/plsc-114/lecture-4"
+        },
+        {
+          "position": 5,
+          "sourceKey": "lecture-5",
+          "sourceDisplayLabel": "Lecture 5",
+          "title": "Philosophers and Kings: Plato, Republic, III-IV",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/political-science/plsc-114/lecture-5"
+        },
+        {
+          "position": 6,
+          "sourceKey": "lecture-6",
+          "sourceDisplayLabel": "Lecture 6",
+          "title": "Philosophers and Kings: Plato, Republic, V",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/political-science/plsc-114/lecture-6"
+        },
+        {
+          "position": 7,
+          "sourceKey": "lecture-7",
+          "sourceDisplayLabel": "Lecture 7",
+          "title": "The Mixed Regime and the Rule of Law: Aristotle, Politics, I, III",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/political-science/plsc-114/lecture-7"
+        },
+        {
+          "position": 8,
+          "sourceKey": "lecture-8",
+          "sourceDisplayLabel": "Lecture 8",
+          "title": "The Mixed Regime and the Rule of Law: Aristotle, Politics, IV",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/political-science/plsc-114/lecture-8"
+        },
+        {
+          "position": 9,
+          "sourceKey": "lecture-9",
+          "sourceDisplayLabel": "Lecture 9",
+          "title": "The Mixed Regime and the Rule of Law: Aristotle, Politics, VII",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/political-science/plsc-114/lecture-9"
+        },
+        {
+          "position": 10,
+          "sourceKey": "lecture-10",
+          "sourceDisplayLabel": "Lecture 10",
+          "title": "New Modes and Orders: Machiavelli, The Prince (chaps. 1-12)",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/political-science/plsc-114/lecture-10"
+        },
+        {
+          "position": 11,
+          "sourceKey": "lecture-11",
+          "sourceDisplayLabel": "Lecture 11",
+          "title": "New Modes and Orders: Machiavelli, The Prince (chaps. 13-26)",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/political-science/plsc-114/lecture-11"
+        },
+        {
+          "position": 12,
+          "sourceKey": "lecture-12",
+          "sourceDisplayLabel": "Lecture 12",
+          "title": "The Sovereign State: Hobbes, Leviathan",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/political-science/plsc-114/lecture-12"
+        },
+        {
+          "position": 13,
+          "sourceKey": "lecture-13",
+          "sourceDisplayLabel": "Lecture 13",
+          "title": "The Sovereign State: Hobbes, Leviathan",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/political-science/plsc-114/lecture-13"
+        },
+        {
+          "position": 14,
+          "sourceKey": "lecture-14",
+          "sourceDisplayLabel": "Lecture 14",
+          "title": "The Sovereign State: Hobbes, Leviathan",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/political-science/plsc-114/lecture-14"
+        },
+        {
+          "position": 15,
+          "sourceKey": "lecture-15",
+          "sourceDisplayLabel": "Lecture 15",
+          "title": "Constitutional Government: Locke, Second Treatise (1-5)",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/political-science/plsc-114/lecture-15"
+        },
+        {
+          "position": 16,
+          "sourceKey": "lecture-16",
+          "sourceDisplayLabel": "Lecture 16",
+          "title": "Constitutional Government: Locke, Second Treatise (7-12)",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/political-science/plsc-114/lecture-16"
+        },
+        {
+          "position": 17,
+          "sourceKey": "lecture-17",
+          "sourceDisplayLabel": "Lecture 17",
+          "title": "Constitutional Government: Locke, Second Treatise (13-19)",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/political-science/plsc-114/lecture-17"
+        },
+        {
+          "position": 18,
+          "sourceKey": "lecture-18",
+          "sourceDisplayLabel": "Lecture 18",
+          "title": "Democracy and Participation: Rousseau, Discourse on Inequality (Author's Preface, Part I)",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/political-science/plsc-114/lecture-18"
+        },
+        {
+          "position": 19,
+          "sourceKey": "lecture-19",
+          "sourceDisplayLabel": "Lecture 19",
+          "title": "Democracy and Participation: Rousseau, Discourse on Inequality (Part II)",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/political-science/plsc-114/lecture-19"
+        },
+        {
+          "position": 20,
+          "sourceKey": "lecture-20",
+          "sourceDisplayLabel": "Lecture 20",
+          "title": "Democracy and Participation: Rousseau, Social Contract, I-II",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/political-science/plsc-114/lecture-20"
+        },
+        {
+          "position": 21,
+          "sourceKey": "lecture-21",
+          "sourceDisplayLabel": "Lecture 21",
+          "title": "Democratic Statecraft: Tocqueville, Democracy in America",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/political-science/plsc-114/lecture-21"
+        },
+        {
+          "position": 22,
+          "sourceKey": "lecture-22",
+          "sourceDisplayLabel": "Lecture 22",
+          "title": "Democratic Statecraft: Tocqueville, Democracy in America",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/political-science/plsc-114/lecture-22"
+        },
+        {
+          "position": 23,
+          "sourceKey": "lecture-23",
+          "sourceDisplayLabel": "Lecture 23",
+          "title": "Democratic Statecraft: Tocqueville, Democracy in America",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/political-science/plsc-114/lecture-23"
+        },
+        {
+          "position": 24,
+          "sourceKey": "lecture-24",
+          "sourceDisplayLabel": "Lecture 24",
+          "title": "In Defense of Politics",
+          "unitKind": "lecture",
+          "requiredInPath": true,
+          "availability": "course_page_listed",
+          "canonicalUrl": "https://oyc.yale.edu/political-science/plsc-114/lecture-24"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,358 @@
+/* 진입과 복구 */
+:is(.home-experience, .discovery-experience .route-error-main) .catalog-empty-state :is(h1, p) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+:is(.home-experience, .discovery-experience .route-error-main) .catalog-empty-state h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.35;
+}
+:is(.home-experience, .discovery-experience .route-error-main) .catalog-empty-state p {
+  margin-block-start: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+:is(.home-experience, .discovery-experience .route-error-main) .catalog-empty-state button {
+  min-block-size: 2.75rem;
+  font-size: 0.875rem;
+}
+:is(.home-experience, .discovery-experience .route-error-main) .catalog-empty-state button[aria-disabled="true"] { cursor: progress; }
+
+.route-recovery-state .catalog-empty-actions, .route-error-main .catalog-empty-actions { align-items: center; row-gap: .65rem; }
+.lesson-workspace:focus, main[tabindex="-1"]:focus { outline: none; }
+.lesson-workspace:focus-visible, main[tabindex="-1"]:focus-visible { outline: 2px solid var(--ob-focus); outline-offset: -2px; }
+#main-content h1[tabindex="-1"]:focus-visible { outline: 2px solid var(--ob-focus); outline-offset: 4px; }
+
+/* The same outage message may be visible directly behind quick search. */
+html[data-design-system="v2"] .global-course-search[data-catalog-empty="true"] {
+  background: var(--ob-surface-1);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.global-course-search #global-search-catalog-status {
+  color: var(--ob-ink-2);
+  padding-block: 0.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* 한국어 읽기와 설명 폭 */
+:is(.trust-article, .trust-hero, .account-group-description, .detail-description, .admin-access-card, .admin-monitor-notice, .admin-ops-message, .editorial-directory-copy) :where(p, li),
+:is(p.detail-description, p.account-group-description, p.admin-monitor-notice, .new-content-description, .editorial-directory-header > span, .auth-intro) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+:is(.trust-article, .trust-hero, .admin-access-card) p, p.detail-description, p.admin-monitor-notice, .account-group-description { max-inline-size: 67ch; }
+.trust-article :is(p, li), .account-group-description, .admin-ops-message p { line-height: 1.65; }
+
+/* 제목과 과목 정체성 */
+:is(.trust-hero,.detail-main,.editorial-directory-header,.account-main,.admin-monitor-main,.new-content-main,.academic-channel-landing,.admin-main) h1,
+:is(.learning-main,.quick-search-dialog,.search-overlay,.new-content-main,.detail-main,.admin-ops-section-heading,.learning-library-card) :is(h2,h3) {
+  text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere;
+}
+.course-original-title, .detail-code-line, .context-course small, .context-lecture small { overflow-wrap: anywhere; line-height: 1.45; }
+.course-original-title { max-inline-size: 56ch; }
+:is(.context-course,.context-lecture,.editorial-directory-copy,.admin-ops-section-heading > div) { min-inline-size: 0; }
+
+/* 현재 위치와 선택 표시 */
+:is(.trust-navigation,.account-navigation,.account-nav,.detail-tabs,.my-learning-tabs) [aria-current="page"],
+.detail-tabs .is-active, .learning-rail-tabs [aria-selected="true"] { font-weight: 650; }
+.trust-navigation [aria-current="page"] { box-shadow: inset 3px 0 var(--ob-focus); }
+@media (max-width: 760px) { .trust-navigation [aria-current="page"] { box-shadow: inset 0 -2px var(--ob-focus); } }
+.directory-location { color: var(--ob-ink-2); font-size: .875rem; line-height: 1.5; display: flex; align-items: baseline; gap: .5em; }
+.directory-location a { color: var(--ob-ink-2); text-underline-offset: .2em; }
+.directory-location [aria-current] { color: var(--ob-ink-1); }
+
+/* 다음 행동과 보조 정보 분리 */
+.trust-version { margin-block: 1.75rem 0; padding-block-start: .875rem; border-block-start: 1px solid var(--ob-keyline); color: var(--ob-ink-3); font-size: .8125rem; }
+.admin-access-card > h1, .route-recovery-state > h1 { margin-block-start: .75rem; }
+:is(.admin-access-actions,.catalog-empty-actions) :is(a,button) { text-wrap: balance; }
+
+/* 상세 바로가기와 가려지는 제목 */
+:is(.trust-article section,.lesson-workspace,.editorial-directory-header)[id] { scroll-margin-block-start: clamp(5rem, 9vh, 7rem); }
+/* Course anchors must clear both fixed navigation rows, not only the global bar. */
+:is(.detail-section,.source-card)[id] { scroll-margin-block-start: max(158px, 9.875rem); }
+.detail-section[tabindex="-1"]:focus-visible, .source-card:focus-visible { outline: 2px solid var(--ob-focus); outline-offset: 4px; }
+.detail-tabs a { text-underline-offset: .24em; white-space: nowrap; }
+@media (max-width: 640px) { .detail-tabs { scroll-padding-inline: 1rem; } }
+
+/* 강의실의 회차 맥락과 기록하기 */
+.learning-context-bar .context-lecture :is(.lesson-context-jump,strong) { margin:0; font: inherit; font-weight: 650; }
+.note-composer textarea, .admin-ops-field textarea { resize: vertical; min-block-size: 6.5em; max-inline-size: 100%; line-height: 1.55; }
+.note-composer > label, .admin-ops-field > span, .account-settings-group label { line-height: 1.5; }
+:where(.note-composer,.course-note-excerpt,.account-group-description,.admin-ops-review-note) { overflow-wrap: anywhere; }
+.lesson-context-jump {
+  color: inherit; text-decoration: underline; text-decoration-color: var(--ob-keyline-strong); text-underline-offset: .2em;
+  justify-content: center; text-wrap: balance; overflow-wrap: anywhere;
+}
+#active-lesson-title { scroll-margin-block-start: 5rem; }
+
+/* 표와 나란히 비교하기 */
+.saved-compare-table :is(td,th), .admin-monitor-table-scroll :is(td,th) { vertical-align: top; }
+.saved-compare-table tbody th, .admin-monitor-table-scroll tbody th { text-align: start; }
+:is(.saved-compare-table,.admin-monitor-table-scroll table) tbody tr:focus-within { background-color: var(--ob-surface-2); }
+@media (hover: hover) { :is(.saved-compare-table,.admin-monitor-table-scroll table) tbody tr:hover { background-color: var(--ob-surface-2); } }
+.saved-compare-table small, .course-start-facts dd { overflow-wrap:anywhere; }
+.admin-monitor-table-scroll:focus-visible { outline: 2px solid var(--ob-focus); outline-offset: 2px; }
+
+/* 수치와 학습 위치 스캔 */
+.learning-progress-block, .outline-progress, .context-lecture small, .course-note-action, .timestamp-option, .detail-code-line, .course-start-facts dd, .admin-monitor-number, .admin-monitor-metrics, .admin-monitor-facts dd, .new-content-event time, .saved-compare-table td { font-variant-numeric: tabular-nums; }
+.admin-monitor-number, .admin-monitor-number small { text-align: end; }
+.editorial-directory-copy > span, .new-content-facts, .learning-saved-line { font-variant-numeric: tabular-nums; line-height: 1.5; }
+.new-content-event time { white-space: nowrap; }
+
+/* 검색과 입력의 일관성 */
+:is(.admin-monitor-filter,.outline-search-control,.my-learning-search,.search-destination-field,.search-field) input[type="search"] { min-inline-size: 0; }
+:is(.auth-sheet,.account-main,.admin-main,.learning-rail) :is(input,textarea)::placeholder { color: var(--ob-input-hint); opacity: 1; }
+:is(.admin-ops-field,.account-settings-group) :is(input,textarea,select):disabled { cursor: not-allowed; }
+:where(input,textarea) { caret-color: var(--ob-focus); }
+
+/* 오류에서 읽고 다시 행동하기 */
+:is(.auth-error,.account-inline-warning,.learning-progress-recovery,.admin-ops-message,.course-note-read-warning) { overflow-wrap:anywhere; word-break:keep-all; }
+:is(.learning-progress-recovery,.course-note-read-warning,.admin-ops-message,.admin-monitor-empty) p { max-inline-size: 64ch; line-height:1.6; }
+:is(.auth-error,.account-inline-warning,.note-state.is-error,.admin-ops-message-error) { border-inline-start: 3px solid currentColor; padding-inline-start: .75rem; }
+.route-error-main .catalog-empty-actions :is(a,button), .admin-access-actions :is(a,button) { min-block-size: 2.5rem; }
+
+/* 긴 화면에서 필요한 단락으로 이동 */
+.document-outline { margin-block: 0 1.25rem; padding-block: .5rem; border-block: 1px solid var(--ob-keyline); }
+.document-outline summary { width: fit-content; cursor: pointer; font-weight: 600; color: var(--ob-ink-1); }
+.document-outline summary span { color: var(--ob-ink-2); font-variant-numeric: tabular-nums; }
+.document-outline ul { padding-inline-start: 1.35rem; margin-block: .5rem; }
+.document-outline li + li { margin-block-start: .35rem; }
+.document-outline a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--ob-control-height);
+  text-underline-offset: .2em;
+}
+.trust-article section:focus-visible { outline: 2px solid var(--ob-focus); outline-offset: 4px; }
+
+/* 작은 컨트롤의 키보드·포인터 표적 */
+html[data-design-system="v2"] :is(summary, [role="region"][tabindex="0"]):focus-visible { outline: 2px solid var(--ob-focus); outline-offset: 3px; }
+html[data-design-system="v2"] :is(.trust-article,.saved-compare,.learning-library-card,.new-content-card,.admin-ops-editor) summary { cursor: pointer; min-block-size: 1.75rem; line-height: 1.5; }
+html[data-design-system="v2"] :is(.learning-rail-close,.account-dialog-close,.auth-sheet-head > button,.search-dialog-head > button) { min-inline-size: 2.5rem; min-block-size: 2.5rem; }
+@media(pointer:coarse) { html[data-design-system="v2"] :is(.learning-rail-close,.account-dialog-close,.auth-sheet-head > button,.search-dialog-head > button) { min-inline-size: 2.75rem; min-block-size: 2.75rem; } }
+
+/* 검색·운영 조건의 범위가 보이는 목록 */
+.catalog-toolbar-actions, .active-filter-row, .admin-monitor-saved-views { min-inline-size: 0; row-gap: .5rem; }
+html[data-design-system="v2"] :is(.active-filter-chip,.admin-monitor-saved-views a,.my-learning-filter-toggle) { max-inline-size: 100%; text-underline-offset: .2em; }
+.admin-monitor-saved-views [aria-current="page"], .account-section-nav [aria-current="page"] { font-weight: 650; text-decoration: underline; text-underline-offset:.25em; }
+.admin-monitor-filter [role=status], .catalog-result-count { font-variant-numeric: tabular-nums; }
+
+/* 기록과 설명 안의 긴 문자열 */
+.course-note-result, .search-entity-results a, .recent-search-list button, .editorial-directory-row { min-inline-size: 0; }
+.course-note-excerpt { white-space: pre-wrap; overflow-wrap: anywhere; }
+:is(.auth-sheet,.account-main,.admin-monitor-main,.admin-main) :is(dd,code) { overflow-wrap: anywhere; min-inline-size: 0; }
+:is(.search-result,.editorial-directory-row,.material-resource-link,.course-note-result) > span:not(.result-art) { min-inline-size: 0; }
+:is(.search-result,.editorial-directory-row,.course-note-result,.admin-monitor-row-link) > svg { flex-shrink: 0; }
+:is(.new-content-source,.detail-instructor,.course-original-title,.saved-compare-table td) { overflow-wrap: anywhere; }
+
+/* 그래파이트·라이트·높은 대비의 같은 정보 */
+@media (forced-colors: active) {
+  :is(nav,[role="tablist"],.spotlight-dots,.catalog-feature-pagination) :is([aria-current],[aria-selected="true"]) { outline: 2px solid Highlight; outline-offset: -2px; }
+  :is(.outline-progress,.learning-progress-track,[role="progressbar"]) { border: 1px solid CanvasText; }
+  :is(.saved-compare-table,.admin-monitor-table-scroll table) :is(th,td) { border-block-end: 1px solid CanvasText; }
+  :is(.auth-sheet,.account-dialog,.search-dialog,.learning-rail[role="dialog"]) { border: 1px solid CanvasText; }
+  html[data-design-system="v2"] :is(button,a,input,textarea,select,summary):focus-visible { outline: 2px solid Highlight; }
+}
+@media (prefers-contrast: more) {
+  :is(.new-content-facts,.admin-monitor-muted,.trust-version,.account-group-description) { color: var(--ob-ink-2); }
+  html[data-design-system="v2"] .detail-stage .detail-code-line { color: var(--detail-media-ink-strong); }
+  .catalog-toolbar, .learning-context-bar, .document-outline { border-color: var(--ob-keyline-strong); }
+}
+html[data-design-system="v2"][data-increase-contrast="true"] .detail-stage .detail-code-line { color: var(--detail-media-ink-strong); }
+
+/* 키보드 이동·짧은 창·작은 이동 표적 */
+@media (max-height: 640px) {
+  html[data-design-system="v2"] .auth-sheet { max-block-size: calc(100dvh - 1.5rem); min-block-size: 0; }
+  html[data-design-system="v2"] :is(.auth-sheet,.account-dialog) { overflow-y: auto; overscroll-behavior-y: contain; }
+  html[data-design-system="v2"] .search-results { min-block-size: 0; overscroll-behavior-y: contain; }
+  .learning-rail-scroll { min-block-size:0; overscroll-behavior-y:contain; }
+
+  html[data-design-system="v2"] .search-backdrop {
+    padding: 12px;
+  }
+
+  html[data-design-system="v2"] .search-dialog.global-course-search {
+    max-block-size: calc(100dvh - 24px);
+    padding: 14px 16px;
+  }
+
+  .global-course-search > .search-field {
+    margin-block: 10px;
+    min-height: 46px;
+  }
+
+  .global-course-search > .search-view-all { margin-top: 8px; }
+
+  .global-course-search .grouped-search-results {
+    gap: 4px;
+    max-height: none;
+  }
+
+  .global-course-search .grouped-search-results > section > h3 { margin-top: 0; }
+}
+
+@media (max-height: 420px) {
+  /* Keep one scroll owner when the heading, input and footer would otherwise
+     collapse the list. The full-results action stays in the tab order. */
+  html[data-design-system="v2"] .search-dialog.global-course-search {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .global-course-search > .search-results {
+    flex: none;
+    overflow: visible;
+  }
+}
+@media (max-width: 500px) {
+  :is(.account-dialog,.auth-sheet,.search-dialog) :is(p,li) { overflow-wrap: anywhere; }
+}
+html[data-design-system="v2"] :is(.discovery-breadcrumb, .directory-location, .detail-breadcrumb, .editorial-lens-header > p) a,
+html[data-design-system="v2"] :is(.detail-outline-shortcut, .lesson-context-jump) {
+  display:inline-flex; align-items:center; min-inline-size:24px; min-block-size:28px; vertical-align:middle;
+}
+@media (pointer:coarse) {
+  html[data-design-system="v2"] :is(.discovery-breadcrumb, .directory-location, .detail-breadcrumb, .editorial-lens-header > p) a { min-block-size:32px; }
+}
+
+/* 편성·회차·긴 목록의 두 번째 화면 */
+.release-index { margin-block: .65rem 0; color: var(--ob-ink-2); font-size: .875rem; }
+.release-index summary { inline-size: fit-content; cursor:pointer; text-underline-offset:.2em; }
+.release-index ul { display:flex; flex-wrap:wrap; gap:.4rem 1.1rem; list-style:none; padding:0; margin:.45rem 0 0; }
+.release-index a { display:inline-flex; align-items:center; min-block-size:var(--ob-control-height); color:var(--ob-ink-1); text-underline-offset:.22em; }
+.new-content-month-heading h2[id] { scroll-margin-block-start: 6rem; }
+.new-content-month-heading h2:focus-visible { outline:2px solid var(--ob-focus); outline-offset:3px; }
+:is(.new-content-month-heading,.admin-ops-section-heading,.saved-compare-heading) { flex-wrap:wrap; row-gap:.5rem; }
+@media (max-width: 700px) { .new-content-actions, .home-introduction-actions, .admin-ops-actions { align-items: center; row-gap:.6rem; } }
+html[data-design-system="v2"] .new-content-study-summary { display:flex; align-items:baseline; flex-wrap:wrap; column-gap:1rem; row-gap:.25rem; margin-block:.5rem; }
+html[data-design-system="v2"] .new-content-study-summary > p { margin:0; }
+html[data-design-system="v2"] :is(.admin-monitor-muted,.account-group-description,.auth-privacy-note,.new-content-prerequisite) { font-size:.875rem; line-height:1.55; }
+html[data-design-system="v2"] :is(.new-content-attribution,.catalog-facet-help,.material-scope-note) { font-size:.8125rem; line-height:1.55; }
+
+
+/* 움직임과 불투명한 표면을 선택할 권리 */
+html[data-design-system="v2"][data-reduce-motion="true"] { scroll-behavior: auto; }
+html[data-design-system="v2"][data-reduce-motion="true"] :is(.detail-tabs,.learning-rail-scroll,.search-results,.document-outline,.release-index) { scroll-behavior:auto; scroll-snap-type:none; }
+html[data-design-system="v2"][data-reduce-transparency="true"] :is(.search-dialog,.auth-sheet,.account-dialog,.learning-rail[role="dialog"]) {
+  background-color:var(--ob-surface-1); backdrop-filter:none; -webkit-backdrop-filter:none;
+}
+@media (prefers-reduced-transparency: reduce) {
+  html[data-design-system="v2"] :is(.search-dialog,.auth-sheet,.account-dialog,.learning-rail[role="dialog"]) { background-color: var(--ob-surface-1); backdrop-filter:none; -webkit-backdrop-filter:none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-design-system="v2"] :is(.detail-tabs,.learning-rail-scroll,.search-results,.document-outline,.release-index) { scroll-behavior:auto; scroll-snap-type:none; }
+}
+
+/* 화면 끝에서 학습 여정으로 복귀 */
+html[data-design-system="v2"] .site-footer .footer-learning-nav { display:flex; align-items:center; flex-wrap:wrap; gap: .25rem 1.25rem; margin-block-start:.5rem; }
+html[data-design-system="v2"] .footer-learning-nav a { color:var(--ob-ink-1); font-size:.875rem; min-block-size:2.5rem; }
+html[data-design-system="v2"] .site-footer a:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:.24em; }
+html[data-design-system="v2"] .site-footer :is(p,a) { overflow-wrap:anywhere; }
+html[data-design-system="v2"] .site-footer p { max-inline-size:58ch; line-height:1.65; }
+@media(max-width:680px) { html[data-design-system="v2"] .site-footer-operation { justify-items:start; text-align:start; } }
+html[data-design-system="v2"] :is(.release-index,.document-outline) summary { min-block-size:var(--ob-control-height); align-content:center; }
+
+
+/* On a degree or event tab, the first decision is a comparison. Keep the
+   controls in reading order and let the subject and query share one line. */
+html[data-design-system="v2"] .is-study-channel .discovery-header.is-comparison {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  max-width: none;
+  margin-block-end: 12px;
+}
+
+html[data-design-system="v2"] .is-study-channel .academic-channel-links {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+html[data-design-system="v2"] .is-study-channel .academic-channel-links [aria-current] {
+  color: var(--ob-ink-1);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+html[data-design-system="v2"] .is-study-channel .catalog-primary-filters {
+  margin-block: 0 8px;
+}
+
+html[data-design-system="v2"] .is-study-channel .catalog-primary-filters .search-destination-field.is-scoped {
+  margin: 0 auto 0 0;
+  min-inline-size: 0;
+  inline-size: 100%;
+  max-width: 540px;
+  flex: 1 1 280px;
+  min-height: 52px;
+  align-self: end;
+}
+
+html[data-design-system="v2"] .is-study-channel .catalog-primary-filters :is(select, .catalog-full-coverage) {
+  min-height: 46px;
+}
+
+html[data-design-system="v2"] .is-study-channel .catalog-result-card .editorial-course-copy strong {
+  display: block;
+  overflow: visible;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 960px) {
+  html[data-design-system="v2"] .is-study-channel .catalog-primary-filters .search-destination-field.is-scoped {
+    flex-basis: 100%;
+    max-width: none;
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  html[data-design-system="v2"] .is-study-channel .catalog-primary-filters[data-filter-layout="seminar"] > label:nth-child(3):last-child {
+    grid-column: auto;
+  }
+  html[data-design-system="v2"] .is-study-channel .academic-channel-links {
+    column-gap: 16px;
+  }
+}
+
+/* A short review-only notice has no retry control. Leave the recovery
+   notice and its button enough room to wrap at high text scales. */
+@media (max-width: 760px) {
+  html[data-design-system="v2"] .discovery-experience .catalog-fallback-notice:not(:has(button)) + .discovery-main.is-study-channel {
+    padding-top: 132px;
+  }
+  html[data-design-system="v2"] .is-study-channel .discovery-header.is-comparison h1 {
+    font-size: 30px;
+  }
+}
+
+/* Reserve scroll clearance, not layout space, for the header and wrapped sort bar. */
+html[data-design-system="v2"] .editorial-rail-track :is(a, button) {
+  scroll-margin-block-start: 6rem;
+}
+html[data-design-system="v2"] .catalog-result-card :is(a, button) {
+  scroll-margin-block-start: 13rem;
+}
+
+/* Allow space for the whole focused card on short, zoomed-in windows. */
+@media (max-height: 34rem) {
+  html[data-design-system="v2"] .catalog-toolbar:has(~ .catalog-layout .catalog-result-card :focus-visible) {
+    position: static;
+  }
+}
+
+/* End of shared interface rules. */

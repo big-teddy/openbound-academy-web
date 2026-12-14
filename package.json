@@ -1,0 +1,31 @@
+{
+  "name": "openbound-academy",
+  "private": true,
+  "packageManager": "pnpm@10.30.0",
+  "scripts": {
+    "dev": "pnpm --dir apps/web dev",
+    "build": "pnpm --dir apps/web build",
+    "lint": "pnpm --dir apps/web lint",
+    "typecheck": "pnpm --dir apps/web typecheck",
+    "test:schema": "node scripts/check-supabase-schema.mjs",
+    "test:supabase-runtime:boundary": "node --env-file-if-exists=apps/web/.env.local scripts/check-supabase-runtime-readonly.mjs",
+    "test:supabase-runtime:release": "node --env-file-if-exists=apps/web/.env.local scripts/check-supabase-runtime-readonly.mjs --expect-pending-applied",
+    "test:frontend-reliability": "pnpm --dir apps/web test:frontend-reliability",
+    "test:e2e:learning": "node apps/web/e2e/run-learning-continuity.mjs",
+    "test:e2e:discovery-ui": "node apps/web/e2e/catalog-carousel-geometry.mjs && node apps/web/e2e/new-content-save-layout.mjs && node apps/web/e2e/search-result-focus.mjs",
+    "test:launch-contract": "node scripts/check-launch-contract.mjs && node --test scripts/check-launch-readiness.test.mjs",
+    "test:auth-configuration": "node --test scripts/inspect-auth-configuration.test.mjs",
+    "auth:inspect": "node --env-file-if-exists=apps/web/.env.local scripts/inspect-auth-configuration.mjs",
+    "test:source-sync": "node --test gate-0/p0-data-api-inventory/contract.test.mjs gate-0/p0-collection-readiness/contract.test.mjs scripts/source-sync/*.test.mjs",
+    "catalog:entry-inventory": "node --experimental-strip-types apps/web/scripts/local-entry-inventory.mjs",
+    "sync:youtube:dry-run": "node --env-file-if-exists=apps/web/.env.local scripts/source-sync/run-youtube-inventory.mjs --summary",
+    "sync:youtube:stage:dev": "node --env-file-if-exists=apps/web/.env.local scripts/source-sync/run-youtube-persistence.mjs --commit --summary",
+    "catalog:change:review": "node --env-file-if-exists=apps/web/.env.local scripts/source-sync/run-reviewed-change-publication.mjs",
+    "launch:config": "node --env-file-if-exists=apps/web/.env.local scripts/check-launch-readiness.mjs --config-only",
+    "launch:check": "node scripts/check-launch-readiness.mjs",
+    "verify": "pnpm lint && pnpm typecheck && pnpm test:frontend-reliability && pnpm test:schema && pnpm test:source-sync && pnpm test:launch-contract && pnpm test:auth-configuration && pnpm build"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.112.2"
+  }
+}

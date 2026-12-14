@@ -1,0 +1,285 @@
+{
+  "runs": [
+    {
+      "id": 10,
+      "held": 24,
+      "scope": "full_audit",
+      "status": "succeeded",
+      "changed": 0,
+      "channelId": "UC4EY_qnSeAP1xGsh61eOoJA",
+      "sourceKey": "open-yale-courses",
+      "startedAt": "2026-08-27T19:37:03.640979+00:00",
+      "discovered": 24,
+      "finishedAt": "2026-08-27T19:37:03.640979+00:00",
+      "unavailable": 0
+    },
+    {
+      "id": 9,
+      "held": 26,
+      "scope": "full_audit",
+      "status": "succeeded",
+      "changed": 0,
+      "channelId": "UCEBb1b_L6zDS3xTUrIALZOw",
+      "sourceKey": "mit-ocw",
+      "startedAt": "2026-08-27T19:32:39.502052+00:00",
+      "discovered": 26,
+      "finishedAt": "2026-08-27T19:32:39.502052+00:00",
+      "unavailable": 0
+    },
+    {
+      "id": 7,
+      "held": 24,
+      "scope": "full_audit",
+      "status": "succeeded",
+      "changed": 0,
+      "channelId": "UC4EY_qnSeAP1xGsh61eOoJA",
+      "sourceKey": "open-yale-courses",
+      "startedAt": "2026-08-10T20:03:08.648411+00:00",
+      "discovered": 24,
+      "finishedAt": "2026-08-10T20:03:08.648411+00:00",
+      "unavailable": 0
+    },
+    {
+      "id": 6,
+      "held": 19,
+      "scope": "full_audit",
+      "status": "succeeded",
+      "changed": 0,
+      "channelId": "UCBa5G_ESCn8Yd4vw5U-gIcg",
+      "sourceKey": "stanford-online",
+      "startedAt": "2026-08-10T20:03:08.648301+00:00",
+      "discovered": 19,
+      "finishedAt": "2026-08-10T20:03:08.648301+00:00",
+      "unavailable": 0
+    },
+    {
+      "id": 8,
+      "held": 26,
+      "scope": "full_audit",
+      "status": "succeeded",
+      "changed": 0,
+      "channelId": "UCEBb1b_L6zDS3xTUrIALZOw",
+      "sourceKey": "mit-ocw",
+      "startedAt": "2026-08-10T20:03:08.648238+00:00",
+      "discovered": 26,
+      "finishedAt": "2026-08-10T20:03:08.648238+00:00",
+      "unavailable": 0
+    }
+  ],
+  "counts": {
+    "notes": 0,
+    "profiles": 0,
+    "syncRuns": 5,
+    "bookmarks": 0,
+    "candidates": 69,
+    "enrollments": 0,
+    "progressRows": 0,
+    "savedCourses": 0,
+    "universities": 4,
+    "activeProfiles": 0,
+    "officialSources": 5,
+    "connectedLessons": 66,
+    "publishedCourses": 11,
+    "expiredCandidates": 69,
+    "monitoringChannels": 0,
+    "registeredChannels": 3,
+    "originalLectureCount": 307
+  },
+  "courses": [
+    {
+      "slug": "mit-8-01sc",
+      "title": "Classical Mechanics",
+      "sourceKey": "mit-ocw",
+      "institution": "MIT",
+      "connectedLessons": 6,
+      "originalLectureCount": 38
+    },
+    {
+      "slug": "mit-14-310x",
+      "title": "Data Analysis for Social Scientists",
+      "sourceKey": "mit-ocw",
+      "institution": "MIT",
+      "connectedLessons": 6,
+      "originalLectureCount": 23
+    },
+    {
+      "slug": "mit-6-006",
+      "title": "Introduction to Algorithms",
+      "sourceKey": "mit-ocw",
+      "institution": "MIT",
+      "connectedLessons": 6,
+      "originalLectureCount": 24
+    },
+    {
+      "slug": "mit-8-701",
+      "title": "Introduction to Nuclear and Particle Physics",
+      "sourceKey": "mit-ocw",
+      "institution": "MIT",
+      "connectedLessons": 6,
+      "originalLectureCount": 67
+    },
+    {
+      "slug": "mit-18-06",
+      "title": "Linear Algebra",
+      "sourceKey": "mit-ocw",
+      "institution": "MIT",
+      "connectedLessons": 6,
+      "originalLectureCount": 35
+    },
+    {
+      "slug": "mit-6-s897",
+      "title": "Machine Learning for Healthcare",
+      "sourceKey": "mit-ocw",
+      "institution": "MIT",
+      "connectedLessons": 6,
+      "originalLectureCount": 25
+    },
+    {
+      "slug": "oxford-general-philosophy",
+      "title": "General Philosophy",
+      "sourceKey": "oxford-podcasts",
+      "institution": "Oxford",
+      "connectedLessons": 6,
+      "originalLectureCount": 8
+    },
+    {
+      "slug": "stanford-cs229",
+      "title": "Machine Learning",
+      "sourceKey": "stanford-see",
+      "institution": "Stanford",
+      "connectedLessons": 6,
+      "originalLectureCount": 20
+    },
+    {
+      "slug": "yale-econ-252",
+      "title": "Financial Markets",
+      "sourceKey": "open-yale-courses",
+      "institution": "Yale",
+      "connectedLessons": 6,
+      "originalLectureCount": 23
+    },
+    {
+      "slug": "yale-phys-200",
+      "title": "Fundamentals of Physics I",
+      "sourceKey": "open-yale-courses",
+      "institution": "Yale",
+      "connectedLessons": 6,
+      "originalLectureCount": 24
+    },
+    {
+      "slug": "yale-psyc-110",
+      "title": "Introduction to Psychology",
+      "sourceKey": "open-yale-courses",
+      "institution": "Yale",
+      "connectedLessons": 6,
+      "originalLectureCount": 20
+    }
+  ],
+  "sources": [
+    {
+      "name": "MIT OpenCourseWare",
+      "sourceKey": "mit-ocw",
+      "institution": "MIT",
+      "providerKind": "official_site",
+      "linkedCourses": 6
+    },
+    {
+      "name": "University of Oxford Podcasts",
+      "sourceKey": "oxford-podcasts",
+      "institution": "Oxford",
+      "providerKind": "podcast",
+      "linkedCourses": 1
+    },
+    {
+      "name": "Stanford Engineering Everywhere",
+      "sourceKey": "stanford-see",
+      "institution": "Stanford",
+      "providerKind": "official_site",
+      "linkedCourses": 1
+    },
+    {
+      "name": "Stanford Online",
+      "sourceKey": "stanford-online",
+      "institution": "Stanford",
+      "providerKind": "official_site",
+      "linkedCourses": 0
+    },
+    {
+      "name": "Open Yale Courses",
+      "sourceKey": "open-yale-courses",
+      "institution": "Yale",
+      "providerKind": "official_site",
+      "linkedCourses": 3
+    }
+  ],
+  "channels": [
+    {
+      "name": "MIT OpenCourseWare",
+      "videos": 25,
+      "channelId": "UCEBb1b_L6zDS3xTUrIALZOw",
+      "playlists": 1,
+      "sourceKey": "mit-ocw",
+      "candidates": 26,
+      "channelUrl": "https://www.youtube.com/channel/UCEBb1b_L6zDS3xTUrIALZOw",
+      "autoPublish": false,
+      "evidenceUrl": "https://ocw.mit.edu/",
+      "institution": "MIT",
+      "sourceState": "approved",
+      "connectorKey": "youtube:UCEBb1b_L6zDS3xTUrIALZOw",
+      "contentScope": "open-course materials",
+      "linkedCourses": 6,
+      "authorityState": "approved",
+      "historicalRuns": 2,
+      "ingestionEnabled": false,
+      "expiredCandidates": 26,
+      "monitoringEnabled": false,
+      "lastSuccessfulRunAt": "2026-08-27T19:32:39.502052+00:00"
+    },
+    {
+      "name": "Stanford Online",
+      "videos": 18,
+      "channelId": "UCBa5G_ESCn8Yd4vw5U-gIcg",
+      "playlists": 1,
+      "sourceKey": "stanford-online",
+      "candidates": 19,
+      "channelUrl": "https://www.youtube.com/channel/UCBa5G_ESCn8Yd4vw5U-gIcg",
+      "autoPublish": false,
+      "evidenceUrl": "https://cs336.stanford.edu/",
+      "institution": "Stanford",
+      "sourceState": "approved",
+      "connectorKey": "youtube:UCBa5G_ESCn8Yd4vw5U-gIcg",
+      "contentScope": "official Stanford online courses and lectures",
+      "linkedCourses": 0,
+      "authorityState": "approved",
+      "historicalRuns": 1,
+      "ingestionEnabled": false,
+      "expiredCandidates": 19,
+      "monitoringEnabled": false,
+      "lastSuccessfulRunAt": "2026-08-10T20:03:08.648301+00:00"
+    },
+    {
+      "name": "YaleCourses",
+      "videos": 23,
+      "channelId": "UC4EY_qnSeAP1xGsh61eOoJA",
+      "playlists": 1,
+      "sourceKey": "open-yale-courses",
+      "candidates": 24,
+      "channelUrl": "https://www.youtube.com/channel/UC4EY_qnSeAP1xGsh61eOoJA",
+      "autoPublish": false,
+      "evidenceUrl": "https://oyc.yale.edu/",
+      "institution": "Yale",
+      "sourceState": "approved",
+      "connectorKey": "youtube:UC4EY_qnSeAP1xGsh61eOoJA",
+      "contentScope": "complete Yale course archives",
+      "linkedCourses": 3,
+      "authorityState": "approved",
+      "historicalRuns": 2,
+      "ingestionEnabled": false,
+      "expiredCandidates": 24,
+      "monitoringEnabled": false,
+      "lastSuccessfulRunAt": "2026-08-27T19:37:03.640979+00:00"
+    }
+  ],
+  "snapshotAt": "2026-10-30T18:14:38.238424+00:00",
+  "schemaVersion": 1
+}

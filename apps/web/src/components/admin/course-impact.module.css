@@ -1,0 +1,135 @@
+.review {
+  font-size: 14px;
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.review summary {
+  cursor: pointer;
+  padding-block: 12px;
+  min-height: 44px;
+}
+
+.review > summary {
+  font-size: 16px;
+}
+
+.review summary:hover {
+  background: var(--ob-surface-1);
+}
+
+.review p {
+  margin: 0 0 10px;
+}
+
+.review > p,
+.body > p:first-child,
+.body dt,
+.status {
+  color: var(--ob-ink-2);
+  font-size: 13px;
+}
+
+.row {
+  border-top: 1px solid var(--ob-keyline);
+}
+
+.status {
+  display: block;
+  margin-inline-start: 1rem;
+}
+
+.body {
+  padding: 0 0 16px 1rem;
+}
+
+.body dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 24px;
+}
+
+.body dd {
+  margin: 4px 0 0;
+}
+
+.body ul {
+  padding-inline-start: 1.25rem;
+}
+
+.comparison {
+  margin-block: 20px;
+  max-inline-size: 52rem;
+}
+
+.comparison h3 {
+  text-wrap: balance;
+  font-size: 1rem;
+  margin-block: 0 4px;
+}
+
+.comparison caption {
+  text-align: start;
+  padding-bottom: 8px;
+  color: var(--ob-ink-2);
+  text-wrap: pretty;
+}
+
+.comparison table {
+  inline-size: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-block: 8px 12px;
+  font-size: 0.875rem;
+}
+
+.review .comparison table :is(th, td) {
+  padding: 12px 8px;
+  text-align: start;
+  vertical-align: top;
+  border-bottom: 1px solid var(--ob-keyline);
+}
+
+.comparison th:first-child {
+  inline-size: 23%;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ob-ink-1);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .body dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .review .comparison table :is(th, td) {
+    padding: 10px 4px;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .review .comparison table th:first-child {
+    inline-size: 26%;
+  }
+
+  .body dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}

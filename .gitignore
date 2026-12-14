@@ -1,0 +1,28 @@
+# Local dependencies and build results
+node_modules/
+.next/
+out/
+coverage/
+*.log
+*.tsbuildinfo
+next-env.d.ts
+test-results/
+playwright-report/
+.DS_Store
+
+# Never commit credentials, service links, or browser state
+.env
+.env.*
+!.env.example
+.vercel/
+.auth/
+playwright/.auth/
+*.pem
+*.key
+*.p12
+*.har
+
+# Private research and local review output
+audits/
+outputs/
+design-references/

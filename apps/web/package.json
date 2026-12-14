@@ -1,0 +1,31 @@
+{
+  "name": "@openbound/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/check-public-build-fixtures.mjs",
+    "start": "next start",
+    "lint": "eslint . --max-warnings=0",
+    "test:frontend-reliability": "node --experimental-strip-types --test scripts/*.test.mjs",
+    "typecheck": "node scripts/prepare-typecheck.mjs && next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "2.1.10",
+    "@supabase/ssr": "0.12.4",
+    "@supabase/supabase-js": "2.112.2",
+    "next": "16.3.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/node": "26.1.2",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.4",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.3.0",
+    "playwright": "1.61.1",
+    "typescript": "6.0.3"
+  }
+}

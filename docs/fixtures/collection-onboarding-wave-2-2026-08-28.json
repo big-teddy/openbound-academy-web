@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "fixtureType": "collection_onboarding_inventory",
+  "checkedAt": "2026-08-28",
+  "sourcePolicy": {
+    "authority": "official_program_page_and_exact_owned_playlist",
+    "channelUploadsAreDiscoveryOnly": true,
+    "autoPublish": false,
+    "excludedProductSources": [
+      "harvard_cs50",
+      "openlearn"
+    ]
+  },
+  "collections": [
+    {
+      "collectionId": "stanford-gsb-leadership-divisive-times-2026",
+      "sourceProgramKey": "stanford_gsb_leadership_for_society",
+      "sourceKey": "youtube:UCGwuxdEeCf0TIA2RbPOj-8g",
+      "sourceConnectorKey": "youtube:UCGwuxdEeCf0TIA2RbPOj-8g",
+      "sourcePolicyKey": "stanford_gsb",
+      "title": "Leadership for Society: Leading in Divisive Times",
+      "academicEdition": "2026",
+      "authorityLevel": "A3",
+      "canonicalAuthorityUrl": "https://www.gsb.stanford.edu/experience/learning/leadership/leadership-society-program",
+      "officialAuthority": {
+        "status": "verified",
+        "authority": "official_course_page",
+        "url": "https://www.gsb.stanford.edu/experience/learning/leadership/leadership-society-program"
+      },
+      "providerPlaylistId": "PLxq_lXOUlvQClSOleoWgOI9CBVwtaO1iw",
+      "providerChannelId": "UCGwuxdEeCf0TIA2RbPOj-8g",
+      "providerChannelTitle": "Stanford Graduate School of Business",
+      "inventoryScope": "ordered_public_seminar_sessions",
+      "refreshStrategy": "exact_playlist_diff",
+      "catalogFormat": "seminar_series",
+      "academicStage": "graduate",
+      "subject": "business",
+      "watchStatus": "reviewed_candidate",
+      "rightsStatus": "official_embed_capability_verified",
+      "publicationState": "hold_for_catalog_reviewer",
+      "autoPublish": false,
+      "apiObservation": {
+        "observedAt": "2026-08-28T00:00:00Z",
+        "playlistItemCount": 6,
+        "publicItems": 6,
+        "embeddableItems": 6,
+        "unavailableItems": 0
+      },
+      "inventoryExpectation": {
+        "itemCount": 6,
+        "evidenceMode": "youtube_data_api_verified",
+        "apiVisibleCountVerified": true
+      },
+      "inventoryReceipt": {
+        "state": "complete_for_endpoint",
+        "generatedAt": "2026-08-27T20:10:54.944Z",
+        "requestRegion": "KR",
+        "membershipCount": 6,
+        "snapshotCandidateHash": "cb334b5becc4c1ada39e9f5abf5c184b7b18474a254535558ba1685677447ccd",
+        "automaticActivation": false,
+        "automaticPublication": false,
+        "secretsRecorded": false,
+        "rawResponsesStored": false
+      },
+      "items": [
+        {
+          "position": 1,
+          "sourceKey": "4J79Avr1RqI",
+          "sourceDisplayLabel": "2026-03-25",
+          "title": "Depolarization through Courageous Citizenship",
+          "duration": "PT36M11S",
+          "providerOwnerChannelId": "UCGwuxdEeCf0TIA2RbPOj-8g",
+          "public": true,
+          "embeddable": true
+        },
+        {
+          "position": 2,
+          "sourceKey": "ZfV9U_HKSNs",
+          "sourceDisplayLabel": "2026-04-07",
+          "title": "Polarized Politics and Global Consequences",
+          "duration": "PT33M55S",
+          "providerOwnerChannelId": "UCGwuxdEeCf0TIA2RbPOj-8g",
+          "public": true,
+          "embeddable": true
+        },
+        {
+          "position": 3,
+          "sourceKey": "Z9ifHPA2aaw",
+          "sourceDisplayLabel": "2026-05-21",
+          "title": "Love Thy Neighbor: Community Building",
+          "duration": "PT42M10S",
+          "providerOwnerChannelId": "UCGwuxdEeCf0TIA2RbPOj-8g",
+          "public": true,
+          "embeddable": true
+        },
+        {
+          "position": 4,
+          "sourceKey": "PpJ5cF1wfc8",
+          "sourceDisplayLabel": "2026-05-21",
+          "title": "Community, Polarization, and Why Nothing Works",
+          "duration": "PT42M15S",
+          "providerOwnerChannelId": "UCGwuxdEeCf0TIA2RbPOj-8g",
+          "public": true,
+          "embeddable": true
+        },
+        {
+          "position": 5,
+          "sourceKey": "0jJZF_-vUNc",
+          "sourceDisplayLabel": "2026-06-22",
+          "title": "Perception vs. Data: What Consumers Really Think About Gun Policy",
+          "duration": "PT24M41S",
+          "providerOwnerChannelId": "UCGwuxdEeCf0TIA2RbPOj-8g",
+          "public": true,
+          "embeddable": true
+        },
+        {
+          "position": 6,
+          "sourceKey": "7DxZnJBRASQ",
+          "sourceDisplayLabel": "2026-06-25",
+          "title": "Polarization in Healthcare",
+          "duration": "PT26M19S",
+          "providerOwnerChannelId": "UCGwuxdEeCf0TIA2RbPOj-8g",
+          "public": true,
+          "embeddable": true
+        }
+      ],
+      "rejectedAlternatives": [
+        {
+          "collectionId": "stanford-cs547-hci-seminar",
+          "providerPlaylistId": "PLoROMvodv4rMyupDF2O00r19JsmolyXdD",
+          "reason": "latest twelve public items were all non-embeddable; external-only playback conflicts with the in-platform learning requirement"
+        }
+      ]
+    }
+  ]
+}

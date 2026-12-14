@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "fixtureType": "p0_collection_rights_capability_queue",
+  "recordedAt": "2026-08-02T01:18:00+09:00",
+  "defaults": {
+    "monitoring": "off",
+    "catalog": "unpublished",
+    "home": "ineligible",
+    "autoPublish": false,
+    "mediaRehost": "denied",
+    "transcriptReuse": "hold",
+    "artworkReuse": "hold",
+    "logoUse": "denied"
+  },
+  "collections": [
+    {
+      "collectionId": "mit-14-12-2025f",
+      "sourceKey": "youtube:UCEBb1b_L6zDS3xTUrIALZOw",
+      "sourcePolicyKey": "mit_ocw",
+      "title": "14.12 Economic Applications of Game Theory",
+      "academicEdition": "Fall 2025",
+      "providerPlaylistId": "PLUl4u3cNGP63quuKvMHCt3cmTmt0O2qpv",
+      "officialAuthority": {
+        "status": "verified",
+        "authority": "official_course_page",
+        "url": "https://ocw.mit.edu/courses/14-12-economic-applications-of-game-theory-fall-2025/"
+      },
+      "inventoryExpectation": {
+        "itemCount": 25,
+        "evidenceMode": "public_ui_advisory",
+        "apiVisibleCountVerified": false
+      },
+      "sync": {
+        "status": "not_run",
+        "reason": "youtube_data_api_credential_missing",
+        "committedSnapshotHash": null
+      },
+      "capabilityCoverage": {
+        "expectedItems": 25,
+        "verifiedItems": 0,
+        "embeddableItems": 0,
+        "externalOnlyItems": 0,
+        "unavailableItems": 0,
+        "unknownItems": 25,
+        "ageRegionReviewedItems": 0
+      },
+      "rightsReview": {
+        "familyEvidenceStatus": "provisional_verified_with_item_exceptions",
+        "collectionEvidenceStatus": "captured_candidate",
+        "itemCreditsReviewed": 0,
+        "itemCreditsRequired": true,
+        "decision": "not_started"
+      }
+    },
+    {
+      "collectionId": "yale-econ-252-2011s",
+      "sourceKey": "youtube:UC4EY_qnSeAP1xGsh61eOoJA",
+      "sourcePolicyKey": "open_yale_courses",
+      "title": "ECON 252 Financial Markets",
+      "academicEdition": "Spring 2011",
+      "providerPlaylistId": "PL8FB14A2200B87185",
+      "officialAuthority": {
+        "status": "verified",
+        "authority": "official_course_page",
+        "url": "https://oyc.yale.edu/economics/econ-252"
+      },
+      "inventoryExpectation": {
+        "itemCount": 23,
+        "evidenceMode": "public_ui_advisory",
+        "apiVisibleCountVerified": false
+      },
+      "sync": {
+        "status": "not_run",
+        "reason": "youtube_data_api_credential_missing",
+        "committedSnapshotHash": null
+      },
+      "capabilityCoverage": {
+        "expectedItems": 23,
+        "verifiedItems": 0,
+        "embeddableItems": 0,
+        "externalOnlyItems": 0,
+        "unavailableItems": 0,
+        "unknownItems": 23,
+        "ageRegionReviewedItems": 0
+      },
+      "rightsReview": {
+        "familyEvidenceStatus": "provisional_verified_with_item_exceptions",
+        "collectionEvidenceStatus": "captured_candidate",
+        "itemCreditsReviewed": 0,
+        "itemCreditsRequired": true,
+        "decision": "not_started"
+      }
+    },
+    {
+      "collectionId": "stanford-cs336-2026s",
+      "sourceKey": "youtube:UCBa5G_ESCn8Yd4vw5U-gIcg",
+      "sourcePolicyKey": "stanford_online",
+      "title": "CS336 Language Modeling from Scratch",
+      "academicEdition": "Spring 2026",
+      "providerPlaylistId": "PLoROMvodv4rMqXOcazWaTUHhq-yembLCV",
+      "officialAuthority": {
+        "status": "verified",
+        "authority": "official_course_page",
+        "url": "https://cs336.stanford.edu/"
+      },
+      "inventoryExpectation": {
+        "itemCount": 18,
+        "evidenceMode": "public_ui_advisory",
+        "apiVisibleCountVerified": false
+      },
+      "sync": {
+        "status": "not_run",
+        "reason": "youtube_data_api_credential_missing",
+        "committedSnapshotHash": null
+      },
+      "capabilityCoverage": {
+        "expectedItems": 18,
+        "verifiedItems": 0,
+        "embeddableItems": 0,
+        "externalOnlyItems": 0,
+        "unavailableItems": 0,
+        "unknownItems": 18,
+        "ageRegionReviewedItems": 0
+      },
+      "rightsReview": {
+        "familyEvidenceStatus": "no_open_program_license_verified",
+        "collectionEvidenceStatus": "captured_candidate",
+        "itemCreditsReviewed": 0,
+        "itemCreditsRequired": true,
+        "decision": "not_started"
+      }
+    }
+  ]
+}

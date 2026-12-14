@@ -1,0 +1,620 @@
+{
+  "schemaVersion": 1,
+  "fixtureType": "collection_onboarding_inventory",
+  "checkedAt": "2026-08-28",
+  "sourcePolicy": {
+    "authority": "official_program_page_and_exact_owned_playlist",
+    "channelUploadsAreDiscoveryOnly": true,
+    "captionsRequiredForThisWave": true,
+    "autoPublish": false,
+    "excludedProductSources": [
+      "harvard_cs50",
+      "openlearn"
+    ]
+  },
+  "collections": [
+    {
+      "collectionId": "cambridge-sfx-symposium-2025",
+      "sourceProgramKey": "cambridge_judge_sfx",
+      "sourceKey": "youtube:UC8e2EkwjttwJ_uhTcUIYiaQ",
+      "sourceConnectorKey": "youtube:UC8e2EkwjttwJ_uhTcUIYiaQ",
+      "sourcePolicyKey": "cambridge_judge",
+      "title": "Cambridge Symposium on Foreign Exchange Markets (SFX) Series 2025",
+      "academicEdition": "2025",
+      "authorityLevel": "A3",
+      "canonicalAuthorityUrl": "https://www.jbs.cam.ac.uk/events/symposium-on-foreign-exchange-markets/",
+      "officialAuthority": {
+        "status": "verified",
+        "authority": "official_course_page",
+        "url": "https://www.jbs.cam.ac.uk/events/symposium-on-foreign-exchange-markets/"
+      },
+      "providerPlaylistId": "PLfM9jeQoF5E04Nkt48i0lGLYdQBFR-ZiS",
+      "providerChannelId": "UC8e2EkwjttwJ_uhTcUIYiaQ",
+      "providerChannelTitle": "Cambridge Judge Business School",
+      "inventoryScope": "ordered_public_symposium_presentations",
+      "refreshStrategy": "exact_playlist_diff",
+      "catalogFormat": "conference",
+      "academicStage": "public",
+      "subject": "economics",
+      "watchStatus": "reviewed_candidate",
+      "rightsStatus": "official_embed_and_caption_capability_verified",
+      "publicationState": "hold_for_catalog_reviewer",
+      "autoPublish": false,
+      "apiObservation": {
+        "observedAt": "2026-08-27T20:17:45.461Z",
+        "playlistItemCount": 13,
+        "publicItems": 13,
+        "embeddableItems": 13,
+        "captionedItems": 13,
+        "unavailableItems": 0
+      },
+      "inventoryExpectation": {
+        "itemCount": 13,
+        "evidenceMode": "youtube_data_api_verified",
+        "apiVisibleCountVerified": true
+      },
+      "inventoryReceipt": {
+        "state": "complete_for_endpoint",
+        "generatedAt": "2026-08-27T20:17:45.461Z",
+        "requestRegion": "KR",
+        "membershipCount": 13,
+        "snapshotCandidateHash": "f56938c8b21195b0a50d70815d1206bf14851d1f1519fdcfef4f3ba508f9d64d",
+        "automaticActivation": false,
+        "automaticPublication": false,
+        "secretsRecorded": false,
+        "rawResponsesStored": false
+      },
+      "items": [
+        {
+          "position": 1,
+          "sourceKey": "QhDPbpgf-SE",
+          "sourceDisplayLabel": "Session 1",
+          "title": "Cambridge SFX 2025: Exchange Rates: How CIP, UIP & Intermediaries Shape Currency Markets",
+          "duration": "PT43M5S",
+          "providerOwnerChannelId": "UC8e2EkwjttwJ_uhTcUIYiaQ",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 2,
+          "sourceKey": "cGhvF697wUU",
+          "sourceDisplayLabel": "Session 2",
+          "title": "Cambridge SFX 2025: Understanding CIP Deviations in Emerging Markets",
+          "duration": "PT41M13S",
+          "providerOwnerChannelId": "UC8e2EkwjttwJ_uhTcUIYiaQ",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 3,
+          "sourceKey": "d3KBJHrLdrg",
+          "sourceDisplayLabel": "Session 3",
+          "title": "Cambridge SFX 2025: How US EM Bond Funds Manage Currency Risk",
+          "duration": "PT38M6S",
+          "providerOwnerChannelId": "UC8e2EkwjttwJ_uhTcUIYiaQ",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 4,
+          "sourceKey": "ScMQKBZbLrg",
+          "sourceDisplayLabel": "Session 4",
+          "title": "Cambridge SFX 2025: Hong Kong Dollar Peg",
+          "duration": "PT41M24S",
+          "providerOwnerChannelId": "UC8e2EkwjttwJ_uhTcUIYiaQ",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 5,
+          "sourceKey": "vL9yZ1-i7us",
+          "sourceDisplayLabel": "Session 5",
+          "title": "Cambridge SFX 2025: Understanding China's Dual Currency System",
+          "duration": "PT37M3S",
+          "providerOwnerChannelId": "UC8e2EkwjttwJ_uhTcUIYiaQ",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 6,
+          "sourceKey": "UyJ0hUmo5r0",
+          "sourceDisplayLabel": "Session 6",
+          "title": "Cambridge SFX 2025: Beyond Bilateral Flows",
+          "duration": "PT40M46S",
+          "providerOwnerChannelId": "UC8e2EkwjttwJ_uhTcUIYiaQ",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 7,
+          "sourceKey": "A1RqfNVTb-I",
+          "sourceDisplayLabel": "Session 7",
+          "title": "Cambridge SFX 2025: US Treasury Convenience Yields",
+          "duration": "PT38M41S",
+          "providerOwnerChannelId": "UC8e2EkwjttwJ_uhTcUIYiaQ",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 8,
+          "sourceKey": "qAoWZ3hHeo8",
+          "sourceDisplayLabel": "Session 8",
+          "title": "Cambridge SFX 2025: CIP Deviations & FX Funding Frictions",
+          "duration": "PT39M52S",
+          "providerOwnerChannelId": "UC8e2EkwjttwJ_uhTcUIYiaQ",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 9,
+          "sourceKey": "yVyYrGvusgc",
+          "sourceDisplayLabel": "Session 9",
+          "title": "Cambridge SFX 2025: World's Largest FX Derivatives Market",
+          "duration": "PT46M35S",
+          "providerOwnerChannelId": "UC8e2EkwjttwJ_uhTcUIYiaQ",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 10,
+          "sourceKey": "TYRauMMAmPc",
+          "sourceDisplayLabel": "Session 10",
+          "title": "Cambridge SFX 2025: Unlocking Currency Option Returns",
+          "duration": "PT32M46S",
+          "providerOwnerChannelId": "UC8e2EkwjttwJ_uhTcUIYiaQ",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 11,
+          "sourceKey": "h2DDQYpRNeE",
+          "sourceDisplayLabel": "Session 11",
+          "title": "Cambridge SFX 2025: How Demand Shocks Ripple Across FX & Asset Markets",
+          "duration": "PT40M6S",
+          "providerOwnerChannelId": "UC8e2EkwjttwJ_uhTcUIYiaQ",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 12,
+          "sourceKey": "j6AfRsrgPTY",
+          "sourceDisplayLabel": "Session 12",
+          "title": "Cambridge SFX 2025: Uncovered Interest Parity in High-Frequency",
+          "duration": "PT37M30S",
+          "providerOwnerChannelId": "UC8e2EkwjttwJ_uhTcUIYiaQ",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 13,
+          "sourceKey": "MJIYKShjfpU",
+          "sourceDisplayLabel": "Session 13",
+          "title": "Cambridge SFX 2025: Conditional Dollar & Carry Factor Model",
+          "duration": "PT41M11S",
+          "providerOwnerChannelId": "UC8e2EkwjttwJ_uhTcUIYiaQ",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        }
+      ]
+    },
+    {
+      "collectionId": "harvard-gsd-public-programs-spring-2026",
+      "sourceProgramKey": "harvard_gsd_public_programs",
+      "sourceKey": "youtube:UCcA1don221rKq1EmbvQB27g",
+      "sourceConnectorKey": "youtube:UCcA1don221rKq1EmbvQB27g",
+      "sourcePolicyKey": "harvard_gsd",
+      "title": "Public Program Spring 2026",
+      "academicEdition": "Spring 2026",
+      "authorityLevel": "A3",
+      "canonicalAuthorityUrl": "https://www.gsd.harvard.edu/2026/01/announcing-the-gsd-spring-2026-public-programs/",
+      "officialAuthority": {
+        "status": "verified",
+        "authority": "official_course_page",
+        "url": "https://www.gsd.harvard.edu/2026/01/announcing-the-gsd-spring-2026-public-programs/"
+      },
+      "providerPlaylistId": "PLqxr4aBubkPYhod5DdloP_gTssrCjJ-nR",
+      "providerChannelId": "UCcA1don221rKq1EmbvQB27g",
+      "providerChannelTitle": "Harvard Graduate School of Design",
+      "inventoryScope": "ordered_public_program_recordings",
+      "refreshStrategy": "exact_playlist_diff",
+      "catalogFormat": "lecture_series",
+      "academicStage": "public",
+      "subject": "architecture_design",
+      "watchStatus": "reviewed_candidate",
+      "rightsStatus": "official_embed_and_caption_capability_verified",
+      "publicationState": "hold_for_catalog_reviewer",
+      "autoPublish": false,
+      "apiObservation": {
+        "observedAt": "2026-08-27T20:17:45.461Z",
+        "playlistItemCount": 19,
+        "publicItems": 19,
+        "embeddableItems": 19,
+        "captionedItems": 19,
+        "unavailableItems": 0
+      },
+      "inventoryExpectation": {
+        "itemCount": 19,
+        "evidenceMode": "youtube_data_api_verified",
+        "apiVisibleCountVerified": true
+      },
+      "inventoryReceipt": {
+        "state": "complete_for_endpoint",
+        "generatedAt": "2026-08-27T20:17:45.461Z",
+        "requestRegion": "KR",
+        "membershipCount": 19,
+        "snapshotCandidateHash": "d60370f06703eba735a040d91f943f398913d322bf1c01b2949f622156b10be6",
+        "automaticActivation": false,
+        "automaticPublication": false,
+        "secretsRecorded": false,
+        "rawResponsesStored": false
+      },
+      "items": [
+        {
+          "position": 1,
+          "sourceKey": "A8D5hxZ-v3E",
+          "sourceDisplayLabel": "Session 1",
+          "title": "John Hejduk Soundings Lecture: Jacques Herzog in Conversation with Grace La",
+          "duration": "PT1H48M30S",
+          "providerOwnerChannelId": "UCcA1don221rKq1EmbvQB27g",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 2,
+          "sourceKey": "_UkwfR3OAWs",
+          "sourceDisplayLabel": "Session 2",
+          "title": "Michael Wang, \"Lifeforms\"",
+          "duration": "PT1H21M22S",
+          "providerOwnerChannelId": "UCcA1don221rKq1EmbvQB27g",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 3,
+          "sourceKey": "12v0AgMKVt4",
+          "sourceDisplayLabel": "Session 3",
+          "title": "Senior Loeb Scholar Lecture: Nancy Fraser, \"Against the Environmentalism of the Rich\"",
+          "duration": "PT1H30M43S",
+          "providerOwnerChannelId": "UCcA1don221rKq1EmbvQB27g",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 4,
+          "sourceKey": "JFj2gxa-U2M",
+          "sourceDisplayLabel": "Session 4",
+          "title": "Jaqueline Tyrwhitt Urban Design Lecture: Deborah N. Archer",
+          "duration": "PT1H39M30S",
+          "providerOwnerChannelId": "UCcA1don221rKq1EmbvQB27g",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 5,
+          "sourceKey": "ncu9U9gb2g4",
+          "sourceDisplayLabel": "Session 5",
+          "title": "Living Together by Design: Housing to Connect Generations",
+          "duration": "PT3H45M29S",
+          "providerOwnerChannelId": "UCcA1don221rKq1EmbvQB27g",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 6,
+          "sourceKey": "41jtnlunObk",
+          "sourceDisplayLabel": "Session 6",
+          "title": "Chatpong Chuenrudeemol, \"Bangkok Bastards\"",
+          "duration": "PT1H26M38S",
+          "providerOwnerChannelId": "UCcA1don221rKq1EmbvQB27g",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 7,
+          "sourceKey": "fVUX9lO8A5M",
+          "sourceDisplayLabel": "Session 7",
+          "title": "Open House Lecture: Bill McKibben, “A Fresh Start for Our Cities”",
+          "duration": "PT1H28M6S",
+          "providerOwnerChannelId": "UCcA1don221rKq1EmbvQB27g",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 8,
+          "sourceKey": "iqwdKa_GPow",
+          "sourceDisplayLabel": "Session 8",
+          "title": "Xaveer De Geyter, \"Selected Work\"",
+          "duration": "PT1H25M14S",
+          "providerOwnerChannelId": "UCcA1don221rKq1EmbvQB27g",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 9,
+          "sourceKey": "RI9anDtWq2Q",
+          "sourceDisplayLabel": "Session 9",
+          "title": "Wheelwright Prize Lecture: Marina Otero Verzier, \"Feral Clouds\"",
+          "duration": "PT1H21M25S",
+          "providerOwnerChannelId": "UCcA1don221rKq1EmbvQB27g",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 10,
+          "sourceKey": "pZiB1CLndNc",
+          "sourceDisplayLabel": "Session 10",
+          "title": "John T. Dunlop Lecture: The Past, Present, and Future of Public Housing",
+          "duration": "PT1H27M17S",
+          "providerOwnerChannelId": "UCcA1don221rKq1EmbvQB27g",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 11,
+          "sourceKey": "3rT2ed-J6SI",
+          "sourceDisplayLabel": "Session 11",
+          "title": "Rouse Visiting Artist Lecture: Zak Kyes, \"Identity Crisis\"",
+          "duration": "PT1H21M5S",
+          "providerOwnerChannelId": "UCcA1don221rKq1EmbvQB27g",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 12,
+          "sourceKey": "nIh9bKRl848",
+          "sourceDisplayLabel": "Session 12",
+          "title": "Rouse Visiting Artist Lecture: Anthony Dunne and Fiona Raby, \"Unreal by Design\"",
+          "duration": "PT1H17M2S",
+          "providerOwnerChannelId": "UCcA1don221rKq1EmbvQB27g",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 13,
+          "sourceKey": "TRgdc9_GSTk",
+          "sourceDisplayLabel": "Session 13",
+          "title": "John Portman Lecture: Permanence and Transformation",
+          "duration": "PT1H37M21S",
+          "providerOwnerChannelId": "UCcA1don221rKq1EmbvQB27g",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 14,
+          "sourceKey": "m5bOqUpcrPk",
+          "sourceDisplayLabel": "Session 14",
+          "title": "Designers of Mountain and Water: Panel 4",
+          "duration": "PT2H4M9S",
+          "providerOwnerChannelId": "UCcA1don221rKq1EmbvQB27g",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 15,
+          "sourceKey": "qmi2OK-tvMk",
+          "sourceDisplayLabel": "Session 15",
+          "title": "Designers of Mountain and Water: Panel 3",
+          "duration": "PT1H25M14S",
+          "providerOwnerChannelId": "UCcA1don221rKq1EmbvQB27g",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 16,
+          "sourceKey": "FSLvD8JBqI4",
+          "sourceDisplayLabel": "Session 16",
+          "title": "Designers of Mountain and Water: Panel 2",
+          "duration": "PT1H34M1S",
+          "providerOwnerChannelId": "UCcA1don221rKq1EmbvQB27g",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 17,
+          "sourceKey": "OFjbpU3DXDw",
+          "sourceDisplayLabel": "Session 17",
+          "title": "Designers of Mountain and Water: Panel 1",
+          "duration": "PT1H27M57S",
+          "providerOwnerChannelId": "UCcA1don221rKq1EmbvQB27g",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 18,
+          "sourceKey": "quqSTUBY4ac",
+          "sourceDisplayLabel": "Session 18",
+          "title": "Designers of Mountain and Water: Marisa Chearavanont",
+          "duration": "PT1H35M39S",
+          "providerOwnerChannelId": "UCcA1don221rKq1EmbvQB27g",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 19,
+          "sourceKey": "HPkWCpJP7to",
+          "sourceDisplayLabel": "Session 19",
+          "title": "Mayors Imagining the Just City: Volume 6",
+          "duration": "PT1H15M33S",
+          "providerOwnerChannelId": "UCcA1don221rKq1EmbvQB27g",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        }
+      ]
+    },
+    {
+      "collectionId": "berkeley-cultural-analytics-workshop-week-2026",
+      "sourceProgramKey": "berkeley_information_cultural_analytics",
+      "sourceKey": "youtube:UCJhehVBcZFRMfNPHVV_-2TA",
+      "sourceConnectorKey": "youtube:UCJhehVBcZFRMfNPHVV_-2TA",
+      "sourcePolicyKey": "berkeley_information",
+      "title": "Cultural Analytics Workshop Week (Spring 2026)",
+      "academicEdition": "Spring 2026",
+      "authorityLevel": "A3",
+      "canonicalAuthorityUrl": "https://www.ischool.berkeley.edu/events/cultural-analytics/workshop-week",
+      "officialAuthority": {
+        "status": "verified",
+        "authority": "official_course_page",
+        "url": "https://www.ischool.berkeley.edu/events/cultural-analytics/workshop-week"
+      },
+      "providerPlaylistId": "PLwfBYctkntMcu_kyz08tZ8Ebw0ZjmtJt2",
+      "providerChannelId": "UCJhehVBcZFRMfNPHVV_-2TA",
+      "providerChannelTitle": "UC Berkeley School of Information",
+      "inventoryScope": "ordered_public_workshop_sessions",
+      "refreshStrategy": "exact_playlist_diff",
+      "catalogFormat": "workshop",
+      "academicStage": "graduate",
+      "subject": "data_science",
+      "watchStatus": "reviewed_candidate",
+      "rightsStatus": "official_embed_and_caption_capability_verified",
+      "publicationState": "hold_for_catalog_reviewer",
+      "autoPublish": false,
+      "apiObservation": {
+        "observedAt": "2026-08-27T20:17:45.461Z",
+        "playlistItemCount": 7,
+        "publicItems": 7,
+        "embeddableItems": 7,
+        "captionedItems": 7,
+        "unavailableItems": 0
+      },
+      "inventoryExpectation": {
+        "itemCount": 7,
+        "evidenceMode": "youtube_data_api_verified",
+        "apiVisibleCountVerified": true
+      },
+      "inventoryReceipt": {
+        "state": "complete_for_endpoint",
+        "generatedAt": "2026-08-27T20:17:45.461Z",
+        "requestRegion": "KR",
+        "membershipCount": 7,
+        "snapshotCandidateHash": "83564a5117029783b6a7ea6521725a4332c6aaf3f14a9557306dec7af2409fbb",
+        "automaticActivation": false,
+        "automaticPublication": false,
+        "secretsRecorded": false,
+        "rawResponsesStored": false
+      },
+      "items": [
+        {
+          "position": 1,
+          "sourceKey": "v4X0x4p59Lw",
+          "sourceDisplayLabel": "Session 1",
+          "title": "Graph Cities and their Applications",
+          "duration": "PT50M36S",
+          "providerOwnerChannelId": "UCJhehVBcZFRMfNPHVV_-2TA",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 2,
+          "sourceKey": "Z2gposQa9TM",
+          "sourceDisplayLabel": "Session 2",
+          "title": "Three Obstructions: Improvements in Analysis & Interface for Multimodal Retrieval",
+          "duration": "PT35M6S",
+          "providerOwnerChannelId": "UCJhehVBcZFRMfNPHVV_-2TA",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 3,
+          "sourceKey": "qp9qukhX97g",
+          "sourceDisplayLabel": "Session 3",
+          "title": "Gesamtkunstvektoren: Perceptual Embeddings for the Performing Arts",
+          "duration": "PT44M40S",
+          "providerOwnerChannelId": "UCJhehVBcZFRMfNPHVV_-2TA",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 4,
+          "sourceKey": "BbNDHgMTYMY",
+          "sourceDisplayLabel": "Session 4",
+          "title": "The Social Foundations of Creative Influence",
+          "duration": "PT1H24M44S",
+          "providerOwnerChannelId": "UCJhehVBcZFRMfNPHVV_-2TA",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 5,
+          "sourceKey": "R2-gcIWTFUs",
+          "sourceDisplayLabel": "Session 5",
+          "title": "What Dance Scholars can Learn from Warehouse Surveillance",
+          "duration": "PT1H26M5S",
+          "providerOwnerChannelId": "UCJhehVBcZFRMfNPHVV_-2TA",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 6,
+          "sourceKey": "o8q-Aiwgta4",
+          "sourceDisplayLabel": "Session 6",
+          "title": "Computational Approaches to Pacing and Style in Television Comedy",
+          "duration": "PT54M34S",
+          "providerOwnerChannelId": "UCJhehVBcZFRMfNPHVV_-2TA",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        },
+        {
+          "position": 7,
+          "sourceKey": "QrLoF3nIg4I",
+          "sourceDisplayLabel": "Session 7",
+          "title": "Multimodal Cinemetrics",
+          "duration": "PT39M14S",
+          "providerOwnerChannelId": "UCJhehVBcZFRMfNPHVV_-2TA",
+          "public": true,
+          "embeddable": true,
+          "captionAvailable": true
+        }
+      ]
+    }
+  ],
+  "rejectedAlternatives": [
+    {
+      "collectionId": "cambridge-cipil-spring-conference-2026",
+      "providerPlaylistId": "PLy4oXRK6xgzEYn2B8qGdXB_r7PDDAHg3F",
+      "reason": "all six videos were embeddable and Creative Commons, but YouTube reported no captions; held to preserve this wave's accessibility standard"
+    },
+    {
+      "collectionId": "harvard-horizons-symposium-2025",
+      "providerPlaylistId": "PLpeHaldzhCOQBrxcCiwO47PK6OFwTUHvO",
+      "reason": "fully embeddable and captioned, but deferred because the playlist duplicates seven individual talks inside one full-event recording; requires a clearer duplicate-progress model"
+    }
+  ]
+}
