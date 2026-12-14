@@ -1,105 +1,140 @@
-<p align="center">
-  <img src="apps/web/src/app/icon.svg" width="56" height="56" alt="">
-</p>
-
 <h1 align="center">Openbound Academy</h1>
 
 <p align="center">
-  Study official university lectures. Keep your notes tied to the recording.
+  A free, Korean-language study space for official university lectures.
 </p>
 
 <p align="center">
-  <a href="#try-it-locally">Run locally</a> ·
-  <a href="#how-a-course-gets-listed">Course sources</a> ·
-  <a href="#inside-the-repository">Code guide</a> ·
-  <a href="#rights-and-reuse">Rights and reuse</a>
+  <a href="#quickstart">Quickstart</a> ·
+  <a href="#code-tour">Code tour</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
-Openbound Academy is a free, independent learning platform with a Korean-language interface.
-It brings a university’s course outline, the original lecture player, and your study notes
-into one workspace. You can start without an account.
+![Review a note at 12:40 in Lecture 1, then resume Lecture 2 at 00:43.](docs/lecture-map.svg)
 
-![A note at 12:40 in Lecture 1 and a separate resume point at 00:43 in Lecture 2.](docs/study-positions.svg)
+**You remember the question, but which lecture was it in?** Search your notes
+across the course. A match takes you back to **12:40 in Lecture 1**, while
+your resume button still points to **00:43 in Lecture 2**.
 
-Imagine you are two lectures into a course. You remember a question you wrote down,
-but not which lecture it came from. Search your notes across the course, open the
-matching timestamp, then return to the lecture you were studying. Reviewing an
-earlier lesson should not cost you your place.
+Openbound pairs the university’s course outline with the original recordings.
+Study in your browser without signing up. Opening a note cues the video without
+starting playback.
 
-## What you can do
+## Compare before you start
 
-- **Choose a course.** Browse by subject or university, or search by course number.
-  Compare two saved courses by prerequisites, recording coverage, language, captions,
-  and estimated viewing time. Unknown information stays distinct from “none.”
-- **Study in context.** Follow the original sequence, play a lecture on the site,
-  and write notes at specific moments. Playback waits for you to press play.
-- **Come back later.** Find saved courses, completion progress, and notes in
-  *My Learning* (내 학습). Guest records stay in the current browser.
-  Clearing site data removes local-only records.
+Save two courses to see prerequisites, recording coverage, language, captions
+and viewing time side by side. In the sample below, one course has **6 of 35**
+lectures linked. The other has **all 26**. The interface distinguishes
+**미확인** (not verified) from **없음** (none).
 
-## Try it locally
+![The Korean course comparison view. The local sample links 6 of 35 lectures for MIT 18.06 and all 26 for MIT 6.100L.](docs/course-comparison.png)
 
-Use **Node.js 22.12.0** and **pnpm 10.30.0**. A fresh checkout can run the sample
-catalog without a Supabase project, a YouTube API key, or a learner account.
+*Local sample, not a live course listing. The counts show what this copy of
+Openbound links to, not everything the university offers.*
+
+## Quickstart
+
+Use **Node.js 22.12.0**. Clone this repository and run the examples from its root:
 
 ```sh
 git clone https://github.com/big-teddy/openbound-academy-web.git
 cd openbound-academy-web
-pnpm install --frozen-lockfile
-OPENBOUND_LOCAL_CATALOG_PILOT=1 pnpm --dir apps/web dev --hostname 127.0.0.1 --port 39261
 ```
 
-Open [localhost:39261](http://127.0.0.1:39261). Select **강의 살펴보기** (View course)
-to see the outline. The sample catalog is for local development only. It is not a
-list of courses approved for publication. Media playback and provider thumbnails
-require internet access.
+### Run a catalog test
 
-For PowerShell, replace the last command with:
+A university uploads a lecture on Tuesday and adds it to a playlist on Friday.
+What should a second scan add? What about a third?
+
+```sh
+node --test scripts/source-sync/youtube-upload-candidates.test.mjs
+```
+
+**One candidate, one playlist link, zero automatic publications.** The
+[importer](scripts/source-sync/youtube-upload-candidates.mjs) adds a link on
+the second scan and nothing on the third. The [test](scripts/source-sync/youtube-upload-candidates.test.mjs)
+uses [simulated responses](scripts/source-sync/youtube-upload-fixture.mjs),
+so it runs offline without a package install, API key or database.
+
+### Try the web app
+
+Use **pnpm 10.30.0**. Install dependencies and start the sample catalog
+from the repository root (macOS or Linux):
+
+```sh
+pnpm install --frozen-lockfile
+OPENBOUND_LOCAL_CATALOG_PILOT=1 \
+  pnpm dev -H 127.0.0.1 -p 39261
+```
+
+<details>
+<summary>PowerShell startup command</summary>
 
 ```powershell
+pnpm install --frozen-lockfile
 $env:OPENBOUND_LOCAL_CATALOG_PILOT = "1"
-pnpm --dir apps/web dev --hostname 127.0.0.1 --port 39261
+pnpm dev -H 127.0.0.1 -p 39261
 ```
 
-The interface is in Korean. Lecture audio and caption languages depend on the
-original provider. The sample does not configure sign-in or cross-device sync.
+</details>
 
-## How a course gets listed
+Open `http://127.0.0.1:39261` **on the machine running the server**. This is a
+local demo, not a public website. To reproduce the comparison above:
 
-A new upload is a **candidate**, not a published lesson. The importer identifies
-a YouTube video by its video ID and records playlist membership separately.
-If a university later adds that video to a course playlist, the catalog can
-associate it with the course without creating a second copy.
+1. Bookmark **MIT 6.100L** and **MIT 18.06** on the home page.
+2. Open **내 학습** (My Learning) → **저장됨** (Saved) → **두 과정 비교** (Compare).
+3. Choose **학습 시작** (Start learning) under either course.
 
-Reviewers check the source, edition, sequence, and availability before publication.
-An incomplete series stays labeled as partial. A missing recording is not quietly
-replaced with a different lecture.
+The sample needs no sign-in or hosted database. Guest progress and notes stay
+in that browser; clearing site data removes them. Video and thumbnail requests
+go to the original provider and need internet access.
 
-## Inside the repository
+## Code tour
 
-| Area | Start here |
-| :--- | :--- |
-| Next.js, React, and TypeScript | [Routes](apps/web/src/app) · [Components](apps/web/src/components) |
-| Course discovery and coverage | [Catalog data](apps/web/src/data) |
-| Progress, resume points, and notes | [Learning logic](apps/web/src/lib/learning) |
-| Source intake and review | [Import pipeline](scripts/source-sync) |
-| Supabase schema and access rules | [Migrations](supabase/migrations) · [Database tests](supabase/tests/database) |
+Building a course catalog or a lecture player? Start with these three cases.
+Each links to the implementation and a test you can run.
 
-Stop the development server before running **`pnpm verify`**. It runs lint,
-type checks, regression tests, schema and source checks, and a production build.
-It does not publish a catalog or certify that a hosted instance is ready.
+- **Two browser tabs disagree.** The [device checkpoint guard](apps/web/src/lib/learning/local-progress.ts)
+  rejects a stale save but accepts an intentional rewind.
+  [See both cases](apps/web/scripts/device-video-checkpoint-guard.test.mjs).
+- **A course grows.** The [syllabus reconciler](apps/web/src/data/rolling-course-syllabus.ts)
+  adds a new lecture without resetting completed lessons.
+  [See what changes when Lecture 18 arrives](apps/web/scripts/local-rolling-catalog.test.mjs).
+- **A learner remembers a phrase, not a lecture number.** [Course note search](apps/web/src/lib/learning/course-note-search.ts)
+  normalizes Korean text and keeps results scoped to the learner and course edition.
+  [Test matching and isolation](apps/web/scripts/course-note-search.test.mjs).
 
-For a configured installation, review the [environment template](apps/web/.env.example)
-and [release checks](docs/67-public-launch-p0-runbook.md). Keep local credentials
-out of Git. No hosted database is required for the walkthrough above.
+### Open-source foundations
 
-## Rights and reuse
+- [Next.js](https://github.com/vercel/next.js), [React](https://github.com/react/react)
+  and [TypeScript](https://github.com/microsoft/TypeScript) power the [web application](apps/web/src/app).
+- [Supabase](https://github.com/supabase/supabase-js) connects configured installations
+  to account services and [PostgreSQL access rules](supabase/migrations).
+- [Phosphor](https://github.com/phosphor-icons/react) supplies interface icons.
+  [Magic UI and Motion Primitives](THIRD_PARTY_NOTICES.md) informed two small interaction patterns.
+- [Playwright](https://github.com/microsoft/playwright) drives the [browser checks](apps/web/e2e).
+  The [continuity scenario](apps/web/e2e/learning-continuity.mjs) uses a simulated player.
 
-This repository is public for inspection. **No project-wide open-source license
-has been granted.** Third-party components and assets retain their own terms;
-see [third-party notices](THIRD_PARTY_NOTICES.md) and the
-[sign-in asset credits](apps/web/public/images/google-auth-assets.md).
+### Verification
 
-Lectures, captions, thumbnails, and university marks belong to their respective
-rights holders. This repository does not distribute the lecture recordings.
-Openbound Academy is independent of the universities and does not award academic credit.
+[![CI status on main](https://github.com/big-teddy/openbound-academy-web/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/big-teddy/openbound-academy-web/actions/workflows/ci.yml)
+
+Stop the dev server before running `pnpm verify`. It runs lint, type checks,
+regression tests, schema checks and a production build. Browser scenarios run
+separately. See [release checks](docs/67-public-launch-p0-runbook.md) and the
+[configuration example](apps/web/.env.example) for hosted installations.
+
+## Help improve Openbound
+
+Found a missing lecture, a confusing Korean label or a way to lose your place?
+[Share a reproducible example](CONTRIBUTING.md). Please use sample data, never
+personal notes or account details.
+
+### Rights and reuse
+
+This is a public source snapshot. **No project-wide open-source license has been granted.** Third-party components retain their own terms. See the
+[notices](THIRD_PARTY_NOTICES.md) and [sign-in asset credits](apps/web/public/images/google-auth-assets.md).
+
+Recordings, captions, thumbnails and university marks belong to their respective
+rights holders. Openbound Academy does not redistribute the videos, represent
+the universities or award academic credit.

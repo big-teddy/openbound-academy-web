@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="274" viewBox="0 0 960 274" role="img" aria-labelledby="title desc">
+  <title id="title">A note and a resume point are separate bookmarks</title>
+  <desc id="desc">Review a note at 12:40 in Lecture 1. Resume Lecture 2 at 00:43 when you return.</desc>
+  <defs>
+    <clipPath id="sheet"><rect width="960" height="274" rx="24"/></clipPath>
+    <linearGradient id="ink" x2="1" y2=".3">
+      <stop stop-color="#28262a"/><stop offset=".48" stop-color="#191b20"/><stop offset="1" stop-color="#1c2836"/>
+    </linearGradient>
+    <linearGradient id="pages">
+      <stop stop-color="#cda779"/><stop offset=".28" stop-color="#ffda9d"/>
+      <stop offset=".5" stop-color="#777782"/><stop offset=".72" stop-color="#a7d9ff"/><stop offset="1" stop-color="#619bd4"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#sheet)">
+    <rect width="960" height="274" fill="url(#ink)"/>
+    <g fill="none" stroke="url(#pages)" stroke-width="1.1" opacity=".43">
+      <path d="M-16 197 C158 115,328 147,480 248 C632 147,802 115,976 197"/>
+      <path d="M-16 203 C158 126,328 152,480 250 C632 152,802 126,976 203"/>
+      <path d="M-16 209 C158 137,328 157,480 252 C632 157,802 137,976 209"/>
+      <path d="M-16 215 C158 148,328 162,480 254 C632 162,802 148,976 215"/>
+      <path d="M-16 221 C158 159,328 167,480 256 C632 167,802 159,976 221"/>
+      <path d="M-16 227 C158 170,328 172,480 258 C632 172,802 170,976 227"/>
+      <path d="M-16 233 C158 181,328 177,480 260 C632 177,802 181,976 233"/>
+      <path d="M-16 239 C158 192,328 182,480 262 C632 182,802 192,976 239"/>
+      <path d="M-16 245 C158 203,328 187,480 264 C632 187,802 203,976 245"/>
+      <path d="M-16 251 C158 214,328 192,480 266 C632 192,802 214,976 251"/>
+      <path d="M-16 257 C158 225,328 197,480 268 C632 197,802 225,976 257"/>
+      <path d="M-16 263 C158 236,328 202,480 270 C632 202,802 236,976 263"/>
+      <path d="M-16 269 C158 247,328 207,480 272 C632 207,802 247,976 269"/>
+      <path d="M-16 275 C158 258,328 212,480 274 C632 212,802 258,976 275"/>
+      <path d="M-16 281 C158 269,328 217,480 276 C632 217,802 269,976 281"/>
+      <path d="M-16 287 C158 280,328 222,480 278 C632 222,802 280,976 287"/>
+    </g>
+    <path d="M184 161v40l12-8 12 8v-40z" fill="#ffda9d"/>
+    <circle cx="764" cy="162" r="14" fill="#a7d9ff" stroke="#1c2631" stroke-width="4"/>
+    <path d="M761 156v12l9-6z" fill="#172330"/>
+    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" text-anchor="middle">
+      <g font-size="26" font-weight="500">
+        <text x="236" y="56" fill="#ffda9d">Lecture 1 · Note</text>
+        <text x="724" y="56" fill="#a7d9ff">Lecture 2 · Resume</text>
+      </g>
+      <g font-size="68" font-weight="600" letter-spacing="-2.5" fill="#fafafc">
+        <text x="236" y="129">12:40</text>
+        <text x="724" y="129">00:43</text>
+      </g>
+    </g>
+  </g>
+</svg>
