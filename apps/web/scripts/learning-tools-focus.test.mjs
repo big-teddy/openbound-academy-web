@@ -189,6 +189,25 @@ function text(node, visibleOnly = false) {
   return children(node).map((child) => text(child, visibleOnly)).join("");
 }
 
+test("optional material stays findable without changing the class progress denominator", () => {
+  const [intro, activeLesson, last] = mit.syllabus;
+  const course = { ...mit, syllabus: [{ ...intro, optional: true }, activeLesson, last] };
+  const completedLessonIds = new Set([intro.id, activeLesson.id]);
+  const completion = summarizeCourseCompletion(course, completedLessonIds);
+  const { tree } = railHarness("outline", {
+    course, activeLesson, completedLessonIds, completedCount: completion.completedCount,
+    requiredCount: completion.requiredCount, progressPercent: completion.progressPercent,
+    onSelectLesson: () => {},
+  });
+  const component = elements(tree).find(node => node.type?.name === "CourseOutline");
+  const outline = component.type(component.props);
+  const rows = elements(outline).filter(node => node.type === "button");
+  assert.equal(rows.length, 3);
+  assert.match(text(outline), /필수 회차 1\/2 완료 · 선택 1편 제외/);
+  assert.match(text(rows[0]), /선택 영상/);
+  assert.doesNotMatch(text(rows[1]), /선택 영상/);
+});
+
 test("the outline retains an unavailable required lecture in order without allowing selection", () => {
   const [activeLesson, second, nextPlayable] = mit.syllabus;
   const unavailable = { ...second, availability: "temporarily-unavailable" };

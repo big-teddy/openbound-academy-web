@@ -7,6 +7,23 @@ import { getCourseStudyFacts } from "../src/data/course-study-facts.ts";
 import { getLocalQaCatalog } from "../src/data/local-qa-catalog.ts";
 
 const baseline = getLocalHomeCatalog();
+test("a two-minute class holds the launch promise but does not delete the original media", () => {
+  const course = baseline.courses.find(c => c.id === "mit-6-006");
+  const short = { ...course.syllabus[0], duration: "2:00" };
+  const compact = { ...course, lessons: 1, syllabus: [short] };
+  const held = getAdminCourseImpact(compact);
+  assert.equal(held.priority, 0);
+  assert.equal(held.linkedCount, 1);
+  assert.equal(held.affected.length, 1);
+  assert.equal(held.firstIssue, "본강 여부 확인 필요");
+  assert.equal(held.hasRecording, false);
+  assert.equal(held.fullCandidate, false);
+  assert.equal(held.facts.isFullyLinked, false);
+  const normal = getAdminCourseImpact({ ...compact, syllabus: [{ ...short, duration: "53:22" }] });
+  assert.equal(normal.firstIssue, null);
+  assert.equal(normal.facts.isFullyLinked, true);
+});
+
 test("source comparison matches lesson identities without inventing removals or reorders", () => {
   const original = baseline.courses.find(c => c.syllabus.length >= 3);
   const [one,two,three] = original.syllabus;

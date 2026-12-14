@@ -114,12 +114,13 @@ test("Yale PHYS 200 counts source inventory items, not exams as lectures", () =>
   const physics = courses.find((course) => course.id === "yale-phys-200");
   assert.equal(collection.items.filter((item) => item.unitKind === "lecture").length, 22);
   assert.equal(collection.items.filter((item) => item.unitKind === "exam").length, 2);
-  // The dated review extract omitted Lecture 7; the current official Sessions
-  // list has 23 numbered recordings and two exams, not 24 videos.
-  assert.equal(physics.lessons, 23);
+  // Keep the dated July extract unchanged. The official Fall 2006 Sessions
+  // index now confirms both missing entries, 7 and 19, plus two separate exams.
+  assert.equal(physics.lessons, 24);
+  assert.deepEqual(physics.resources.map(r => r.resourceType), ["exams", "exams"]);
   assert.equal(physics.syllabus.length, 6);
-  assert.equal(getCourseCardMeta(physics), "2006 과정 · 6/23강 연결");
-  assert.equal(getCourseCoverageLabel(physics), "6개 학습 가능 · 원본 23개");
+  assert.equal(getCourseCardMeta(physics), "2006 과정 · 6/24강 연결");
+  assert.equal(getCourseCoverageLabel(physics), "6개 학습 가능 · 원본 24개");
 });
 
 test("home separates semester courses from events and keeps a public first visit", () => {
@@ -378,7 +379,7 @@ test("course coverage separates connected lessons from the official total", () =
   assert.ok(mechanics, "MIT 8.01SC fixture must remain available");
   assert.equal(
     getCourseCoverageLabel(mechanics),
-    "6개 학습 가능 · 원본 38개",
+    "소개 영상만 연결 · 본강 미연결",
   );
 });
 

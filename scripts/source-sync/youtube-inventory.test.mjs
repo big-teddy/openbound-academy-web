@@ -81,6 +81,20 @@ test("complete endpoint snapshots become held private-review candidates", () => 
   assert.equal(bundle.automaticPublication, false);
 });
 
+test("real capability durations reach classification before any playlist can suggest a lesson", () => {
+  const source = completeCollection();
+  source.capabilities[0].duration = "PT2M";
+  const { collections: [review] } = projectInventoryToReviewCandidates({
+    state: "completed_with_holds", generatedAt: source.observedAt, collections: [source],
+  });
+  const clip = review.candidates.find(item => item.externalItemId === "VIDEO-ID-01");
+  assert.equal(clip.durationSeconds, 120);
+  assert.equal(clip.classification.classification, "review_required");
+  assert.deepEqual(clip.classification.reasons, ["short-recording"]);
+  assert.equal(clip.publicationEligible, false);
+  assert.equal(review.candidates.find(item => item.externalItemId === "VIDEO-ID-03").classification.classification, "lecture_series");
+});
+
 test("partial inventory emits no candidates and preserves the hold reason", () => {
   const bundle = projectInventoryToReviewCandidates({
     state: "partial",

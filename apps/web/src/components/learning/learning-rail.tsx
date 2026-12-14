@@ -342,6 +342,7 @@ function CourseOutline({
         </div>
         {course.catalogFormat !== "conference" ? <p>
           {course.releaseStatus === "ongoing" ? "현재 공개분" : "필수 회차"} {completedCount}/{requiredCount} 완료
+          {course.syllabus.length > requiredCount ? ` · 선택 ${course.syllabus.length - requiredCount}편 제외` : null}
         </p> : null}
       </div>
       {course.catalogFormat !== "conference" ? <div
@@ -376,6 +377,7 @@ function CourseOutline({
               <span>
                 <small>
                   {displayOutlineLabel(lesson.sourceLabel)}
+                  {lesson.optional && requiredCount < course.syllabus.length ? " · 선택 영상" : null}
                   {playableDuration ? <>
                     <span aria-hidden="true"> · </span>
                     <span className="outline-lesson-duration"><span className="visually-hidden">길이 </span>{playableDuration}</span>

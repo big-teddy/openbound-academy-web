@@ -99,6 +99,11 @@ html[data-design-system="v2"] .global-course-search[data-catalog-empty="true"] {
 :is(.saved-compare-table,.admin-monitor-table-scroll table) tbody tr:focus-within { background-color: var(--ob-surface-2); }
 @media (hover: hover) { :is(.saved-compare-table,.admin-monitor-table-scroll table) tbody tr:hover { background-color: var(--ob-surface-2); } }
 .saved-compare-table small, .course-start-facts dd { overflow-wrap:anywhere; }
+.course-start-duration { display: inline-block; max-width: 100%; word-break: keep-all; }
+.course-start-facts .segmented-workload { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; }
+.segmented-workload > :first-child { flex-basis: 100%; text-wrap: balance; }
+.segmented-workload .course-start-duration { text-wrap: balance; }
+html[data-design-system="v2"] .segmented-workload .detail-outline-shortcut { margin-inline-start: 0; }
 .admin-monitor-table-scroll:focus-visible { outline: 2px solid var(--ob-focus); outline-offset: 2px; }
 
 /* 수치와 학습 위치 스캔 */

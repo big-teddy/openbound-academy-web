@@ -73,7 +73,7 @@ function publishedRows(course) {
     subjects: [{ id: 1, name: course.subject }],
     learning_object_subjects: [{ learning_object_id: 1, subject_id: 1, is_primary: true }],
     course_editions: [{ id: 10, course_id: 1, slug: fixture.editionSlug, published_revision_id: 100, edition_label: fixture.editionLabel, official_course_url: fixture.authorityUrl, lecture_count: 1, recommended: true, year: null }],
-    lectures: [{ id: 1000, course_edition_id: 10, slug: lesson.id, source_label: lesson.sourceLabel, title: "Published lesson", duration_seconds: 120, source_url: fixture.lectureSource ?? fixture.authorityUrl, availability_status: "official_source" }],
+    lectures: [{ id: 1000, course_edition_id: 10, slug: lesson.id, source_label: lesson.sourceLabel, title: "Published lesson", duration_seconds: 2700, source_url: fixture.lectureSource ?? fixture.authorityUrl, availability_status: "official_source" }],
     revision_lectures: [{ course_revision_id: 100, lecture_id: 1000, position: 1, required: true }],
     catalog_resources: [], spotlight_items: [], catalog_change_events: [],
   };
@@ -956,6 +956,20 @@ test("an understated count must not turn a partial edition into a complete first
     assert.equal(info.firstLaunchStarter, false);
     assert.equal(info.featuredCourse, null);
   }
+});
+
+test("an unreviewed two-minute item cannot certify eight full lectures or a healthy launch", async () => {
+  const h = readyHarness({ project(rows) {
+    oxfordProjection(rows, 8);
+    rows.lectures[0].duration_seconds = 120;
+  } });
+  const course = (await h.operations()).courses[0];
+  assert.equal(course.syllabus.length, 8);
+  assert.equal(coverage.getFullCourseRecordings(course), null);
+  assert.equal(coverage.needsLectureReview(course, course.syllabus[0]), true);
+  const result = await h.readiness();
+  assert.equal(result.status, 503);
+  assert.equal((await result.json()).firstLaunchStarter, false);
 });
 
 test("a full lecture series may be operational without being a verified introductory regular course", async () => {

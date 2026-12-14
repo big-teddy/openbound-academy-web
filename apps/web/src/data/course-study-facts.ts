@@ -1,5 +1,5 @@
 import type { Course, Lesson } from "./catalog.ts";
-import { getFullCourseRecordings, getOngoingCourseLabel, hasPlatformRecordingLink, isReviewedCourseIntroduction } from "./course-coverage.ts";
+import { getFullCourseRecordings, getOngoingCourseLabel, hasPlatformRecordingLink, isReviewedCourseIntroduction, needsLectureReview } from "./course-coverage.ts";
 import { parseMediaDurationSeconds } from "./media-duration.ts";
 import { getReviewedNativeRecording } from "./reviewed-native-recordings.ts";
 
@@ -104,10 +104,13 @@ function getDurationLabel(course: Course) {
 
 function describeFullVideoRuntime(lessons: Lesson[]) {
   let totalSeconds = 0;
-  for (const { playback, videoRuntimeEvidence: evidence } of lessons) {
-    if (playback.kind !== "youtube" || !evidence || evidence.videoId !== playback.videoId ||
-        !Number.isSafeInteger(evidence.seconds) || evidence.seconds <= 0) return null;
-    totalSeconds += evidence.seconds;
+  for (const { playback, duration, videoRuntimeEvidence: evidence } of lessons) {
+    const native = playback.kind === "video" ? getReviewedNativeRecording(playback) : null;
+    // A known URL alone cannot fill gaps in a partial or older listing.
+    const seconds = native && native.seconds === parseMediaDurationSeconds(duration) ? native.seconds
+      : playback.kind === "youtube" && evidence?.videoId === playback.videoId ? evidence.seconds : undefined;
+    if (seconds === undefined || !Number.isSafeInteger(seconds) || seconds <= 0) return null;
+    totalSeconds += seconds;
   }
   if (!Number.isSafeInteger(totalSeconds) || totalSeconds <= 0) return null;
   if (totalSeconds < 60) return "1분 미만";
@@ -189,16 +192,24 @@ export function getCourseStudyFacts(course: Course) {
   const introductionOnly = linkedCount > 0 && introductionCount === linkedCount;
   const countUnit = course.catalogFormat === "special_lecture" ? "편" : "회차";
   const itemInventory = course.sourceCountUnit === "item";
-  const ongoingLabel = getOngoingCourseLabel(course, linkedCount);
+  const reviewCount = linked.filter(item => needsLectureReview(course, item)).length;
+  const ongoingLabel = getOngoingCourseLabel(course);
   const fullRecordings = getFullCourseRecordings(course);
   const isFullyLinked = fullRecordings !== null;
   const mixedStudy = isRegularStudyCourse(course) && course.syllabus.some(item => item.optional) &&
     course.syllabus.some(item => !item.optional);
   let coverageLabel: string;
 
-  if (ongoingLabel) coverageLabel = ongoingLabel;
+  if (reviewCount) coverageLabel = `본강 여부 확인 필요 · 영상 ${reviewCount}편`;
+  else if (ongoingLabel) coverageLabel = ongoingLabel;
   else if (!linkedCount) coverageLabel = "플랫폼 재생 연결 없음";
-  else if (fullRecordings) coverageLabel = mixedStudy
+  else if (course.segmentReview && !fullRecordings) coverageLabel = "분할 강의 목차 확인 필요";
+  else if (fullRecordings && course.segmentReview) {
+    const units = course.segmentReview.teachingUnits;
+    coverageLabel = units
+      ? `전편 연결 · 수업 ${units}개 · 분할 영상 ${fullRecordings.length}편`
+      : `전편 연결 · 분할 영상 ${fullRecordings.length}편`;
+  } else if (fullRecordings) coverageLabel = mixedStudy
     ? `전편 연결 · 본강 ${fullRecordings.length}개` : `전편 연결 · ${fullRecordings.length}${countUnit}`;
   else if (introductionOnly) coverageLabel = `소개 영상만 ${linkedCount}개 연결`;
   else if (introductionCount > 0) coverageLabel = `일부 연결 · 영상 ${linkedCount}개 중 소개 ${introductionCount}개`;
@@ -240,6 +251,7 @@ export function getCourseStudyFacts(course: Course) {
   return {
     coverageLabel,
     ageRestrictedCount,
+    reviewCount,
     isFullyLinked,
     introductionOnly,
     prerequisite,

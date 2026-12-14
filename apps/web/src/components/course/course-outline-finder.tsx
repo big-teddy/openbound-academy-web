@@ -9,6 +9,7 @@ import { courseDetailReturnHref, restoreCourseDetailReturn } from "@/lib/course-
 type Props = {
   lessons: readonly Pick<Lesson, "sourceLabel" | "sourceGroupLabel" | "title">[];
   initialQuery: string;
+  countLabel?: string;
   children: ReactNode[];
 };
 
@@ -33,7 +34,7 @@ function OutlineRows({ children, query, empty = false }: { children: ReactNode; 
     className={empty ? "outline-empty" : "syllabus-list"}>{children}</div>;
 }
 
-function SearchableOutline({ lessons, initialQuery, children }: Props) {
+function SearchableOutline({ lessons, initialQuery, countLabel, children }: Props) {
   const [query, setQuery] = useState(initialQuery.slice(0, MAX_OUTLINE_QUERY));
   const field = useRef<HTMLInputElement>(null);
   const matches = matchingOutlineIndices(lessons, query);
@@ -82,7 +83,7 @@ function SearchableOutline({ lessons, initialQuery, children }: Props) {
         </button>}
       </div>
       <span className="outline-count" role="status" aria-atomic="true">
-        {filtering ? `검색 결과 ${matches.length}개 · 전체 ${lessons.length}회차` : `전체 ${lessons.length}회차`}
+        {filtering ? `검색 결과 ${matches.length}개 · ` : null}{countLabel ?? `전체 ${lessons.length}회차`}
       </span>
     </div>
     <OutlineRows query={query} empty={!matches.length}>

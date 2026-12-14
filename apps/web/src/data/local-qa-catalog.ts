@@ -1,6 +1,8 @@
 import { getLocalHomeCatalog, type Course } from "./catalog.ts";
 import type { LocalQaCatalog, LocalRollingSnapshot } from "./catalog-qa-entry.ts";
 import { getOutlineComparisonBase, withLocalOutlineReview } from "./local-outline-review.ts";
+import { withStudyTimes } from "./local-study-runtimes.ts";
+import { withPhysicsStudy } from "./local-yale-physics.ts";
 import {
   localPsychologyAdditionalLessons,
   localStarterChangeEvents,
@@ -26,17 +28,24 @@ function withLocalPsychologyPilot<T extends Course>(course: T): T {
 }
 
 export function getLocalQaCatalog(snapshot?: LocalRollingSnapshot, view?: "admin-comparison"): LocalQaCatalog {
-  const baseline = getLocalHomeCatalog();
+  const original = getLocalHomeCatalog();
+  const localOnly = process.env.NODE_ENV === "development" &&
+    !process.env.VERCEL && !process.env.VERCEL_ENV && !process.env.NEXT_PUBLIC_SUPABASE_URL;
   // This rehearsal must not silently combine editions, a release simulation,
   // the starter pilot or a configured server catalog.
   if (!snapshot && process.env.OPENBOUND_LOCAL_OUTLINE_REVIEW === "1" &&
-      process.env.OPENBOUND_LOCAL_CATALOG_PILOT === "1" && process.env.NODE_ENV === "development" &&
-      !process.env.VERCEL && !process.env.VERCEL_ENV && !process.env.NEXT_PUBLIC_SUPABASE_URL) {
-    const reviewed = withLocalOutlineReview(baseline);
+      process.env.OPENBOUND_LOCAL_CATALOG_PILOT === "1" && localOnly) {
+    const reviewed = withLocalOutlineReview(original);
     return view === "admin-comparison"
-      ? { ...reviewed, comparisonBase: getOutlineComparisonBase(baseline) }
+      ? { ...reviewed, comparisonBase: getOutlineComparisonBase(original) }
       : reviewed;
   }
+  // The learner demo explicitly requests whole, pinned editions. Keep the
+  // legacy sample and the administrator's before/after rehearsal reproducible.
+  const study = localOnly && !view && !snapshot && process.env.OPENBOUND_LOCAL_CATALOG_PILOT === "study" &&
+    !process.env.OPENBOUND_LOCAL_OUTLINE_REVIEW && !process.env.OPENBOUND_LOCAL_ROLLING_SNAPSHOT;
+  const baseline = study ? withLocalOutlineReview(original) : original;
+  const present = <T extends Course>(course: T) => withLocalPsychologyPilot(study ? withStudyTimes(withPhysicsStudy(course)) : course);
   const rolling = snapshot ? reconcileRollingCourseSyllabus(
     localRollingCourse.syllabus,
     snapshot === "current" ? [localRollingLatestRelease] : [],
@@ -53,8 +62,8 @@ export function getLocalQaCatalog(snapshot?: LocalRollingSnapshot, view?: "admin
   return {
     ...baseline,
     localPreview: true,
-    courses: [...baseline.courses.map(withLocalPsychologyPilot), ...localStarterCourses, ...rollingCourses],
+    courses: [...baseline.courses.map(present), ...localStarterCourses, ...rollingCourses],
     changeEvents: [...localStarterChangeEvents, ...rollingEvents, ...baseline.changeEvents],
-    spotlights: baseline.spotlights.map(withLocalPsychologyPilot),
+    spotlights: baseline.spotlights.map(present),
   };
 }

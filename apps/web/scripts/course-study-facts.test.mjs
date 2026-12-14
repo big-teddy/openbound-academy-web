@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { classifySourceItem } from "../../../scripts/source-sync/classify-source-item.mjs";
 import { getLocalQaCatalog } from "../src/data/local-qa-catalog.ts";
 import test from "node:test";
 import { getLocalHomeCatalog } from "../src/data/catalog.ts";
@@ -20,6 +21,34 @@ test("reviewed prerequisites keep institutional enrollment and assumed skills se
     assert.equal(facts.prerequisite, prerequisite);
     assert.equal(facts.prerequisiteLabel, `선수 지식: ${prerequisite}`);
   }
+});
+
+test("catalog coverage and imports agree about misleading titles and runtime signals", () => {
+  const lesson = algorithms.syllabus[0];
+  const evaluate = (title, seconds) => {
+    const videoRuntimeEvidence = { videoId: lesson.playback.videoId, seconds };
+    const result = getCourseStudyFacts({
+      ...algorithms, lessons: 1, syllabus: [{ ...lesson, title, videoRuntimeEvidence }],
+    });
+    const candidate = classifySourceItem({ itemKind: "video", title, durationSeconds: seconds, parentTitle: "Mathematics" });
+    return [result.isFullyLinked, candidate.classification, candidate.publicationEligible];
+  };
+  for (const [title, sec, category] of [
+    ["Lecture 1 | Trailer", 400, "promotional"],
+    ["Lecture 1 — Preview", 900, "promotional"],
+    ["강의 1: 맛보기", 181, "promotional"],
+    ["Week 1 Introduction", 600, "review_required"],
+    ["Lecture 1: Course Organization", 600, "review_required"],
+    ["Lecture 1: Introductory material", 180, "review_required"],
+    ["Lecture 1: Topic", 0, "review_required"],
+  ]) assert.deepEqual(evaluate(title, sec), [false, category, false], title);
+  for (const title of ["Lecture 1: Introduction and Course Overview", "Week 1: Introduction to Calculus"]) {
+    assert.deepEqual(evaluate(title, 181), [true, "lecture_series", false], title);
+  }
+
+  const staleEvidence = { videoId: "other000001", seconds: 3600 };
+  const stale = { ...lesson, duration: "60:00", videoRuntimeEvidence: staleEvidence };
+  assert.equal(getCourseStudyFacts({ ...algorithms, lessons: 1, syllabus: [stale] }).isFullyLinked, false);
 });
 
 test("a remapped catalog edition or authority source cannot borrow reviewed prerequisite copy", () => {
@@ -47,11 +76,11 @@ test("only required recordings support class language claims when the syllabus i
   const expanded = withLocalOutlineReview(catalog).courses;
   const mechanics = expanded.find(c => c.id === "mit-8-01sc");
   const facts = getCourseStudyFacts(mechanics);
-  assert.equal(facts.coverageLabel, "전편 연결 · 본강 168개");
+  assert.equal(facts.coverageLabel, "전편 연결 · 수업 38개 · 분할 영상 168편");
   assert.equal(facts.audioLabel, "본강 언어 미확인");
   assert.equal(facts.captionsLabel, "자막 미확인");
   const physics = expanded.find(c => c.id === "mit-8-701");
-  assert.equal(getCourseStudyFacts(physics).coverageLabel, "전편 연결 · 본강 63개");
+  assert.equal(getCourseStudyFacts(physics).coverageLabel, "전편 연결 · 분할 영상 63편");
   const first = mechanics.syllabus[0];
   const reviewed = { ...first, videoLanguageEvidence: { videoId: first.playback.videoId, audio: "en", captions: "en" } };
   const some = getCourseStudyFacts({ ...mechanics, syllabus: [reviewed, ...mechanics.syllabus.slice(1)] });
@@ -183,7 +212,10 @@ test("full-course comparison shows verified video time, not edition metadata or 
   const oneRecording = { ...starter, lessons: 1, syllabus: [known] };
   assert.equal(getCourseStudyFacts(oneRecording).videoRuntimeLabel, "영상 약 1시간 4분");
   const short = { ...known, videoRuntimeEvidence: { ...known.videoRuntimeEvidence, seconds: 45 } };
-  assert.equal(getCourseStudyFacts({ ...oneRecording, syllabus: [short] }).videoRuntimeLabel, "영상 1분 미만");
+  const truncated = getCourseStudyFacts({ ...oneRecording, syllabus: [short] });
+  assert.equal(truncated.videoRuntimeLabel, null);
+  assert.equal(truncated.isFullyLinked, false);
+  assert.equal(truncated.reviewCount, 1);
   const hour = { ...known, videoRuntimeEvidence: { ...known.videoRuntimeEvidence, seconds: 3600 } };
   assert.equal(getCourseStudyFacts({ ...oneRecording, syllabus: [hour] }).videoRuntimeLabel, "영상 약 1시간");
 });

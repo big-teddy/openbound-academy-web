@@ -33,7 +33,7 @@ export function OperationsSourceOutline({ course, change }: { course: Course; ch
       <p className="admin-ops-muted">마지막으로 불러온 목록입니다. 영상 연결 여부와 실제 재생 가능 여부는 다를 수 있습니다.</p>
       <ol>{course.syllabus.map((lesson) => {
         const reason = comparison?.entries.get(lesson.id);
-        const issue = getAdminLessonIssue(lesson);
+        const issue = getAdminLessonIssue(lesson, course);
         return <li key={lesson.id}>
           <span>{lesson.sourceLabel}</span>
           <div>

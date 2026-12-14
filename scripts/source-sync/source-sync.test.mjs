@@ -73,6 +73,35 @@ test("classifies course structures and promotions without making them publishabl
   assert.equal(promotion.classification, "promotional");
 });
 
+test("playlist membership never turns a trailer, short clip or orientation into a lecture", () => {
+  const classify = (title, durationSeconds) => classifySourceItem({
+    itemKind: "video", title, durationSeconds, parentTitle: "Introduction to Algorithms",
+  });
+  for (const [title, duration, reason] of [
+    ["1.0 Week 1 Introduction (Classical Mechanics)", 135, "orientation-marker"],
+    ["Lecture 1: Course Organization", 245, "orientation-marker"],
+    ["Lecture 2: Coordinate Systems", 180, "short-recording"],
+    ["Lecture 3", null, "unknown-runtime"],
+    ["Lecture 4: Course trailer", 500, "preview-marker"],
+    ["Trailer | Lecture 1: Introduction to Programming", 280, "preview-marker"],
+    ["Lecture 2 — Preview: What you will learn", 280, "preview-marker"],
+    ["[Trailer] Lecture 2", 310, "preview-marker"],
+    ["Course Orientation — Lecture 1", 445, "orientation-marker"],
+    ["1주차 소개", 98, "orientation-marker"],
+    ["1강 맛보기", 310, "preview-marker"],
+  ]) {
+    const result = classify(title, duration);
+    assert.equal(result.classification, reason === "preview-marker" ? "promotional" : "review_required");
+    assert.ok(result.reasons.includes(reason));
+    assert.equal(result.publicationEligible, false);
+    assert.equal(result.reviewState, "pending");
+  }
+  assert.equal(classify("Lecture 1: Introduction to Algorithms", 3202).classification, "lecture_series");
+  assert.equal(classify("Week 1 Introduction to vectors", 181).classification, "lecture_series");
+  assert.equal(classify("Lecture 7: Preview Control in Robotics", 1800).classification, "lecture_series");
+  assert.equal(classify("Lecture 1: Introduction and Course Overview", 4120).classification, "lecture_series");
+});
+
 test("reconciliation reports additions, metadata changes and disappearances", () => {
   const before = {
     externalItemId: "video-before",

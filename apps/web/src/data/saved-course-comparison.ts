@@ -1,6 +1,6 @@
 import type { Course } from "./catalog.ts";
 import { getCourseStudyFacts } from "./course-study-facts.ts";
-import { hasPlatformRecordingLink, isReviewedCourseIntroduction } from "./course-coverage.ts";
+import { hasPlatformRecordingLink, isStudyRecording } from "./course-coverage.ts";
 import { buildCourseDetailHref, buildLearningHref, withCourseReturnAnchor, type CourseEntryContext } from "./course-entry-context.ts";
 
 type SavedRow = { course: Course; state: string; lessonId: string };
@@ -35,14 +35,15 @@ export function savedComparisonChoices(saved: readonly SavedRow[], catalog: read
 
 export function getComparisonFacts(course: Course) {
   const study = getCourseStudyFacts(course);
-  const linked = course.syllabus.filter(hasPlatformRecordingLink).length;
+  const linked = course.syllabus.filter(lesson => isStudyRecording(course, lesson)).length;
+  const extra = course.syllabus.filter(hasPlatformRecordingLink).length - linked;
   // A source not specifying prerequisites is not evidence of no prerequisites.
   return {
     coverage: study.coverageLabel,
     prerequisites: unstatedPrerequisites.has(study.prerequisite) ? UNSTATED_COMPARISON_PREREQUISITES : study.prerequisite,
     audio: study.audioLabel,
     captions: study.captionsLabel,
-    workload: linked ? `연결 영상 ${linked}개` : "연결 영상 없음",
+    workload: extra ? `본강 ${linked}편 · 그 외 영상 ${extra}편` : linked ? `연결 영상 ${linked}개` : "연결 영상 없음",
     runtime: study.videoRuntimeLabel ?? "총 영상 시간 미확인",
   };
 }
@@ -50,8 +51,8 @@ export function getComparisonFacts(course: Course) {
 export function getComparisonAction({ course, lessonId }: SavedComparisonChoice, entry: CourseEntryContext) {
   const context = withCourseReturnAnchor(entry, course.id, "learning");
   const lesson = course.syllabus.find(item => item.id === lessonId);
-  if (lesson && hasPlatformRecordingLink(lesson)) return {
-    starts: true, label: isReviewedCourseIntroduction(lesson) ? "소개 영상 보기" : "학습 시작",
+  if (lesson && isStudyRecording(course, lesson)) return {
+    starts: true, label: "학습 시작",
     href: buildLearningHref(course.id, lesson.id, context),
   };
   return {

@@ -137,6 +137,19 @@ export type Course = {
   officialLanguage?: { audio?: "en"; captions?: "en" };
   level: string;
   lessons: number;
+  /** Set only by a pinned outline review, never inferred from duration or a slug. */
+  segmentReview?: {
+    courseId: string;
+    edition: string;
+    sourceUrl: string;
+    teachingUnits?: number;
+    byLesson: Readonly<Record<string, {
+      position: number;
+      videoId: string;
+      sourceLabel: string;
+      sourceUrl: string;
+    }>>;
+  };
   /** Some official inventories count resources as well as lectures. */
   sourceCountUnit?: "lecture" | "item";
   duration: string;
@@ -1615,11 +1628,11 @@ const otherCourseEntries: Course[] = [
     normalizedLevel: "introductory",
     completenessStatus: "partial",
     level: "학부 기초",
-    // The current official Sessions list includes Lecture 7, skips number 19
-    // and counts the two exams separately from recordings.
-    lessons: 23,
+    // Open Yale Courses, Fall 2006: Lectures 1–24, including 7 (Kepler)
+    // and 19 (Waves). Midterm and final are materials, not recordings.
+    lessons: 24,
     duration: "학기 전체 강의",
-    totalDuration: "공식 녹화 23강",
+    totalDuration: "공식 녹화 24강",
     image: "/images/mechanics-spotlight.png",
     imagePosition: "center",
     thumbnail: youtubeThumbnail("KOKnWaLiL8w", "YaleCourses"),
@@ -1627,9 +1640,9 @@ const otherCourseEntries: Course[] = [
       "역학과 상대론을 연결해 배우는 Yale 공식 물리학 기초 강의입니다. 원본의 강의 번호를 그대로 보존합니다.",
     instructors: ["Ramamurti Shankar"],
     edition: "Fall 2006",
-    completeness: "공식 녹화 23강 · 19강은 공식 목록에 없음",
+    completeness: "공식 녹화 24강 · 시험 자료 2건 별도",
     audience: "미적분 기반 대학 물리학을 처음 배우는 학습자",
-    prerequisites: "기초 미적분학 권장",
+    prerequisites: "물리학과 수학의 기초 지식",
     materials: ["강의 영상", "오디오", "자막", "시험 자료"],
     resources: [
       {
@@ -1718,7 +1731,7 @@ const otherCourseEntries: Course[] = [
         ),
       ),
     ],
-    lastVerified: "2026-07-31",
+    lastVerified: "2026-12-14",
     playbackCapability: "embedded",
   },
   {

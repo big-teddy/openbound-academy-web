@@ -1639,6 +1639,10 @@ export function LearningPlayback({
 
   const completion = summarizeCourseCompletion(course, completedLessonIds);
   const requiredLessons = getCourseProgressLessons(course);
+  const requiredIndex = requiredLessons.indexOf(activeLesson);
+  const outlinePosition = requiredLessons.length === course.syllabus.length
+    ? `목차 ${activeIndex + 1}/${course.syllabus.length}`
+    : requiredIndex === -1 ? "선택 영상 · 진도 제외" : `필수 ${requiredIndex + 1}/${requiredLessons.length}`;
   const visiblePendingWrites = pendingWrites.filter((operation) => operation.viewerId === viewerState.user?.id &&
     operation.courseId === course.id && operation.courseRevisionId === course.catalogBinding?.courseRevisionId &&
     (!operation.kind.startsWith("note-") || operation.lessonId === activeLesson.id));
@@ -1797,7 +1801,7 @@ export function LearningPlayback({
             <strong>{courseTitle}</strong>
           </div>
           <p className="context-lecture">
-            <small>{displayOutlineLabel(activeLesson.sourceLabel)} · 목차 {activeIndex + 1}/{course.syllabus.length}</small>
+            <small>{displayOutlineLabel(activeLesson.sourceLabel)} · {outlinePosition}</small>
             <a className="lesson-context-jump" href="#active-lesson-title">{activeLesson.title}</a>
           </p>
           <div className="context-tools">

@@ -1,3 +1,5 @@
+import { lectureReviewSignals } from "../../apps/web/src/lib/lecture-review.mjs";
+
 const PROMOTIONAL_MARKERS = [
   "admissions",
   "apply now",
@@ -30,6 +32,16 @@ export function classifySourceItem(item) {
   const parentTitle = normalize(item.parentTitle);
   const evidence = `${title} ${description} ${parentTitle}`;
   const reasons = [];
+
+  // A playlist proves membership, not that a clip is a complete class.
+  // Use the video's own title: "Introduction to Algorithms" is not a trailer.
+  if (item.itemKind === "video") {
+    reasons.push(...lectureReviewSignals(title, item.durationSeconds));
+    if (reasons.includes("preview-marker")) return held("promotional", 0.94, reasons);
+    if (reasons.length && !containsAny(evidence, PROMOTIONAL_MARKERS)) {
+      return held("review_required", 0.25, reasons);
+    }
+  }
 
   if (containsAny(evidence, PROMOTIONAL_MARKERS)) {
     reasons.push("promotional-marker");

@@ -228,6 +228,7 @@ function buildPlaylistCandidate(collection, observedAt) {
 
 function buildVideoCandidate(collection, capability, observedAt) {
   const title = capability.title ?? "[YouTube video metadata unavailable]";
+  const durationSeconds = parseIsoDuration(capability.duration);
   const classification = capability.apiOmitted
     ? {
         classification: "review_required",
@@ -239,6 +240,7 @@ function buildVideoCandidate(collection, capability, observedAt) {
     : classifySourceItem({
         itemKind: "video",
         title,
+        durationSeconds,
         parentTitle: collection.playlist?.title ?? "",
       });
   const candidate = {
@@ -249,7 +251,7 @@ function buildVideoCandidate(collection, capability, observedAt) {
     sourceDescription: "",
     sourceUrl: `https://www.youtube.com/watch?v=${capability.videoId}`,
     publishedAt: capability.publishedAt ?? null,
-    durationSeconds: parseIsoDuration(capability.duration),
+    durationSeconds,
     thumbnail: capability.apiOmitted
       ? null
       : {

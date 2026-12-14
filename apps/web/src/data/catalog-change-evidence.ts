@@ -1,5 +1,5 @@
 import type { CatalogChangeEvent, Course } from "./catalog.ts";
-import { hasPlatformRecordingLink, hasStudyRecording, isReviewedCourseIntroduction } from "./course-coverage.ts";
+import { hasStudyRecording, isStudyRecording } from "./course-coverage.ts";
 
 const datedEventStamp = /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2}))?$/u;
 
@@ -23,7 +23,7 @@ export function isCurrentCatalogChange(course: Course, event: CatalogChangeEvent
   if (event.courseEditionId !== null && event.courseEditionId !== course.catalogBinding?.courseEditionId) return false;
   if (event.eventType === "new_session" || event.lectureId !== null || event.targetLessonId !== null) {
     return Boolean(event.targetLessonId) && course.syllabus.some((lesson) => lesson.id === event.targetLessonId &&
-      !lesson.optional && hasPlatformRecordingLink(lesson) && !isReviewedCourseIntroduction(lesson) &&
+      isStudyRecording(course, lesson) &&
       (event.lectureId === null || lesson.catalogBinding?.lectureId === event.lectureId));
   }
   return hasStudyRecording(course);

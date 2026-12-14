@@ -9,7 +9,7 @@ import type {
   UniversitySummary,
 } from "@/data/catalog";
 import { getCourseSearchTitles, getCourseTitle } from "./course-localization.ts";
-import { getCourseCoverage, getFullCourseRecordings, getOngoingCourseLabel, hasStudyRecording } from "./course-coverage.ts";
+import { getCourseCoverage, getFullCourseRecordings, hasStudyRecording } from "./course-coverage.ts";
 import { getCourseStudyFacts, isRegularStudyCourse } from "./course-study-facts.ts";
 import { isCurrentCatalogChange, readDatedEventStamp } from "./catalog-change-evidence.ts";
 
@@ -382,9 +382,12 @@ export function getCourseCardEditionLabel(course: Course) {
 
 /** Compact discovery context; never substitutes verification or ingestion dates. */
 export function getCourseCardMeta(course: Course) {
-  const { recordingLinkCount, sourceCount, sourceCountUnit, sourceCountLabel } = getCourseCoverage(course);
+  const { studyRecordingCount: recordingLinkCount, sourceCount, sourceCountUnit, sourceCountLabel } = getCourseCoverage(course);
   const study = getCourseStudyFacts(course);
-  const coverageLabel = getOngoingCourseLabel(course, recordingLinkCount) ?? (study.introductionOnly
+  const coverageLabel = study.reviewCount ? "본강 여부 확인 필요"
+    : course.releaseStatus === "ongoing" ? study.coverageLabel
+    : course.segmentReview && study.isFullyLinked ? `분할 영상 ${recordingLinkCount}편 전체`
+    : (study.introductionOnly
     ? "소개 영상만 연결"
     : sourceCountUnit === "item"
       ? `${recordingLinkCount}강 연결 · 원본 ${sourceCountLabel}`

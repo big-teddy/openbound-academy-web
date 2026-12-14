@@ -3,9 +3,11 @@ import { test } from "node:test";
 import { getLocalHomeCatalog } from "../src/data/catalog.ts";
 import { getLocalQaCatalog as getPublicPilot } from "../src/data/catalog-qa-entry.ts";
 import { getLocalQaCatalog } from "../src/data/local-qa-catalog.ts";
+import { withPhysicsStudy } from "../src/data/local-yale-physics.ts";
+import { withStudyTimes } from "../src/data/local-study-runtimes.ts";
 import { localOfficialOutlines } from "../src/data/local-official-roster.ts";
 import { reviewLocalCourse, withLocalOutlineReview } from "../src/data/local-outline-review.ts";
-import { getFullCourseRecordings, hasPlatformRecordingLink } from "../src/data/course-coverage.ts";
+import { getCourseCoverageLabel, getFullCourseRecordings, hasPlatformRecordingLink } from "../src/data/course-coverage.ts";
 import { getCourseStudyFacts } from "../src/data/course-study-facts.ts";
 import { matchingOutlineIndices } from "../src/data/course-outline.ts";
 import {
@@ -105,6 +107,75 @@ for (const [id, unitCount, studyCount, extras, texts] of dimensions) {
   });
 }
 
+test("reviewed runtimes follow the exact teaching order; introductions and stale timings do not count", () => {
+  const at = Date.parse("2026-12-14T01:00:00Z");
+  for (const [id, seconds] of [
+    ["mit-8-01sc", 49934],
+    ["mit-6-006", 73718],
+    ["mit-18-06", 100322],
+    ["yale-econ-252", 100272],
+    ["stanford-cs229", 90552],
+    ["mit-14-310x", 100499],
+    ["mit-6-s897", 112437],
+    ["mit-8-701", 28429],
+  ]) {
+    const course = byId(id);
+    const timed = withStudyTimes(course, at);
+    const main = getFullCourseRecordings(timed);
+    assert.equal(main.reduce((s, l) => s + l.videoRuntimeEvidence.seconds, 0), seconds, id);
+    assert.ok(main.every(l => l.videoRuntimeEvidence.videoId === l.playback.videoId && l.duration), id);
+    assert.ok(timed.syllabus.filter(l => l.optional).every(l => !l.videoRuntimeEvidence), id);
+    assert.equal(withStudyTimes(course, at + 30 * 86_400_000), course, "timing evidence expired");
+    const reordered = { ...course, syllabus: [...course.syllabus].reverse() };
+    assert.equal(withStudyTimes(reordered, at), reordered);
+    const next = structuredClone(course);
+    next.syllabus.find(l => !l.optional).playback.videoId = "unseen00001";
+    assert.equal(withStudyTimes(next, at), next);
+  }
+  const physics = withStudyTimes(byId("mit-8-01sc"), at);
+  assert.equal(physics.syllabus[0].duration, "1:07");
+  assert.equal(getCourseStudyFacts(physics).videoRuntimeLabel, "필수 영상 약 13시간 52분");
+  const oxford = withStudyTimes(byId("oxford-general-philosophy"), at);
+  assert.equal(oxford.syllabus[0].duration, "53:47");
+  assert.equal(getCourseStudyFacts(oxford).videoRuntimeLabel, "영상 약 7시간 8분");
+  const wrong = structuredClone(oxford);
+  wrong.syllabus[0].playback.mediaUrl = "https://example.org/other.mp4";
+  assert.equal(getCourseStudyFacts(wrong).videoRuntimeLabel, null);
+});
+
+test("a short segment needs the reviewed edition, lesson and media identity", () => {
+  const course = byId("mit-8-01sc");
+  const [first, ...rest] = course.syllabus;
+  const part = { ...first, duration: "1:07" };
+  const instance = { ...course, syllabus: [part, ...rest] };
+  assert.equal(getFullCourseRecordings(instance).length, 168);
+  for (const different of [
+    { edition: "other term" }, { id: "other-course" }, { sourceUrl: "https://example.org/course" },
+    { syllabus: [{ ...part, id: "other-lesson" }, ...rest] },
+    { syllabus: [{ ...part, sourceLabel: rest[0].sourceLabel }, ...rest] },
+    { syllabus: [{ ...part, playback: { ...part.playback, sourceUrl: rest[0].playback.sourceUrl } }, ...rest] },
+    { syllabus: [{ ...part, playback: { ...part.playback, videoId: "replaced000" } }, ...rest] },
+  ]) {
+    const altered = { ...instance, ...different };
+    assert.equal(getFullCourseRecordings(altered), null);
+    assert.equal(getCourseStudyFacts(altered).isFullyLinked, false);
+  }
+});
+
+test("a reviewed sequence still requires the exact order after assembly, except optional material", () => {
+  for (const id of ["mit-8-01sc", "mit-8-701"]) {
+    const course = byId(id);
+    const [first, second, ...rest] = course.syllabus.filter(l => !l.optional);
+    const optional = course.syllabus.filter(l => l.optional);
+    const shifted = { ...course, syllabus: [first, ...optional, second, ...rest] };
+    assert.equal(getFullCourseRecordings(shifted).length, course.lessons);
+    const swapped = { ...course, syllabus: [second, ...optional, first, ...rest] };
+    assert.equal(getFullCourseRecordings(swapped), null);
+    assert.equal(getCourseStudyFacts(swapped).coverageLabel, "분할 강의 목차 확인 필요");
+    assert.equal(getCourseCoverageLabel(swapped), "분할 강의 목차 확인 필요");
+  }
+});
+
 test("official ordinal labels survive insertions and disambiguate review items", () => {
   function find(id, query) {
     const list = byId(id).syllabus;
@@ -171,6 +242,73 @@ test("the pilot needs local development and both switches; a public import stays
   for (const key of Object.keys(flags)) {
     Object.assign(process.env, flags, { [key]: flags[key] ? "off" : "configured" });
     assert.equal(size(), 6, key);
+  }
+});
+
+test("PHYS 200 follows the 24 current Yale sessions, not the 22-lecture extract or a gap at 19", () => {
+  const old = byId("yale-phys-200", baseline);
+  const before = structuredClone(old);
+  const physics = withStudyTimes(withPhysicsStudy(old), Date.parse("2026-12-14T01:00:00Z"));
+  assert.deepEqual(old, before);
+  const main = getFullCourseRecordings(physics);
+  assert.equal(main.length, 24);
+  assert.deepEqual(main.slice(0, 6).map(l => [l.id, l.playback.videoId]), old.syllabus.map(l => [l.id, l.playback.videoId]));
+  assert.deepEqual(main.map(l => l.sourceLabel), Array.from({ length: 24 }, (_, i) => "Lecture " + (i + 1)));
+  assert.ok(main.every((l, i) => l.playback.sourceUrl === physics.sourceUrl + "/lecture-" + (i + 1)));
+  assert.equal(main[6].playback.videoId, "KTaIPz6oC9U");
+  assert.equal(main[18].playback.videoId, "BulqGSY_FlE");
+  assert.equal(main[18].duration, "1:11:54");
+  assert.equal(getCourseStudyFacts(physics).videoRuntimeLabel, "영상 약 28시간 45분");
+  assert.equal(physics.resources.filter(r => r.resourceType === "exams").length, 2);
+  const completed = new Set(old.syllabus.map(l => l.id));
+  const status = summarizeCourseCompletion(physics, completed);
+  assert.equal(status.completedCount, 6);
+  assert.equal(status.progressPercent, 25);
+  assert.equal(getDeviceCourseResume(physics, { lessonId: "lecture-6" }, completed).lesson.id, "lecture-7");
+  assert.equal(getCourseResumeLesson(physics, "lecture-18", new Set(main.slice(0, 18).map(l => l.id))).id, "lecture-19");
+  assert.equal(getCourseResumeLesson(physics, "lecture-3", new Set()).id, "lecture-3");
+  for (const change of [
+    { edition: "Fall 2007" }, { sourceUrl: "https://example.org" }, { lessons: 23 },
+    { syllabus: [...old.syllabus].reverse() }, { catalogBinding: {} }, { releaseStatus: "ongoing" },
+    { syllabus: old.syllabus.map(l => ({ ...l, playback: { ...l.playback, videoId: "unseen00001" } })) },
+  ]) {
+    const changed = { ...old, ...change };
+    assert.equal(withPhysicsStudy(changed), changed);
+  }
+});
+
+test("the study demo uses pinned editions only, not the paired admin comparison or the rolling rehearsal", t => {
+  enableComparison(t);
+  process.env.OPENBOUND_LOCAL_CATALOG_PILOT = "study";
+  process.env.OPENBOUND_LOCAL_OUTLINE_REVIEW = "";
+  const before = process.env.OPENBOUND_LOCAL_ROLLING_SNAPSHOT;
+  t.after(() => {
+    if (before === undefined) delete process.env.OPENBOUND_LOCAL_ROLLING_SNAPSHOT;
+    else process.env.OPENBOUND_LOCAL_ROLLING_SNAPSHOT = before;
+  });
+  delete process.env.OPENBOUND_LOCAL_ROLLING_SNAPSHOT;
+  const study = getLocalQaCatalog();
+  assert.equal(study.comparisonBase, undefined);
+  assert.equal(study.courses.length, new Set(study.courses.map(c => c.id)).size);
+  assert.equal(study.courses.filter(c => c.catalogFormat === "course" || c.lectureSeriesContext === "academic-course")
+    .filter(c => getFullCourseRecordings(c)).length, 12);
+  assert.equal(getFullCourseRecordings(byId("mit-8-01sc", study))[0].id, "lesson-0-1");
+  assert.equal(getFullCourseRecordings(byId("mit-8-701", study))[0].id, "lecture-0-5");
+  assert.equal(getFullCourseRecordings(byId("mit-6-100l", study)).length, 26);
+  assert.equal(getFullCourseRecordings(byId("yale-evst-255", study)).length, 24);
+  assert.equal(getFullCourseRecordings(byId("yale-psyc-110", study)), null);
+  assert.equal(getFullCourseRecordings(byId("yale-phys-200", study)).length, 24);
+  assert.equal(byId("yale-phys-200", getLocalQaCatalog(undefined, "admin-comparison")).syllabus.length, 6);
+  assert.equal(byId("mit-8-01sc", getLocalQaCatalog(undefined, "admin-comparison")).syllabus.length, 6);
+  assert.equal(byId("mit-8-01sc", getLocalQaCatalog("current")).syllabus.length, 6);
+  assert.equal(getPublicPilot(), null);
+  for (const [key, value] of [["VERCEL", "1"], ["VERCEL_ENV", "preview"], ["NEXT_PUBLIC_SUPABASE_URL", "configured"],
+    ["NODE_ENV", "production"], ["OPENBOUND_LOCAL_OUTLINE_REVIEW", "1"], ["OPENBOUND_LOCAL_ROLLING_SNAPSHOT", "previous"]]) {
+    const old = process.env[key];
+    process.env[key] = value;
+    assert.equal(byId("mit-8-01sc", getLocalQaCatalog()).syllabus.length, 6);
+    if (old === undefined) delete process.env[key];
+    else process.env[key] = old;
   }
 });
 

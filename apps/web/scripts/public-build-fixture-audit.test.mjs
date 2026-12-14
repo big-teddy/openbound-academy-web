@@ -45,6 +45,22 @@ test("an unrecognized citation in the QA fixture cannot silently drop out of the
   }, virtualBuild("")), /Cannot derive QA artifact markers/u);
 });
 
+test("public builds reject individual local PHYS 200 additions and timing pins, not the six baseline lessons", async () => {
+  const physics = await readFile(new URL("../src/data/local-yale-physics.ts", import.meta.url), "utf8");
+  const runtimes = await readFile(new URL("../src/data/local-study-runtimes.ts", import.meta.url), "utf8");
+  const current = { ...source, physics, runtimes };
+  const pin = runtimes.match(/pin: "([a-f0-9]{64})"/u)[1];
+  for (const needle of ["KTaIPz6oC9U", "BulqGSY_FlE", "ouSLRgkPzbI", "local-study-runtimes.ts", pin]) {
+    const result = await inspectPublicBuild(root, current, virtualBuild(needle));
+    assert.deepEqual(result.hits, [{ file: path.join("static", "entry.js"), categories: ["local study fixture"] }]);
+  }
+  assert.deepEqual((await inspectPublicBuild(root, current, virtualBuild("R74EhX8O0Nw"))).hits, []);
+  await assert.rejects(inspectPublicBuild(root, { ...current, physics: physics.replace("BulqGSY_FlE", "") },
+    virtualBuild("")), /Unrecognized local study fixture/);
+  await assert.rejects(inspectPublicBuild(root, { ...current, runtimes: undefined }, virtualBuild("")),
+    /Unrecognized local study fixture/);
+});
+
 test("a single supplemental recording or text URL in a public artifact fails the offline audit", async () => {
   const outline = await readFile(new URL("../src/data/local-official-roster.ts", import.meta.url), "utf8");
   const review = { ...source, outline };

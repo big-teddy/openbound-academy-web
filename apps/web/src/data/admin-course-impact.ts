@@ -1,10 +1,10 @@
 import type { Course, Lesson } from "./catalog.ts";
-import { getCourseCoverage, hasPlatformRecordingLink, hasStudyRecording, isReviewedCourseIntroduction } from "./course-coverage.ts";
+import { getCourseCoverage, hasPlatformRecordingLink, hasStudyRecording, isReviewedCourseIntroduction, needsLectureReview } from "./course-coverage.ts";
 import { getCourseTitle } from "./course-localization.ts";
 import { getCourseStudyFacts } from "./course-study-facts.ts";
 import { canLeadHomeWithFullCourse, canStartWithoutPrerequisites } from "./home-spotlight.ts";
 
-export function getAdminLessonIssue(lesson: Lesson) {
+export function getAdminLessonIssue(lesson: Lesson, course?: Course) {
   if (lesson.availability === "temporarily-unavailable") return "일시 이용 불가";
   if (lesson.playback.kind === "external") {
     if (lesson.playback.reason === "age-restricted") return "연령 제한";
@@ -12,7 +12,8 @@ export function getAdminLessonIssue(lesson: Lesson) {
     return "영상 연결 확인 필요";
   }
   if (!hasPlatformRecordingLink(lesson)) return "영상 연결 확인 필요";
-  return isReviewedCourseIntroduction(lesson) ? "소개 영상" : null;
+  if (isReviewedCourseIntroduction(lesson)) return "소개 영상";
+  return course && needsLectureReview(course, lesson) ? "본강 여부 확인 필요" : null;
 }
 
 export function getAdminSourceLink(value: string) {
@@ -82,11 +83,11 @@ export function getAdminCourseImpact(course: Course) {
   const coverage = getCourseCoverage(course);
   const required = course.syllabus.filter((lesson) => !lesson.optional);
   const affected = required.flatMap((lesson) => {
-    const reason = getAdminLessonIssue(lesson);
+    const reason = getAdminLessonIssue(lesson, course);
     return reason ? [{ lesson, reason }] : [];
   });
   const first = required[0];
-  const firstIssue = first && getAdminLessonIssue(first);
+  const firstIssue = first && getAdminLessonIssue(first, course);
   const hasRecording = hasStudyRecording(course);
   const fullCandidate = canLeadHomeWithFullCourse(course);
   const starterCandidate = canStartWithoutPrerequisites(course);

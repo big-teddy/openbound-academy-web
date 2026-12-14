@@ -6,15 +6,17 @@ import { inspectPublicBuild } from "./public-build-fixture-audit.mjs";
 const appRoot = fileURLToPath(new URL("../", import.meta.url));
 const output = path.resolve(appRoot, process.argv[2] ?? ".next");
 const source = (name) => readFile(path.join(appRoot, "src/data", name), "utf8");
-const [starter, rolling, evidence, admin, outline] = await Promise.all([
+const [starter, rolling, evidence, admin, outline, physics, runtimes] = await Promise.all([
   source("local-starter-content.ts"),
   source("local-rolling-content.ts"),
   source("starter-media-evidence.ts"),
   source("admin-observability-preview.json").then(JSON.parse),
   source("local-official-roster.ts"),
+  source("local-yale-physics.ts"),
+  source("local-study-runtimes.ts"),
 ]);
 
-const result = await inspectPublicBuild(output, { starter, rolling, evidence, admin, outline }, {
+const result = await inspectPublicBuild(output, { starter, rolling, evidence, admin, outline, physics, runtimes }, {
   readdir, readFile, stat,
 });
 if (result.hits.length) {

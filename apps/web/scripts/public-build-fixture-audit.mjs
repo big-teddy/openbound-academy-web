@@ -24,7 +24,18 @@ const browserPresentationMarkers = [
   "vof7x8r_ZUA", "B53W30-GJ10", "KOKnWaLiL8w",
 ];
 
-export async function inspectPublicBuild(output, { starter, rolling, evidence, admin, outline }, fs) {
+function studyMarkers(physics, runtimes) {
+  const recordings = [...physics.matchAll(/^\s*\[(\d+), "([\w-]{11})",/gmu)];
+  const pins = [...runtimes.matchAll(/\bpin: "([a-f0-9]{64})"/gu)].map(m => m[1]);
+  if (recordings.length !== 24 || new Set(recordings.map(m => m[2])).size !== 24 ||
+      recordings.some((m, i) => Number(m[1]) !== i + 1) || pins.length !== 9 || new Set(pins).size !== pins.length) {
+    throw new Error("Unrecognized local study fixture; verify the timing and lecture markers");
+  }
+  // Only 7–24 are new. The first six are already in the baseline catalog.
+  return ["local-yale-physics.ts", "local-study-runtimes.ts", ...pins, ...recordings.slice(6).map(m => m[2])];
+}
+
+export async function inspectPublicBuild(output, { starter, rolling, evidence, admin, outline, physics, runtimes }, fs) {
   const videoIds = (text) => [...text.matchAll(/^\s*\[\d+, "(?:[^"\\]|\\.)*", "([A-Za-z0-9_-]{11})",/gmu)].map((match) => match[1]);
   const starterIds = videoIds(starter);
   const rollingIds = videoIds(rolling);
@@ -45,6 +56,9 @@ export async function inspectPublicBuild(output, { starter, rolling, evidence, a
       "local-qa-catalog.ts", "local-starter-content.ts", "local-rolling-content.ts", "starter-media-evidence.ts",
     ],
     ...(outline === undefined ? {} : { "offline official outline": outlineMarkers(outline) }),
+    ...(physics === undefined && runtimes === undefined ? {} : {
+      "local study fixture": studyMarkers(physics ?? "", runtimes ?? ""),
+    }),
     "admin snapshot": ["admin-observability-preview.json", ...adminStamps],
   };
 

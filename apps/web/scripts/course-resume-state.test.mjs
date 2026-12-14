@@ -446,19 +446,31 @@ test("course detail keeps source items, linked rows and completion count separat
   const [syllabus] = findElements(tree, (item) => item.props?.id === "syllabus");
   const rows = findElements(syllabus, (item) => item.props?.className?.startsWith("syllabus-row"));
   assert.equal(rows.length, 6);
-  assert.match(textContent(summary), /일부 연결 · 6\/23회차/);
+  assert.match(textContent(summary), /일부 연결 · 6\/24회차/);
   const time = findElements(summary, (item) => item.type === "div")
     .find((item) => textContent(item).includes("영상 시간"));
   assert.ok(time);
   assert.match(textContent(time), /미확인/);
-  assert.doesNotMatch(textContent(time), /23강/);
+  assert.doesNotMatch(textContent(time), /24강/);
   const completion = learningProgressModel.summarizeCourseCompletion(course, new Set(rows.map((row) => row.key)));
   assert.equal(completion.complete, true);
   assert.match(textContent(syllabus), new RegExp(`완료 기준은 목차의 필수 ${completion.requiredCount}회차`));
 });
 
+test("introduction-only links do not become the course start or a completion promise", async () => {
+  const course = courses.find(item => item.id === "mit-8-01sc");
+  const tree = await createCourseDetailHarness({ course, viewer: null, remoteBindings: false }).flush();
+  const primary = detailPrimary(tree);
+  assert.equal(primary.props.href, "#syllabus");
+  assert.match(textContent(primary), /소개 영상 목록/);
+  const [outline] = findElements(tree, item => item.props?.id === "syllabus");
+  assert.match(textContent(outline), /본강 미연결/);
+  assert.doesNotMatch(textContent(outline), /완료 기준|공식 회차 목록/);
+  assert.equal(detailSyllabusRows(tree).length, 6);
+});
+
 test("optional rows are distinguished from the completion denominator even when all source lectures are connected", async () => {
-  const original = courses.find((item) => item.id === "mit-8-01sc");
+  const original = courses.find((item) => item.id === "mit-6-006");
   const course = { ...original, lessons: original.syllabus.length,
     syllabus: original.syllabus.map((item, index) => ({ ...item, optional: index === 1 })) };
   const harness = createCourseDetailHarness({ course, viewer: null, remoteBindings: false });

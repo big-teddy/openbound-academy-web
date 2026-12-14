@@ -25,7 +25,7 @@ import {
 } from "@/data/catalog";
 import { getLocalQaCatalog } from "@/data/catalog-qa-entry";
 import { canStartWithoutPrerequisites, getHomeSpotlightDeck } from "@/data/home-spotlight";
-import { hasPlatformRecordingLink, isReviewedCourseIntroduction } from "@/data/course-coverage";
+import { isStudyRecording } from "@/data/course-coverage";
 import { getSupabasePublicConfig } from "@/lib/supabase/config";
 import type { Database } from "@/lib/supabase/database.types";
 import { writeServerEvent } from "@/lib/observability/server-events";
@@ -722,9 +722,10 @@ const getCatalogWithRecovery = cache(() => {
   // grant and must not escape via a direct route or a serialized search prop.
   const allowLocalReview = process.env.NODE_ENV === "development" &&
     !process.env.VERCEL && !process.env.VERCEL_ENV;
-  const includeLocalPilot = allowLocalReview && !configured && process.env.OPENBOUND_LOCAL_CATALOG_PILOT === "1";
+  const pilot = process.env.OPENBOUND_LOCAL_CATALOG_PILOT;
+  const includeLocalPilot = allowLocalReview && !configured && (pilot === "1" || pilot === "study");
   const requestedRollingSnapshot = process.env.OPENBOUND_LOCAL_ROLLING_SNAPSHOT;
-  const rollingSnapshot = includeLocalPilot && (requestedRollingSnapshot === "previous" || requestedRollingSnapshot === "current")
+  const rollingSnapshot = includeLocalPilot && pilot === "1" && (requestedRollingSnapshot === "previous" || requestedRollingSnapshot === "current")
     ? requestedRollingSnapshot : undefined;
   // An environment flag alone is not a pilot: the inert public build entry returns null.
   const localPilot = includeLocalPilot ? getLocalQaCatalog(rollingSnapshot) : null;
@@ -769,8 +770,7 @@ export async function getConfirmedHomeFeature() {
   // Independent of learner progress and the cached detail markup. A later
   // playable row cannot substitute for an unavailable first required row.
   const first = lead.syllabus.find((lesson) => lesson.optional !== true);
-  const entryLessonId = first && !first.optional && hasPlatformRecordingLink(first) &&
-    !isReviewedCourseIntroduction(first) ? first.id : null;
+  const entryLessonId = first && isStudyRecording(lead, first) ? first.id : null;
   // The uptime check and the launch promise answer different questions.
   // Verify the same edition, required sequence and no-prerequisite citation
   // on the fresh projection. Never infer a starter from its introductory label.

@@ -87,8 +87,20 @@ export function reviewLocalCourse<T extends Course>(course: T, outline: Official
   const summary = mechanics
     ? "공식 수업 38개에 포함된 영상 168편입니다. 주차 소개 6편은 선택 사항이며 읽기 자료 8건은 수업 자료에 있습니다."
     : physics ? "공식 영상 67편 중 0.1~0.4는 선택 안내입니다. 본강 63편은 0.5부터 시작합니다." : null;
+  const segmentReview = mechanics || physics ? {
+    courseId: id, edition: course.edition, sourceUrl: course.sourceUrl,
+    ...(mechanics ? { teachingUnits: outline.officialUnits } : {}),
+    byLesson: Object.fromEntries(syllabus.filter(item => !item.optional).map((item, position) => {
+      requireReview(item.playback.kind === "youtube", id);
+      return [item.id, {
+        position, videoId: item.playback.videoId,
+        sourceLabel: item.sourceLabel, sourceUrl: item.playback.sourceUrl,
+      }];
+    })),
+  } : undefined;
   const proposal = {
     ...course, syllabus, lessons: studyCount,
+    ...(segmentReview ? { segmentReview } : {}),
     ...(summary ? { description: course.description + " " + summary, completeness: summary } : {}),
     ...(readings.length ? { resources: [...(course.resources ?? []), ...readings] } : {}),
   };

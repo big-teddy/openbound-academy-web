@@ -83,7 +83,10 @@ test("choices are distinct, current, saved and not being removed; incomplete and
 test("start uses the selected current recording and its saved-card return context; missing or external recordings use the outline", () => {
   const action=getComparisonAction(row(ox),entry), start=new URL(action.href,"https://example.invalid");
   assert.equal(action.starts,true);
-  assert.equal(getComparisonAction(row(getCourseById("mit-8-01sc")),entry).label,"소개 영상 보기");
+  const intro = getComparisonAction(row(getCourseById("mit-8-01sc")), entry);
+  assert.equal(intro.starts, false);
+  assert.equal(intro.label, "목차에서 확인");
+  assert.equal(new URL(intro.href, "https://example.invalid").hash, "#syllabus");
   assert.equal(start.pathname,"/learn/"+ox.id+"/"+ox.syllabus[0].id);
   assert.equal(start.searchParams.get("from"),"learning");
   assert.equal(start.searchParams.get("returnTo"),entry.href+"#course-learning-"+ox.id);

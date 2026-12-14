@@ -825,8 +825,8 @@ function renderedLearningCard(tree, courseId) {
 
 test("saved cards distinguish introductions, partial recordings and full courses before entering", () => {
   for (const [id, action, scope] of [
-    ["mit-8-01sc", "소개 영상 보기", "소개 영상만 6개 연결"],
-    ["yale-phys-200", "학습 시작", "일부 연결 · 6/23회차"],
+    ["mit-8-01sc", "목차에서 확인", "소개 영상만 6개 연결"],
+    ["yale-phys-200", "학습 시작", "일부 연결 · 6/24회차"],
     ["oxford-general-philosophy", "학습 시작", "전편 연결 · 8회차"],
   ]) {
     const item = learningItem(id);
@@ -835,7 +835,10 @@ test("saved cards distinguish introductions, partial recordings and full courses
     const primary = primaryLearningAction(card);
     assert.ok(primary.props["aria-label"].endsWith(" " + action));
     const target = new URL(primary.props.href, "https://example.invalid");
-    assert.equal(target.pathname, "/learn/" + id + "/" + item.lessonId);
+    if (id === "mit-8-01sc") {
+      assert.equal(target.pathname, "/courses/" + id);
+      assert.equal(target.hash, "#syllabus");
+    } else assert.equal(target.pathname, "/learn/" + id + "/" + item.lessonId);
     assert.equal(target.searchParams.get("returnTo"), "/my-learning?tab=saved#course-learning-" + id);
     assert.ok(textContent(card).includes(scope));
   }

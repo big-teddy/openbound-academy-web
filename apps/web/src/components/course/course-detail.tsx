@@ -31,7 +31,7 @@ import {
   type CourseResumeTarget,
 } from "@/components/course/course-resume-state";
 import type { Course, CourseRecommendation, HomeCatalog } from "@/data/catalog";
-import { getCourseCoverage, hasPlatformRecordingLink, isReviewedCourseIntroduction } from "@/data/course-coverage";
+import { getCourseCoverage, isStudyRecording, isReviewedCourseIntroduction, needsLectureReview } from "@/data/course-coverage";
 import { getCourseStudyFacts } from "@/data/course-study-facts";
 import { isLearnerMaterialLabel, isLearnerResource, isMediaLicence } from "@/data/learner-materials";
 import type { CourseStudyTiming } from "@/data/course-study-timing";
@@ -434,9 +434,7 @@ export function CourseDetail({
   // saved position, an optional item, a trailer, or an external recovery link.
   const published = catalog.source === "supabase" && Boolean(course.catalogBinding);
   const firstRequired = requiredLessons[0];
-  const entryLesson = published && firstRequired && !firstRequired.optional &&
-    hasPlatformRecordingLink(firstRequired) && !isReviewedCourseIntroduction(firstRequired)
-    ? firstRequired : null;
+  const entryLesson = published && firstRequired && isStudyRecording(course, firstRequired) ? firstRequired : null;
   const requiredLessonCount = requiredLessons.length;
   // Continuing a path should not send the learner back into a completed lecture.
   const completedDuringResume = resumeTarget?.mode === "in-progress" ? resumeTarget.completedLessonIds : null;
@@ -459,6 +457,8 @@ export function CourseDetail({
     course.syllabus.every((lesson) => lesson.availability === "temporarily-unavailable");
   const studyFacts = getCourseStudyFacts(course);
   const studyRuntime = studyFacts.videoRuntimeLabel ?? "총 영상 시간 미확인";
+  const outlineFirst = resumeTarget?.mode === "new" && resumeLesson &&
+    (isReviewedCourseIntroduction(resumeLesson) || needsLectureReview(course, resumeLesson));
   const learningResources = (course.resources ?? []).filter(isLearnerResource);
   const mediaLicences = (course.resources ?? []).filter(isMediaLicence);
   const learningMaterials = course.materials.filter(isLearnerMaterialLabel);
@@ -488,10 +488,6 @@ export function CourseDetail({
     progressLabel = entryCue.label;
   } else if (resumeTarget?.mode === "in-progress") {
     progressLabel = resumeTime ? `${lessonLabel} · ${resumeTime}부터` : `${lessonLabel} 이어서 학습`;
-  } else if (studyFacts.introductionOnly) {
-    progressLabel = "첫 소개 영상 보기";
-  } else if (resumeLesson && isReviewedCourseIntroduction(resumeLesson)) {
-    progressLabel = "소개 영상 보기";
   }
   const coverage = getCourseCoverage(course);
   const hasOptionalLessons = requiredLessonCount < coverage.availableLessonCount;
@@ -529,7 +525,12 @@ export function CourseDetail({
   const contentNoun = course.catalogFormat === "course"
     ? "강의"
     : catalogFormatLabel;
-  const outlineHeading = academicOutline ? "강의 목차" : "행사 프로그램";
+  const outlineHeading = studyFacts.introductionOnly ? "소개 영상" : academicOutline ? "강의 목차" : "행사 프로그램";
+  const segmented = studyFacts.isFullyLinked && Boolean(course.segmentReview);
+  const firstPart = segmented && firstRequired ? displayOutlineLabel(firstRequired.sourceLabel) : null;
+  const outlineCount = studyFacts.introductionOnly ? `소개 영상 ${coverage.recordingLinkCount}편`
+    : segmented ? `본강 ${requiredLessonCount}편 · 선택 ${course.syllabus.length - requiredLessonCount}편`
+      : undefined;
   // A publisher's description can refer to a full semester even when only
   // part of it is linked. Lead with a study outcome, not a coverage claim.
   const [studyGoal, ...otherGoals] = course.learningOutcomes;
@@ -630,10 +631,16 @@ export function CourseDetail({
             <dl className="course-start-facts" id="course-start-facts" aria-label="수강 전 확인">
               <div>
                 <dt>플랫폼 학습 분량</dt>
-                <dd>
-                  <span>{studyFacts.coverageLabel}</span> · <span>{studyRuntime}</span>
+                <dd className={segmented ? "segmented-workload" : undefined}>
+                  <span>{studyFacts.coverageLabel}</span>
+                  {studyFacts.introductionOnly ? " · 본강 미연결" : segmented ? (
+                    <span className="course-start-duration">
+                      {studyRuntime}
+                      {firstRequired?.duration ? ` · 첫 본강 ${firstRequired.duration}` : null}
+                    </span>
+                  ) : <> · <span className="course-start-duration">{studyRuntime}</span></>}
                   {studyFacts.ageRestrictedCount > 0 ? <span> · 연령 제한 {studyFacts.ageRestrictedCount}회차</span> : null}
-                  {academicOutline && course.syllabus.length > 1 && !recoveryLesson && !missingFirstLecture ? (
+                  {academicOutline && course.syllabus.length > 1 && !recoveryLesson && !missingFirstLecture && !outlineFirst ? (
                     <a className="detail-outline-shortcut" href="#syllabus">목차 보기</a>
                   ) : null}
                 </dd>
@@ -706,6 +713,10 @@ export function CourseDetail({
                     </a>
                   ) : null}
                 </>
+              ) : outlineFirst ? (
+                <a className="primary-action" href="#syllabus" aria-describedby="course-start-facts">
+                  <ListNumbers weight="bold" aria-hidden="true" /> {studyFacts.introductionOnly ? "소개 영상 목록" : "목차에서 확인"}
+                </a>
               ) : missingFirstLecture ? (
                 <a className="primary-action" href="#syllabus" aria-describedby="course-start-facts detail-start-gap">
                   <ListNumbers weight="bold" aria-hidden="true" /> 가능한 회차 보기
@@ -824,9 +835,21 @@ export function CourseDetail({
             <section className="detail-section" id="syllabus" tabIndex={-1} aria-labelledby="detail-syllabus-heading">
               <div className="detail-section-heading">
                 <h2 id="detail-syllabus-heading">{outlineHeading}</h2>
-                <span className="provenance-label is-official">공식 회차 목록</span>
+                <span className="provenance-label is-official">
+                  {studyFacts.introductionOnly ? "본강 미연결" : segmented ? "단원별 분할 영상" : "공식 회차 목록"}
+                </span>
               </div>
-              <CourseOutlineFinder key={course.id} lessons={course.syllabus} initialQuery={initialOutlineQuery}>
+              {studyFacts.introductionOnly ? (
+                <p className="catalog-note">현재 주차별 소개만 볼 수 있습니다. 정규 수업 영상은 아직 연결되지 않았습니다.</p>
+              ) : segmented ? (
+                <p className="catalog-note">
+                  {firstPart ? `본강은 ${firstPart}부터 시작합니다. ` : null}
+                  학교에서 수업을 짧은 영상으로 나누어 제공합니다. 선택 영상은 진도에서 제외됩니다.
+                </p>
+              ) : studyFacts.reviewCount ? (
+                <p className="catalog-note">본강인지 확인 중인 영상은 전편 연결로 표시하지 않습니다.</p>
+              ) : null}
+              <CourseOutlineFinder key={course.id} lessons={course.syllabus} initialQuery={initialOutlineQuery} countLabel={outlineCount}>
                 {course.syllabus.map((item) => {
                   const unavailable = item.availability === "temporarily-unavailable";
                   const isResume = resumeTarget?.mode === "in-progress" && resumeTarget.lessonId === item.id;
@@ -835,7 +858,11 @@ export function CourseDetail({
                   const row = <>
                     <span className="syllabus-index" aria-hidden="true">{readOutlineNumber(item.sourceLabel)?.number ?? <ListNumbers aria-hidden="true" />}</span>
                     <span>
-                      <small>{displayOutlineLabel(item.sourceLabel)}{hasOptionalLessons && item.optional ? " · 선택 회차" : null}{isCompleted ? " · 완료" : null}</small>
+                      <small>
+                        {displayOutlineLabel(item.sourceLabel)}
+                        {isReviewedCourseIntroduction(item) ? " · 소개" : needsLectureReview(course, item) ? " · 본강 여부 확인 중" : null}
+                        {hasOptionalLessons && item.optional ? " · 선택 회차" : null}{isCompleted ? " · 완료" : null}
+                      </small>
                       <strong>{item.title}</strong>
                       {unavailable ? <small className="syllabus-availability">
                         {isResume ? "이어보기 회차 · 현재 재생 불가" : "현재 재생 불가"}
@@ -865,12 +892,9 @@ export function CourseDetail({
                 <p className="catalog-note">
                   {studyFacts.coverageLabel}. 연령 제한 회차는 학습 화면에서 공식 대본을 열 수 있습니다.
                 </p>
-              ) : !coverage.isFullyConnected || hasOptionalLessons || studyFacts.introductionOnly ? (
+              ) : !studyFacts.introductionOnly && !segmented && !studyFacts.reviewCount && (!coverage.isFullyConnected || hasOptionalLessons) ? (
                 <p className="catalog-note">
-                  {studyFacts.introductionOnly ? "이 목록에는 본강의가 아닌 주차 소개 영상이 연결되어 있습니다. "
-                    : !coverage.isFullyConnected
-                    ? `${studyFacts.coverageLabel}. `
-                    : null}
+                  {!coverage.isFullyConnected ? `${studyFacts.coverageLabel}. ` : null}
                   완료 기준은 목차의 필수 {requiredLessonCount}회차입니다.
                 </p>
               ) : null}
