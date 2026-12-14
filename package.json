@@ -23,7 +23,9 @@
     "catalog:change:review": "node --env-file-if-exists=apps/web/.env.local scripts/source-sync/run-reviewed-change-publication.mjs",
     "launch:config": "node --env-file-if-exists=apps/web/.env.local scripts/check-launch-readiness.mjs --config-only",
     "launch:check": "node scripts/check-launch-readiness.mjs",
-    "verify": "pnpm lint && pnpm typecheck && pnpm test:frontend-reliability && pnpm test:schema && pnpm test:source-sync && pnpm test:launch-contract && pnpm test:auth-configuration && pnpm build"
+    "release:check": "node scripts/check-release.mjs",
+    "test:community": "node --test packages/lecture-review/review.test.mjs scripts/check-release.test.mjs && pnpm release:check",
+    "verify": "pnpm test:community && pnpm lint && pnpm typecheck && pnpm test:frontend-reliability && pnpm test:schema && pnpm test:source-sync && pnpm test:launch-contract && pnpm test:auth-configuration && pnpm build"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.112.2"

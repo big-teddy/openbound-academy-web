@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "recordings": [
+    {
+      "id": "welcome",
+      "title": "Week 1: Introduction",
+      "durationSeconds": 120
+    },
+    {
+      "id": "example",
+      "title": "Worked example: two vectors",
+      "durationSeconds": 120
+    },
+    {
+      "id": "class",
+      "title": "Lecture 1: Vectors and planes",
+      "durationSeconds": 2842
+    }
+  ]
+}

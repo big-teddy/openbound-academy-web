@@ -1,0 +1,13 @@
+{
+  "name": "@openbound/lecture-review",
+  "private": true,
+  "description": "Offline review signals for open lecture recordings",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./index.d.mts",
+      "default": "./index.mjs"
+    }
+  }
+}

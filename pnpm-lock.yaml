@@ -14,6 +14,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@openbound/lecture-review':
+        specifier: workspace:*
+        version: link:../../packages/lecture-review
       '@phosphor-icons/react':
         specifier: 2.1.10
         version: 2.1.10(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -54,6 +57,8 @@ importers:
       typescript:
         specifier: 6.0.3
         version: 6.0.3
+
+  packages/lecture-review: {}
 
 packages:
 

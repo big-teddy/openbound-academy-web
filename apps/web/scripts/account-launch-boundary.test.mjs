@@ -20,6 +20,7 @@ const discovery = source("../src/components/discovery/discovery-shell.tsx");
 const privacy = source("../src/app/privacy/page.tsx");
 const Link = ({ href, children, ...props }) => {
   delete props.scroll; // next/link accepts this option; a native anchor does not.
+  delete props.prefetch;
   return React.createElement("a", { ...props, href }, children);
 };
 function render(viewer, section = "overview") {
@@ -48,6 +49,15 @@ function render(viewer, section = "overview") {
   modules["@/components/navigation/discovery-top-shell"] = load(shell);
   const markup = (component, props) => parse(renderToStaticMarkup(React.createElement(component, props)));
   const props = { viewer, catalog: { courses: [], subjects: [], universities: [], source: "local-fixture" } };
+  if (section === "public-trust") {
+    modules["@/components/discovery/discovery-shell"] = load(discovery);
+    modules["./document-outline"] = { DocumentOutline: ({ children }) => children };
+    modules["@/data/catalog-server"] = { getPublishedCatalog: async () => props.catalog };
+    modules["@/lib/supabase/server"] = { getViewer: async () => viewer };
+    const { TrustLayout } = load(source("../src/components/trust/trust-layout.tsx"));
+    return TrustLayout({ current: "about", title: "About", children: "Public statement" })
+      .then(element => parse(renderToStaticMarkup(element)));
+  }
   if (section === "privacy") return markup(load(privacy).default, {});
   if (section === "discovery") return markup(load(discovery).DiscoveryShell, { ...props, active: "trust" });
   return markup(load(account).AccountExperience, props);
@@ -58,6 +68,16 @@ const learner = {
   user: { id: "synthetic", email: "student@example.invalid", displayName: null },
   preferences: null,
 };
+
+test("guests can read public information with no catalog, while discovery stays gated", async () => {
+  for (const configured of [true, false]) {
+    const viewer = guest(configured);
+    const info = await render(viewer, "public-trust");
+    assert.match(info.querySelector("main article").textContent, /Public statement/);
+    assert.equal(info.querySelectorAll("nav.trust-navigation a").length, 6);
+    assert.ok(render(viewer, "discovery").querySelector("main.route-error-main"));
+  }
+});
 
 test("unconfigured account links directly to device learning without offering a sign-in action", () => {
   const page = render(guest(false));

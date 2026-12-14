@@ -1,4 +1,4 @@
-import { lectureReviewSignals } from "../lib/lecture-review.mjs";
+import { lectureReviewSignals } from "@openbound/lecture-review";
 import type { Course, Lesson } from "./catalog.ts";
 import { parseMediaDurationSeconds } from "./media-duration.ts";
 import { getReviewedNativeRecording } from "./reviewed-native-recordings.ts";

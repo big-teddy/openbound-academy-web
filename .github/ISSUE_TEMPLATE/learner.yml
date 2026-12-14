@@ -1,0 +1,31 @@
+name: Learning experience
+description: Report a problem with discovery, playback, navigation, accessibility or wording.
+title: "[Learning] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or Korean is welcome. This is public. Use a fictional note.
+        Never post private records, login URLs, tokens, security reports or account details.
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: What were you trying to do?
+      description: Include the starting screen, action and what happened. For keyboard issues, tell us which control had focus and which key you pressed.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What would have let you continue?
+      description: Describe the expected result or suggest clearer wording.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "Browser, viewport width, language, theme, assistive technology if relevant"
+    validations:
+      required: true

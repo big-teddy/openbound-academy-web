@@ -4,7 +4,8 @@ Start with a problem another learner can reproduce. Reports in **English or Kore
 need a university account, a production login or a paid service.
 
 [Search existing issues](https://github.com/big-teddy/openbound-academy-web/issues)
-before [opening a report](https://github.com/big-teddy/openbound-academy-web/issues/new).
+before opening a [course correction](https://github.com/big-teddy/openbound-academy-web/issues/new?template=course.yml)
+or a [learning experience report](https://github.com/big-teddy/openbound-academy-web/issues/new?template=learner.yml).
 
 ## Pick a question
 
@@ -74,6 +75,18 @@ These checks use fixtures. They do not contact a live class, test production
 accounts or verify actual YouTube playback. The browser scenario uses an
 [offline player](apps/web/e2e/offline-youtube.mjs). Label real-browser
 observations separately from simulated results.
+
+## Make a rule reusable
+
+Start with [Lecture Review](packages/lecture-review/README.md). Add two invented
+titles to the [tests](packages/lecture-review/review.test.mjs): the one your
+rule should flag and a similar one it should leave alone. The same function
+runs in the importer, web catalog and CLI. A flag invites human review.
+It must never publish a recording or discard a real class.
+
+Run `pnpm test:community` to check the shared examples and
+[release metadata](docs/releasing.md). Document user-facing changes under
+[Unreleased](CHANGELOG.md#unreleased), not in an already released version.
 
 ## Send a focused change
 

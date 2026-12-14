@@ -1,4 +1,4 @@
-import { lectureReviewSignals } from "../../apps/web/src/lib/lecture-review.mjs";
+import { lectureReviewSignals } from "../../packages/lecture-review/index.mjs";
 
 const PROMOTIONAL_MARKERS = [
   "admissions",

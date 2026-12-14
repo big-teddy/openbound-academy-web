@@ -1,0 +1,44 @@
+name: Course correction
+description: Flag a gap, misplaced recording, incomplete class or misleading course detail.
+title: "[Course] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        English or Korean is welcome. This is public. Link to the university source;
+        please don't attach course materials, login links or personal notes.
+        An issue requests review, not publication.
+  - type: input
+    id: edition
+    attributes:
+      label: Institution, course and term
+      placeholder: "Course code or title, year and instructor if known"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public university outline, channel or playlist URL
+      description: Use the official source, without tracking or access parameters.
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What needs review?
+      options:
+        - A missing lecture or incorrect order
+        - A preview, introduction or excerpt counted as a full lecture
+        - A class split into several recordings
+        - A replaced or unavailable recording
+        - Incorrect prerequisites, language, captions or other details
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What does Openbound show, and what does the source show?
+      description: Include lecture number, video ID, runtime and any uncertainty. Identify the local example or hosted catalog.
+      placeholder: "The outline lists three parts for session 4. I can only find parts 1 and 3."
+    validations:
+      required: true

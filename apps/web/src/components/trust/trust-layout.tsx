@@ -45,7 +45,7 @@ export async function TrustLayout({
   ]);
 
   return (
-    <DiscoveryShell viewer={viewer} catalog={catalog} active="trust">
+    <DiscoveryShell viewer={viewer} catalog={catalog} active="trust" requiresCatalog={false}>
       <main id="main-content" className="trust-main">
         <header className="trust-hero">
           <h1>{title}</h1>

@@ -1,87 +1,66 @@
 <h1 align="center">Openbound Academy</h1>
 
-<p align="center"><strong>Open lectures are everywhere. A course you can follow is harder to find.</strong></p>
+<p align="center"><strong>Study a university course, from the first lecture to the last.</strong></p>
+<p align="center">Free and open source. No enrollment, subscription or sign-in required.</p>
 
 <p align="center">
-  Free, open-source software for studying university courses in the order they were taught.
-</p>
-
-<p align="center">
-  <a href="docs/explore.md">Take the tour</a> ·
+  <a href="docs/explore.md">Take the product tour</a> ·
   <a href="#quickstart">Run locally</a> ·
-  <a href="#inside-the-catalog">Explore the code</a> ·
-  <a href="#learning-together">Roadmap</a> ·
-  <a href="CONTRIBUTING.md">Contribute</a>
+  <a href="packages/lecture-review/README.md">Try Lecture Review</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a> ·
+  <a href="CHANGELOG.md">Changelog</a>
 </p>
 
-[![Openbound’s Korean home screen showing General Philosophy, an eight-lecture Oxford series, beside its level, prerequisites and caption information.](docs/openbound-home.png)](docs/explore.md)
+[![Openbound Academy’s Korean home screen showing a sample course, prerequisites, lecture coverage and caption information.](docs/openbound-home.png)](docs/explore.md)
 
-*Sample catalog · [Oxford’s eight lectures in study order](docs/explore.md#start-with-lecture-one)*
+*Local sample in Korean · [Explore the screens with an English guide →](docs/explore.md)*
 
 ## Why we built it
 
-Open [Oxford’s *General Philosophy* archive](https://podcasts.ox.ac.uk/index.php/series/general-philosophy-2018).
-You’ll find handouts and slides, then **Lecture 8**. If you’re here to learn
-philosophy for the first time, you probably want **Lecture 1**.
+You should be able to study a subject in depth even if you never set foot on a
+university campus. Universities have opened their classrooms to the world.
+For someone learning alone, there is still a lot of work between finding a
+great lecture and finishing the course.
 
-Universities have made extraordinary teaching public. But when you study on
-your own, you also do the work of a course coordinator: find the right term,
-sort recordings into teaching order, spot gaps and work out what to study next.
+Which class comes first? Do I know enough to start? Is lecture seven missing,
+or split across three videos? When I come back next week, where do I begin?
 
-We started Openbound to do that work once, in the open, so the next learner
-can start with the subject. The university hosts the lectures. Anyone can
-inspect the catalog logic, question an entry and help correct it.
+We built Openbound Academy to make that work **shared and inspectable**.
+We follow the university’s teaching order, keep the original lectures with
+their publishers and show where the sequence has gaps. A learner who spots
+a missing class can help everyone who takes the course after them. Another
+project can reuse the [same review tools](packages/lecture-review/README.md)
+without adopting our website or operating a server.
 
-## Studying with Openbound
+## The learning experience
 
-- **Choose a course.** Explore undergraduate and graduate courses separately
-  from seminars. [Compare two saved courses](docs/explore.md#compare-two-courses)
-  by prerequisites, coverage, viewing time, lecture language and captions.
-  “Not specified” and “none required” mean different things.
-- **See what’s actually there.** Check the official outline before starting.
-  A complete set of links is different from a partial collection. Some
-  universities publish a class in parts. A two-minute weekly welcome and
-  a two-minute worked example can play very different roles.
-- **Study in one place.** Watch in the embedded player with the outline and
-  your notebook beside it. Mark lectures complete, search notes across the
-  course and jump back to the moment you wrote one. You can review an earlier
-  lecture without losing your place in the next one.
+| When you want to… | What you can do |
+| :--- | :--- |
+| **Find a course you can finish** | Browse undergraduate courses, graduate courses and seminars. [Compare two saved courses](docs/explore.md#compare-two-courses) by prerequisites, linked lectures, study time, language and captions. |
+| **Study at your own pace** | Open the original player alongside the course outline and your notebook. Save a thought at a specific moment, mark a lecture complete and continue to the next one. |
+| **Return to an idea** | Search your notes across an entire course. Jump back to the explanation without giving up your place in a later lecture. |
 
-You can start without an account. Guest notes and progress stay in your browser.
-The interface is currently in Korean. Audio and captions come from the source.
-
-## Learning together
-
-**Planned, not available yet:** an English interface and course discussions.
-
-Imagine studying linear algebra and asking, *“Where did we use the assumption
-that these vectors are independent?”* You could share that question at the
-exact step in the lecture. A classmate could point to an earlier definition,
-another could offer a counterexample, and together you could write a better
-explanation for the next person.
-
-The design starts with a private notebook. You would choose which question
-or excerpt of your own writing to share. The discussion would point to the
-course edition, lecture and timestamp, leaving the rest of your notes private
-and the original recording with its publisher.
+**Start as a guest.** Your notes and progress stay in the current browser.
+Clearing site data removes them. Where account sync is configured, signing
+in lets you continue across devices. The interface is in Korean; audio and
+captions come from each provider.
 
 ## Inside the catalog
 
-**The catalog can grow without rewriting someone’s course.** A university
-channel might publish a seminar, a trailer and a replacement for Lecture 4
-on the same day. The reviewer’s job is to check the course and term before replacing
-a lesson.
+A university channel may publish a trailer, a seminar and a replacement
+recording on the same day. Counting uploads would tell you very little about
+what you can study. Here are three decisions you can inspect in the code:
 
-1. **One video, two playlists.** Track [the recording and its playlist links](scripts/source-sync/youtube-upload-candidates.mjs)
-   separately. [Replay a duplicate upload](scripts/source-sync/youtube-upload-candidates.test.mjs).
-2. **A gap in the sequence.** Count [linked lectures](apps/web/src/data/course-coverage.ts)
-   against the official outline. [Check how incomplete courses compare](apps/web/scripts/saved-course-comparison.test.mjs).
-3. **A course still in progress.** [Extend a reviewed outline](apps/web/src/data/rolling-course-syllabus.ts)
-   without erasing progress. [See what changes for a learner who finished the first 17](apps/web/scripts/rolling-learner-arrival.test.mjs).
+| Question | Implementation | Check the behavior |
+| :--- | :--- | :--- |
+| Has this recording appeared before? | [Separate video identity from playlist membership](scripts/source-sync/youtube-upload-candidates.mjs) | [Retry a scan](scripts/source-sync/youtube-upload-candidates.test.mjs) |
+| Is a short video actually a lesson? | [Flag it for review](packages/lecture-review/index.mjs), then compare with the [course outline](apps/web/src/data/course-coverage.ts) | [Two videos, same duration, different roles](packages/lecture-review/review.test.mjs) |
+| What if a course adds another lecture? | [Extend the reviewed sequence](apps/web/src/data/rolling-course-syllabus.ts) | [Keep earlier completions](apps/web/scripts/rolling-learner-arrival.test.mjs) |
 
-Other open education projects face these decisions, too. We publish the
-code and test cases so maintainers can check our assumptions, bring examples
-from other archives and compare approaches.
+**A link is not proof of playback.** A complete outline, a linked recording
+and an embedded player working in a particular browser are different things.
+Report a [missing or misclassified lecture](https://github.com/big-teddy/openbound-academy-web/issues/new?template=course.yml)
+with the official source and term. A report never publishes a course.
 
 ## Quickstart
 
@@ -94,18 +73,18 @@ cd openbound-academy-web
 
 ### Run a catalog test
 
-A university uploads a lecture on Tuesday and adds it to a playlist on Friday.
-What should a second scan add? What about a third?
+No package install, database, network call or API key is needed after cloning:
 
 ```sh
-node --test scripts/source-sync/youtube-upload-candidates.test.mjs
+node packages/lecture-review/cli.mjs packages/lecture-review/example.json
+node --test packages/lecture-review/review.test.mjs scripts/source-sync/youtube-upload-candidates.test.mjs
 ```
 
-**One candidate, one playlist link, zero automatic publications.** The
-[importer](scripts/source-sync/youtube-upload-candidates.mjs) adds a link on
-the second scan and nothing on the third. The [test](scripts/source-sync/youtube-upload-candidates.test.mjs)
-uses [simulated responses](scripts/source-sync/youtube-upload-fixture.mjs),
-so it runs offline without a package install, API key or database.
+The example checks two recordings of the same length. A weekly welcome
+gets an orientation flag; a worked example does not. Both get a short
+recording flag. Neither is automatically accepted or discarded.
+[Bring your own metadata](packages/lecture-review/README.md) or try the
+[synthetic upload and playlist example](scripts/source-sync/youtube-upload-fixture.mjs).
 
 ### Try the web app
 
@@ -145,34 +124,39 @@ The sample needs no sign-in or hosted database. Guest progress and notes stay
 in that browser; clearing site data removes them. Video and thumbnail requests
 go to the original provider and need internet access.
 
-## Open-source foundations
+## Learning together
 
-- [Next.js](https://github.com/vercel/next.js), [React](https://github.com/react/react)
-  and [TypeScript](https://github.com/microsoft/TypeScript) power the [web application](apps/web/src/app).
-  The app uses [strict TypeScript](apps/web/tsconfig.json), with CSS for both themes.
-  The [catalog tools and tests](scripts/source-sync) use native Node.js modules.
-- [Supabase](https://github.com/supabase/supabase-js) connects configured installations
-  to account services and [PostgreSQL access rules](supabase/migrations).
-- [Phosphor](https://github.com/phosphor-icons/react) supplies interface icons.
-  [Magic UI and Motion Primitives](THIRD_PARTY_NOTICES.md) informed two small interaction patterns.
-- [Playwright](https://github.com/microsoft/playwright) drives the [browser checks](apps/web/e2e).
-  The [continuity scenario](apps/web/e2e/learning-continuity.mjs) uses a simulated player.
+**Today**, you can help by [checking an outline](CONTRIBUTING.md#start-with-one-course),
+[reporting a keyboard barrier](https://github.com/big-teddy/openbound-academy-web/issues/new?template=learner.yml)
+or improving a review rule. You can contribute in English or Korean.
+Use public sources and fictional learner records.
 
-### Verification
+**Planned:** an English interface and opt-in discussions tied to a specific
+lecture and moment. Imagine pausing at a proof and asking, *“Where did we
+use the fact that these vectors are independent?”* One person might link
+the definition. Another might show what breaks without it. Their answers
+could help the next learner at that exact step.
 
-[![CI status on main](https://github.com/big-teddy/openbound-academy-web/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/big-teddy/openbound-academy-web/actions/workflows/ci.yml)
+Your notebook would stay private. You would choose which question or
+excerpt of your own writing to share. These discussions are not live yet.
 
-Stop the dev server before running `pnpm verify`. It runs lint, type checks,
-regression tests, schema checks and a production build. Browser scenarios run
-separately. See [release checks](docs/67-public-launch-p0-runbook.md) and the
-[configuration example](apps/web/.env.example) for hosted installations.
+## Building on Openbound
 
-## Help improve Openbound
+[![CI on main](https://github.com/big-teddy/openbound-academy-web/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/big-teddy/openbound-academy-web/actions/workflows/ci.yml)
 
-Can you spot a missing lecture, tell us where a caption label is misleading
-or reproduce a keyboard barrier? [Send a report in English or Korean](CONTRIBUTING.md).
-A public source link and the expected result are often more useful than a
-screenshot. Never post personal notes or account details.
+- [Web app](apps/web): Next.js, React, strict TypeScript, CSS and Phosphor icons.
+- [Lecture Review](packages/lecture-review/README.md): plain JavaScript, TypeScript
+  declarations and a [versioned JSON input](packages/lecture-review/recordings.schema.json).
+- [Source tools](scripts/source-sync): Node.js, with fixtures for offline tests.
+- [Optional accounts and sync](supabase/migrations): Supabase and PostgreSQL.
+- [Browser checks](apps/web/e2e): Playwright. The [continuity scenario](apps/web/e2e/learning-continuity.mjs)
+  uses a simulated player.
+
+Stop the dev server before running `pnpm verify`. It checks the community
+tools, lint, types, regressions, schema contracts and a production build.
+Browser scenarios run separately. [Software versioning](docs/releasing.md)
+is independent of [service readiness](docs/67-public-launch-p0-runbook.md)
+and course publication.
 
 ### Rights and reuse
 
